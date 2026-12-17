@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Positioning | Stylelab  </title>
+  <meta name="description" content="Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --h-header: 62px;
+      --w-content: var(--w-lg);
+      --w-sidebar: var(--w-xs);
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    /* * {
+      outline: 3px dashed #f003;
+    } */
+
+    .main-frame {
+      width: min(var(--w-content), 100%);
+      margin-inline: auto;
+      padding-inline: 1rem;
+      background-color: var(--surface);
+
+      &>* {
+        width: min(100%, var(--w-content));
+        min-width: 0;
+        margin-inline: auto;
+      }
+    }
+
+    #page-content>div> :is(h2, h3, h4) {
+      font-family: var(--t-serif);
+    }
+
+    .left-sidebar {
+      position: relative;
+      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+
+      .link-list {
+        gap: var(--s-1);
+      }
+
+      a {
+        position: relative;
+        display: block;
+        margin-inline: calc(var(--s-2) * -1);
+        padding: var(--s-1) var(--s-2);
+        border-radius: var(--s-2);
+        font-weight: var(--t-semibold);
+        color: var(--ink);
+        opacity: 0.75;
+
+        &:hover {
+          color light-dark(black, white);
+          opacity: 1;
+        }
+
+        &[aria-current="page"] {
+          color light-dark(black, white);
+          background-color: light-dark(oklch(from var(--surface) var(--t200)), oklch(from var(--surface) var(--t900)));
+          opacity: 1;
+        }
+      }
+    }
+
+    @media (width >=64rem) {
+      .page-container {
+        display: grid;
+        grid-template-columns: var(--w-sidebar) 1fr;
+      }
+
+      .main-frame {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: calc(100dvh - var(--h-header));
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .left-sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        border-right: var(--b-thin);
+        width: var(--w-sidebar);
+
+        &>* {
+          position: sticky;
+          top: 62px;
+          height: calc(100vh - 62px);
+          overflow-y: auto;
+        }
+      }
+    }
+
+    @media (width >=90rem) {
+      .main-frame {
+        width: 100%;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr var(--w-sidebar);
+        grid-template-areas: "header right-sidebar"
+          "article right-sidebar"
+          "footer empty";
+        gap: 2rem;
+      }
+
+      #page-header {
+        grid-area: header;
+      }
+
+      .right-sidebar {
+        grid-area: right-sidebar;
+
+        .sticky {
+          top: 61px;
+          max-height: calc(100dvh - 61px);
+          overflow-y: auto;
+          padding-block: var(--s-6);
+        }
+      }
+
+      #page-content {
+        min-width: 0;
+        /* Prevents the PRE CODE blocks breaking the layout */
+        grid-area: article;
+        display: flex;
+        flex-direction: column;
+
+        &>*:first-child {
+          flex: 1;
+        }
+      }
+
+      #page-footer {
+        grid-area: footer;
+      }
+    }
+
+    #page-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #page-toc li {
+      padding-top: var(--s-3);
+    }
+
+    #page-toc a {
+      font-size: var(--fs-n1);
+    }
+
+    #page-toc ul ul {
+      padding-left: var(--s-4);
+    }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
+    #page-toc a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 65%;
+      display: block;
+      transition: color 0.15s ease;
+
+      &:hover {
+        text-decoration: underline;
+        opacity: 1;
+      }
+    }
+
+    #page-toc a.active {
+      color: var(--info);
+      font-weight: var(--t-semibold);
+      opacity: 1;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-5);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-4);
+      background-image: linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-2);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+      margin-block: var(--s-5);
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-height: unset;
+      padding: var(--s-1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+<header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
+  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/stylelab/">
+        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+          <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+          <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+        </svg>
+        Stylelab
+      </a>
+    </div>
+
+    <nav class="grow flex gap-6" aria-label="Main">
+      <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/start/">Docs</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/examples/">Examples</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/playground/">Playground</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="https://github.com/SimonPadbury/stylelab">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn" href="/stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>CSS</a>
+      <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="true" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+    <main id="site-main" class="grow page-container">
+      <div class="main-frame">
+        <header id="page-header" class="pt-7 pb-6">
+          <p class="eyebrow">Layouts</p>
+          <div class="mb-3 t-serif display">
+            <h1>Positioning</h1>
+          </div>
+          <p class="lede t-muted">Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes.</p>
+        </header>
+
+        <nav class="right-sidebar mb-6">
+          <div class="sticky">
+            <p class="eyebrow t-sm">On this page</p>
+            <nav id="page-toc"></nav>
+          </div>
+        </nav>
+
+        <article id="page-content">
+          <div class="prose pb-7">
+            
+            
+<h2>Block positioning</h2>
+
+<ul>
+  <li><code>relative</code>, <code>absolute</code>, <code>sticky</code>, <code>fixed</code> — all with <code>{sm, md, lg}:</code> width container tiers</li>
+  <li><code>top-0</code>, <code>right-0</code>, <code>bottom-0</code>, <code>left-0</code></li>
+  <li><code>place-center</code> — has <code>place-self: center</code></li>
+  <li><code>area-fill</code> — has <code>position:absolute; inset: 0; width: 100%; height:100%</code></li>
+  <li><code>z-0</code>,<code>z-1</code>,<code>z-2</code>, <code>z-3</code>, <code>z-4</code> — low z-indexes</li>
+  <li><code>z-1000</code>, <code>z-1001</code>, <code>z-1002</code>, <code>z-1003</code>, <code>z-1004</code> — high z-indexes</li>
+</ul>
+
+<p><strong>Note:</strong> <code>area-fill</code> can be used to make a image cover a whole area (“box”). Pair it with <a href="/stylelab/images-and-overlays/#image-contain-and-cover">img-cover</a> to make the image expand evenly so that it covers the whole area.</p>
+
+<p>Example:</p>
+
+<div class="w-sm mx-auto mb-4 b-thick ratio-4x3 relative">
+  <div class="absolute top-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>top-0</code></div>
+  <div class="absolute right-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>right-0</code></div>
+  <div class="absolute bottom-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>bottom-0</code></div>
+  <div class="absolute left-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>left-0</code></div>
+  <div class="absolute place-center"><code>place-center</code></div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-positioning"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-positioning').textContent = `
+<div class="w-sm mx-auto mb-4 b-thin ratio-4x3 relative">
+  <div class="absolute top-0 w-100% t-center"><code>top-0</code></div>
+  <div class="absolute right-0 h-100% flex items-center"><code>right-0</code></div>
+  <div class="absolute bottom-0 w-100% t-center"><code>bottom-0</code></div>
+  <div class="absolute left-0 h-100% flex items-center"><code>left-0</code></div>
+  <div class="absolute place-center"><code>place-center</code></div>
+</div>
+`;
+</script>
+
+<h2>Margin auto positioning</h2>
+
+<p>This is an older technique but still useful. Margins can be set using the <code>auto</code> keyword, which tells it to take up the available space within a parent element.</p>
+
+<p><em>X-axis centering</em> can be done using <code>mx-auto</code>. An <code>absolute</code> positioned emement inside of a <code>relative</code> parent, or a flexbox item or grid item, can be pushed in any dorection using an auto margin on its opposite side.</p>
+
+<h2>Universal justification and alignment</h2>
+
+<p>The <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment">CSS box alignment module</a> can be used on both flexbox and grid, and so the designer only needs to learn one set of names and values. However, it is important to understand that their behavior is not exactly the same in box and grid. The following table explains the differences:</p>
+
+<div class="my-6 overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>With flexbox</th>
+        <th>With grid</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong class="t-nowrap">justify-content</strong></td>
+        <td>Distributes free space around or between <strong>flex items</strong> on the main axis</td>
+        <td>Distributes free space around or between <strong>grid tracks</strong> (columns) on the inline axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-content</strong></td>
+        <td>Distributes free space around or between <strong>flex items</strong> on the cross axis (only useful with wrapping)</td>
+        <td>Distributes free space around or between <strong>grid tracks</strong> (rows) on the block axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">justify-items</strong></td>
+        <td>Does nothing</td>
+        <td>Aligns items inside their grid areas on the inline axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-items</strong></td>
+        <td>Aligns items on the cross axis</td>
+        <td>Aligns items inside their grid areas on the block axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">justify-self</strong></td>
+        <td>Does nothing</td>
+        <td>Overrides <code>justify-items</code> for one item</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-self</strong></td>
+        <td>Overrides <code>align-items</code> for one item</td>
+        <td>Overrides <code>align-items</code> for one item</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Stylelab has utilities for the most-used subset of values for these properties. It does not have classes for the <code>place-</code> shorthands except for <code>place-center</code>.</p>
+
+<p>Naming conventon:</p>
+
+<ul>
+  <li><code>justify-*</code> → justify-content</li>
+  <li><code>justify-items-*</code></li>
+  <li><code>justify-self-*</code> → Grid-focused</li>
+  <li><code>items-*</code> → align-items</li>
+  <li><code>content-*</code> → align-content</li>
+  <li><code>self-*</code> → align-self</li>
+</ul>
+
+<p>Utility classes:</p>
+
+<ul>
+  <li><strong>Justify content</strong>
+    <ul>
+      <li><code>justify-{start, center, end, around, between, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Justify items</strong> (grid focused)
+    <ul>
+      <li><code>justify-items-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Justify self</strong> (grid focused)
+    <ul>
+      <li><code>justify-self-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align items</strong>
+    <ul>
+      <li><code>items-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align content</strong>
+    <ul>
+      <li><code>content-{start, center, end, around, between, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align self</strong>
+    <ul>
+      <li><code>self-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p>As with <code>flex</code> and <code>grid</code>, these justification and alignment utilities have container-query responsive width tiers for <code>sm:</code>, <code>md:</code>, and <code>lg:</code>.</p>
+
+<p>Example using <code>flex</code>, justification, alignment, and <code>sm:</code> container query:</p>
+
+<div class="demo-stage">
+  <header class="p-1 pl-2 flex flex-column sm:flex-row sm:items-center sm:justify-between bg-surface-raised">
+    <div>
+      <a class="py-1 flex items-center gap-1 t-bold t-underline-none t-brand" href="#/">
+        <span class="square-1 h4 r-pill bg-brand"></span>
+        <span class="t-lg t-nowrap">Your Brand</span>
+      </a>
+    </div>
+
+    <nav aria-label="Main">
+      <ul class="list-style-none cluster">
+        <li><a class="btn btn-simple flex-start" href="/about">About</a></li>
+        <li><a class="btn btn-simple flex-start" href="/blog">Blog</a></li>
+        <li><a class="btn btn-simple flex-start" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-menubar"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-menubar').textContent = `
+<header class="p-1 pl-2 flex flex-column sm:flex-row sm:items-center sm:justify-between bg-surface-raised">
+  <div>
+    <a class="py-1 flex items-center gap-1 t-bold t-underline-none t-brand" href="#/">
+      <span class="square-1 h4 r-pill bg-brand"></span>
+      <span class="t-lg t-nowrap">Your Brand</span>
+    </a>
+  </div>
+
+  <nav aria-label="Main">
+    <ul class="list-style-none cluster">
+      <li><a class="btn btn-simple flex-start" href="/about">About</a></li>
+      <li><a class="btn btn-simple flex-start" href="/blog">Blog</a></li>
+      <li><a class="btn btn-simple flex-start" href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+`;
+</script>
+
+<style>
+  :root {
+    --item-1: var(--brand);
+    --item-2: var(--accent);
+    --item-3: var(--info);
+    --item-4: var(--success);
+    --item-5: var(--warning);
+    --item-6: var(--danger);
+  }
+
+  .demo-label {
+    &+* {
+      border: var(--b-thin);
+      border-radius: var(--s-4);
+      padding: var(--s-2);
+      height: 5rem;
+    }
+
+    &+.tall {
+      height: 10rem !important;
+    }
+  }
+
+  .demo {
+    margin-top: var(--s-2);
+    border: var(--b-thin);
+    border-radius: var(--s-4);
+    padding: var(--s-2);
+    height: 5rem;
+
+    &.tall {
+      height: 10rem !important;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--s-2);
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: var(--s-1) var(--s-2);
+    color: light-dark(oklch(from var(--surface) var(--t100)), var(--surface) var(--t850)));
+    background-color: var(--item);
+  }
+
+  .item:nth-child(1) {
+    --item: var(--item-1);
+  }
+
+  .item:nth-child(2) {
+    --item: var(--item-2);
+  }
+
+  .item:nth-child(3) {
+    --item: var(--item-3);
+  }
+
+  .item:nth-child(4) {
+    --item: var(--item-4);
+  }
+
+  .item:nth-child(5) {
+    --item: var(--item-5);
+  }
+
+  .item:nth-child(6) {
+    --item: var(--item-6);
+  }
+
+  .flex-wrap .item {
+    width: 30%;
+  }
+</style>
+
+<h3>With flexbox</h3>
+
+<p>Flex containers use <code>flex</code>. <code>justify-*</code> controls the main axis, <code>items-*</code> controls the cross axis.</p>
+
+<h4>Justify content</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>flex justify-start</code>
+    <div class="demo flex justify-start gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-center</code>
+    <div class="demo flex justify-center gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-end</code>
+    <div class="demo flex justify-end gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-between</code>
+    <div class="demo flex justify-between gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<p><strong>Note:</strong> <code>justify-stretch</code> does not work with <code>flex</code> — use <code>flex-grow-auto</code> or <code>flex-grow-equal</code> instead.</p>
+
+<h4>Align items</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>flex items-start</code>
+    <div class="demo tall flex items-start gap-1">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex items-center</code>
+    <div class="demo tall flex items-center gap-1 ">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.items-end</code>
+    <div class="demo tall flex items-end gap-1">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.items-stretch</code>
+    <div class="demo tall flex items-stretch gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align content <span class="t-muted">(requires wrapping)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>.content-start</code>
+    <div class="demo tall flex flex-wrap content-start gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-center</code>
+    <div class="demo tall flex flex-wrap content-center gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-end</code>
+    <div class="demo tall flex flex-wrap content-end gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-between</code>
+    <div class="demo tall flex flex-wrap content-between gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align self <span class="t-muted">(individual override)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div>Container: <code>.items-start</code> + one <code>.self-center</code></div>
+    <div class="demo tall flex items-start gap-1">
+      <div class="item">1</div>
+      <div class="item self-center" style="height:2.8rem">2 (self-center)</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <div>Container: <code>.items-stretch</code> + one <code>.self-end</code></div>
+    <div class="demo tall flex items-stretch gap-1">
+      <div class="item">1</div>
+      <div class="item self-end" style="height:2.8rem">2 (self-end)</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<h3>With grid</h3>
+
+<p>Grid containers use <code>display: grid</code>. <code>justify-*</code> and <code>content-*</code> distribute tracks, while <code>justify-items-*</code> and <code>items-*</code> align content inside cells.</p>
+
+<h4>Justify content <span class="t-muted">(distributes columns)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div><code>.justify-start</code></div>
+    <div class="demo tall grid justify-start gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-center</code></div>
+    <div class="demo tall grid justify-center gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-end</code></div>
+    <div class="demo tall grid justify-end gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-between</code></div>
+    <div class="demo tall grid justify-between gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align content <span class="t-muted">(distributes rows)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div><code>.content-start</code></div>
+    <div class="demo tall grid content-start gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-center</code></div>
+    <div class="demo tall grid content-center gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-end</code></div>
+    <div class="demo tall grid content-end gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-between</code></div>
+    <div class="demo tall grid content-between gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>
+
+<h4>Justify self / align self</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div>Mixed self overrides</div>
+    <div class="demo tall grid items-stretch justify-items-stretch gap-1" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item self-center justify-self-center">2</div>
+      <div class="item">3</div>
+      <div class="item justify-self-end">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>
+          </div>
+        </article>
+
+        <footer class="bt-thin pt-4 pb-6">
+<div class="flex flex-wrap justify-between gap-2">
+  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div><a href="/stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
+</div>
+<p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
+
+      </div>
+
+      <div class="left-sidebar">
+        <div class="p-4">
+<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/start/">Get started</a></li>
+  <li><a  href="/stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/stylelab/text-components/">Text components</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/stylelab/grid/">Grid</a></li>
+  <li><a  aria-current="page"  href="/stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/color/">Color</a></li>
+  <li><a  href="/stylelab/box-model/">Spacing, borders, etc.</a></li>
+  <li><a  href="/stylelab/images-and-overlays/">Images and overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/forms/">Forms</a></li>
+  <li><a  href="/stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+  <li><a  href="/stylelab/panels/">Panels</a></li>
+  <li><a  href="/stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/examples/">Examples</a></li>
+  
+  <li><a  href="/stylelab/playground/">Playground</a></li>
+  <li><a  href="/stylelab/cheatsheet/">Cheatsheet</a></li>
+</ul>        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+
+  <script>
+    function generateTOC(options = {}) {
+      const {
+        contentSelector = '#page-content',
+        tocSelector = '#page-toc',
+        headingSelector = 'h2, h3',
+        listType = 'ul',
+        activeClass = 'active',          // class added to the active TOC link
+        rootMargin = '-20% 0px -60% 0px' // when a heading is considered "active"
+      } = options;
+
+      const content = document.querySelector(contentSelector);
+      const tocContainer = document.querySelector(tocSelector);
+      if (!content || !tocContainer) return;
+
+      const headings = Array.from(content.querySelectorAll(headingSelector));
+      if (headings.length === 0) {
+        tocContainer.innerHTML = '';
+        return;
+      }
+
+      // --- Helpers ---
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      // Ensure unique IDs
+      const usedIds = new Set();
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          let id = slugify(heading.textContent) || `heading-${index}`;
+          let uniqueId = id;
+          let counter = 1;
+          while (usedIds.has(uniqueId) || document.getElementById(uniqueId)) {
+            uniqueId = `${id}-${counter++}`;
+          }
+          heading.id = uniqueId;
+        }
+        usedIds.add(heading.id);
+      });
+
+      // --- Build TOC ---
+      const rootList = document.createElement(listType);
+      let currentH2List = null;
+
+      headings.forEach(heading => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent.trim();
+        a.dataset.target = heading.id; // for easy lookup later
+        li.appendChild(a);
+
+        if (heading.tagName === 'H2') {
+          rootList.appendChild(li);
+          currentH2List = document.createElement(listType);
+          li.appendChild(currentH2List);
+        } else {
+          (currentH2List || rootList).appendChild(li);
+        }
+      });
+
+      tocContainer.innerHTML = '';
+      tocContainer.appendChild(rootList);
+
+      // --- Scroll Spy (Intersection Observer) ---
+      const links = tocContainer.querySelectorAll('a');
+      let activeLink = null;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          // Find the most relevant intersecting heading
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const targetId = visible[0].target.id;
+            const newActive = tocContainer.querySelector(`a[data-target="${targetId}"]`);
+
+            if (newActive && newActive !== activeLink) {
+              if (activeLink) activeLink.classList.remove(activeClass);
+              newActive.classList.add(activeClass);
+              activeLink = newActive;
+            }
+          }
+        },
+        {
+          root: null,               // viewport
+          rootMargin: rootMargin,   // adjust this to change when a section becomes active
+          threshold: 0
+        }
+      );
+
+      // Observe all headings
+      headings.forEach(heading => observer.observe(heading));
+
+      // Optional: smooth scroll when clicking a TOC link
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById(link.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      generateTOC();
+    });
+
+  </script>
+
+</body>
+
+</html>

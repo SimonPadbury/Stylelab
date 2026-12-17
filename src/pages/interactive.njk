@@ -1,0 +1,488 @@
+---
+title: "Interactive components"
+description: ""
+layout: "_includes/layout-with-sidebar.njk"
+category: "Components"
+lede: ""
+---
+
+<h2>Switch</h2>
+
+<p>The Stylelab <code>switch</code> is an accessible toggle control, powered by a checkbox. It does nothing by itself; include it in a form or connect it up to whatever script you need.</p>
+
+<label class="switch">
+  <input type="checkbox" role="switch">
+  <span class="switch-track" aria-hidden="true">
+    <span class="switch-thumb"></span>
+  </span>
+  <span class="switch-label">Switch this on/off</span>
+</label>
+<br>
+<label class="switch">
+  <input type="checkbox" checked role="switch">
+  <span class="switch-track" aria-hidden="true">
+    <span class="switch-thumb"></span>
+  </span>
+  <span class="switch-label">On (checked) by default</span>
+</label>
+
+<p>Stylelab can’t know whether switching your switch on is a good thing or a bad thing — so the on state background is a soft ink. One way you can change that: add a custom class to the switch and target it with CSS.</p>
+
+<style>
+  .switch.good-thing:has(input:checked) .switch-track {
+    background: var(--success);
+  }
+</style>
+
+<label class="good-thing switch">
+  <input type="checkbox" role="switch">
+  <span class="switch-track" aria-hidden="true">
+    <span class="switch-thumb"></span>
+  </span>
+  <span class="switch-label">I want this good thing</span>
+</label>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-switch"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-switch').textContent = `
+<!-- Good thing switch -->
+
+<label class="good-thing switch">
+  <input type="checkbox" role="switch">
+  <span class="switch-track" aria-hidden="true">
+    <span class="switch-thumb"></span>
+  </span>
+  <span class="switch-label">I want this good thing</span>
+</label>
+
+/* Good thing CSS */
+
+.switch.good-thing:has(input:checked) .switch-track {
+  background: var(--success);
+}
+`;
+</script>
+
+<h2>Reel (simple carousel)</h2>
+
+<p>The CSS grid powered <code>reel</code> provides a multi-column layout with horizontal scrolling (if overflow), and mandatory snapping to the reel item that shows in the center of the wrap.</p>
+
+<div class="reel">
+  <div class="card ratio-4x3">1</div>
+  <div class="card ratio-4x3">2</div>
+  <div class="card ratio-4x3">3</div>
+  <div class="card ratio-4x3">4</div>
+  <div class="card ratio-4x3">5</div>
+  <div class="card ratio-4x3">6</div>
+</div>
+
+<p>Modifiers</p>
+
+<ul>
+  <li><code>reel-snap-start</code>, <code>reel-snap-end</code></li> — snap to start or end of an item (the default is snap to center)
+  <li><code>reel-stop-always</code> — more carousel-like. When a user swipes fast the reel stops at every item, resisting skipping</li>
+</ul>
+
+<p><code>reel reel-snap-start reel-stop-always</code>:</p>
+
+<div class="reel reel-snap-start reel-stop-always">
+  <div class="card ratio-4x3">1</div>
+  <div class="card ratio-4x3">2</div>
+  <div class="card ratio-4x3">3</div>
+  <div class="card ratio-4x3">4</div>
+  <div class="card ratio-4x3">5</div>
+  <div class="card ratio-4x3">6</div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-reel"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-reel').textContent = `
+<div class="reel reel-snap-start reel-stop-always">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+  <div>5</div>
+  <div>6</div>
+</div>
+`;
+</script>
+
+<h2>Details</h2>
+
+<p>The simple HTML <code>&lt;details&gt;</code> disclosure element, with <code>&lt;summary&gt;</code> to enable setting the summary text.</p>
+
+<details>
+  <summary>Details summmary</summary>
+  Details content is generally hidden until opened.
+</details>
+
+<h3>Simple disclosure</h3>
+
+<p>Adding the Stylelab <code>details</code> component class styles it as follows:</p>
+
+<details class="details">
+  <summary>Details summmary</summary>
+  Details content is generally hidden until opened.
+</details>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-details"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-details').textContent = `
+<details class="details">
+  <summary>Details summmary</summary>
+  Details content is generally hidden until opened.
+</details>
+`;
+</script>
+
+<h3>Accordion</h3>
+
+<p>If you have a series of Stylelab <code>details</code> together in the HTML, an owl selector will add a thin top border to all in the series following the first. And, by giving a series of <code>details</code> the same <code>name=*</code>, these will be grouped so that only one can be opened at a time. and adding the <code>open</code> attribute makes a details-set be open already on page load.</p>
+
+<details class="details" name="faq" open>
+  <summary>Question one</summary>
+  Answer to question one.
+</details>
+<details class="details" name="faq">
+  <summary>Question two</summary>
+  Answer to question two.
+</details>
+<details class="details" name="faq">
+  <summary>Question three </summary>
+  Answer to question three.
+</details>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-accordion"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-accordion').textContent = `
+<details class="details" name="faq" open>
+  <summary>Question one</summary>
+  Answer to question one.
+</details>
+<details class="details" name="faq">
+  <summary>Question two</summary>
+  Answer to question two.
+</details>
+<details class="details" name="faq">
+  <summary>Question three </summary>
+  Answer to question three.
+</details>
+`;
+</script>
+
+<h2>Popovers</h2>
+
+<p>Stylelab has no specific styles for the new (since 2025) popover API.</p>
+
+<p>By default, the popover itself has been hidden (removed from the DOM) until it is opened. It can be dismissed by cricking the trigger button again, or clicking outside the popover, or by the ESC key.</p>
+
+<p>Some <em>user agent stylesheet</em> styles for popovers has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style popovers the way you like, e.g. using Stylelab <a href="{{ baseUrl}}decoration/">decoration</a> utility classes.</p>
+
+<h3>Dropdown menu</h3>
+
+<style>
+  #popover_1 {
+    anchor-name: --popover_1;
+  }
+
+  #popover_1_menu {
+    position-anchor: --popover_1;
+    top: anchor(--popover_1 bottom);
+    left: anchor(--popover_1 left);
+    min-width: 130px;
+    margin-top: 0;
+  }
+</style>
+
+<button id="popover_1" popovertarget="popover_1_menu">Open popover</button>
+
+<ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover_1">
+  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 1</a></li>
+  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 2</a></li>
+  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 3</a></li>
+</ul>
+
+<p>There’s a few things you need to do in the HTML and CSS to make this work.</p>
+
+<ol>
+  <li>In the HTML:
+    <ol>
+      <li>Give the trigger button and its corresponding popover an ID</li>
+      <li>The button needs its attribute <code>popovertarget</code> to point to the ID of the popover</li>
+      <li>The popover needs attributes <code>poopover role="{as appropriate}" aria-labelledby="{its button ID}"</code></li>
+    </ol>
+  </li>
+  <li>In the CSS:
+    <ol>
+      <li>The button ID needs an <code>anchor-name</code></li>
+      <li>The popover ID needs <code>position-anchor</code> pointing to its button’s <code>anchor-name</code>, and then positional inline-axis and block-axis <code>anchor()</code> that are lelative to the <code>anchor-name</code></li>
+      <li>Add decorative styling (CSS or Stylelab utilities)</li>
+    </ol>
+  </li>
+</ol>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-popover"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-popover').textContent = `
+<style>
+  #popover_1 {
+    anchor-name: --popover_1;
+  }
+
+  #popover_1_menu {
+    position-anchor: --popover_1;
+    top: anchor(--popover_1 bottom);
+    left: anchor(--popover_1 left);
+    min-width: 130px;
+    margin-top: 0;
+  }
+</style>
+
+<button id="popover_1" popovertarget="popover_1_menu">Account</button>
+
+<ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover-btn" class="menu-panel">
+  <li class="p-cell" role="none"><a href="#profile" role="menuitem">Profile</a></li>
+  <li class="p-cell" role="none"><a href="#settings" role="menuitem">Settings</a></li>
+  <li class="p-cell" role="none"><a href="#billing" role="menuitem">Billing</a></li>
+  <li class="bt-thin p-cell" role="none"><a href="#signout" role="menuitem">Sign out</a></li>
+</ul>
+`;
+</script>
+
+<h3>Megamenu</h3>
+
+<p>Megamenus take a bit more work, but they follow the same principles.</p>
+
+{#<style>
+  #popover_products {
+    anchor-name: --popover_products;
+  }
+
+  #popover_products_menu {
+    position-anchor: --popover_products;
+    top: anchor(--popover_products bottom);
+  }
+
+  #popover_services {
+    anchor-name: --popover_services;
+  }
+
+  #popover_services_menu {
+    position-anchor: --popover_services;
+    top: anchor(--popover_services bottom);
+  }
+
+  .mega-panel-outer {
+    border: 0;
+    overflow: visible;
+    /* Accommodates the drop-shadow */
+    background: transparent;
+    transform:
+      translate(calc(var(--s-2) * -1), var(--s-1));
+  }
+</style>
+
+<div class="p-1 pl-2 flex flex-column sm:flex-row sm:flex-middle sm:flex-space-between gap-2 bg-surface-raised">
+  <div>
+    <a class="py-1 flex flex-middle gap-1 t-bold t-underline-none t-brand" href="#/">
+      <span class="square-1 h4 r-pill bg-brand"></span>
+      <span class="t-lg t-nowrap">Your Brand</span>
+    </a>
+  </div>
+
+  <nav class="flex flex-wrap gap-1" aria-label="Main">
+    <button id="popover_products" class="btn-simple r-0 px-1" popovertarget="popover_products_menu">Products <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon">
+        <path d="m6 9 6 6 6-6" />
+      </svg></button>
+
+    <div id="popover_products_menu" popover class="mega-panel-outer wrap-md" aria-labelledby="popover_products">
+      <div class="b-thin rounded bs-2 bg-surface-raised overflow-clip">
+        <div class="grid md:equal-4-cols">
+          <div class="p-2 bg-surface-inset">
+            <p class="h4 mb-2 t-bold t-muted">Our Products</p>
+            <ul class="stack list-style-none links-underline-hover-only">
+              <li><a href="#/">Featured products</a></li>
+              <li><a href="#/">All products</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-3 p-2 grid sm:equal-3-cols gap-2 ">
+            <a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+              <div class="panel-name t-bold">Product category 1</div>
+            </a>
+            <a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+              <div class="panel-name t-bold">Product category 2</div>
+            </a><a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
+              <div class="panel-name t-bold">Product category 3</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="popover_services" class="btn-simple r-0 px-1" popovertarget="popover_services_menu">Services<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon">
+        <path d="m6 9 6 6 6-6" />
+      </svg></button>
+
+    <div id="popover_services_menu" popover class="mega-panel-outer wrap-md" aria-labelledby="popover_services">
+      <div class="b-thin rounded bs-2 bg-surface-raised overflow-clip">
+        <div class="grid md:equal-4-cols">
+          <div class="p-2 bg-surface-inset">
+            <p class="h4 mb-2 t-bold t-muted">Our Services</p>
+            <ul class="stack list-style-none links-underline-hover-only">
+              <li><a href="#/">Featured services</a></li>
+              <li><a href="#/">All services</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-3 p-2 grid sm:equal-3-cols gap-2 ">
+            <a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+              <div class="panel-name t-bold">Service category 1</div>
+            </a>
+            <a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+              <div class="panel-name t-bold">Service sategory 2</div>
+            </a><a class="card panel-link t-underline-hover-only" href="#/">
+              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
+              <div class="panel-name t-bold">Service category 3</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn btn-simple r-0 px-1" href="#/">About</a>
+    <a class="btn btn-simple r-0 px-1" href="#/">Contact</a>
+  </nav>
+</div>
+
+<div class="flex flex-wrap flex-space between gap-2">
+  <div></div>
+  <div>
+  </div>
+</div>#}
+
+<h2>Dialogs</h2>
+
+<p>Using the modern CSS (since 2025) popover API.</p>
+
+<p>Some <em>user agent stylesheet</em> styles for dialog has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style dialogs the way you like, e.g. using Stylelab <a href="{{ baseUrl}}decoration/">decoration</a> utility classes.</p>
+
+<p>For the dialog panel itself, simply use a few utility classes to accomplish what you want.</p>
+
+<p>Clicking the backdrop does not dismiss the dialog. And the trigger button will have been covered by the backdrop, so you can’t dismiss it that way. So, unless you add a close button in the dialog, the only way it can be dismissed is by the ESC key.</p>
+
+<h3>Modal dialog</h3>
+
+<button type="button" command="show-modal" commandfor="my-dialog">
+  Open dialog
+</button>
+
+<dialog id="my-dialog" class="w-sm m-auto bs-3 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog">
+    Cancel
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector('dialog');
+
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();   // try to keep fullscreen in Safari
+      dialog.close();       // still close the dialog
+    }
+  });
+</script>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-dialog"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-dialog').textContent = `
+<button type="button" command="show-modal" commandfor="my-dialog">
+  Open dialog
+</button>
+
+<dialog id="my-dialog" class="m-auto bs-3 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog">
+    Cancel
+  </button>
+</dialog>
+`;
+</script>
+
+<p>This example above also includes a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
+
+<h3>Side drawer</h3>
+
+<p>Dialogs can also be used for side drawers:</p>
+
+<button type="button" command="show-modal" commandfor="my-drawer">
+  Open side-drawer
+</button>
+
+<dialog id="my-drawer" class="w-xs mt-0 p-2 h-100dvh bg-surface overflow-y-auto">
+  <div class="mb-2 flex flex-end">
+    <button command="close" commandfor="my-drawer" class="btn-sm p-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+</dialog>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-dialog-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-dialog-2').textContent = `
+<button type="button" command="show-modal" commandfor="my-drawer">
+  Open side-drawer
+</button>
+
+<dialog id="my-drawer" class="w-xs mt-0 p-2 h-100dvh bg-surface overflow-y-auto">
+  <div class="mb-2 flex flex-end">
+    <button command="close" commandfor="my-drawer" class="btn-sm p-0">
+      &times;
+    </button>
+  </div>
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+</dialog>
+`;
+</script>

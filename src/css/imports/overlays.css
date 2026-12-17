@@ -1,0 +1,123 @@
+/* Background filter and glass */
+
+/* [class*="bg-glass"],
+.bg-filter {
+  background-color: color-mix(
+    in srgb,
+    var(--bgc, transparent) calc(100% - var(--bgt) * 100%),
+    transparent
+  ) !important;
+} */
+
+.bg-filter-1 {
+  background-color: color-mix(
+    in srgb,
+    var(--bgc) var(--bg-filter-1),
+    transparent
+  );
+}
+
+.bg-filter-2 {
+  background-color: color-mix(
+    in srgb,
+    var(--bgc) var(--bg-filter-2),
+    transparent
+  );
+}
+
+.bg-filter-3 {
+  background-color: color-mix(
+    in srgb,
+    var(--bgc) var(--bg-filter-3),
+    transparent
+  );
+}
+
+.bg-glass-1 {
+  backdrop-filter: var(--bg-glass-1);
+}
+
+.bg-glass-2 {
+  backdrop-filter: var(--bg-glass-2);
+}
+
+.bg-glass-3 {
+  backdrop-filter: var(--bg-glass-3);
+}
+
+/* Overlay gradients */
+
+[class*="overlay"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay-slope {
+  background: linear-gradient(
+    to var(--overlay-to-direction),
+    transparent 0,
+    color-mix(
+        in srgb,
+        var(--overlay-color),
+        transparent calc(100% - var(--overlay-opacity))
+      )
+      var(--overlay-end),
+    color-mix(
+      in srgb,
+      var(--overlay-color),
+      transparent calc(100% - var(--overlay-opacity))
+    )
+  );
+}
+
+.overlay-slope-strong {
+  background: linear-gradient(
+    to var(--overlay-to-direction),
+    transparent 0,
+    color-mix(
+        in srgb,
+        var(--overlay-color),
+        transparent calc(100% - var(--overlay-opacity))
+      )
+      var(--overlay-end-strong),
+    color-mix(
+      in srgb,
+      var(--overlay-color),
+      transparent calc(100% - var(--overlay-opacity))
+    )
+  );
+}
+
+.overlay-clear-middle {
+  background: linear-gradient(
+    to bottom,
+    color-mix(
+        in srgb,
+        var(--overlay-color),
+        transparent calc(100% - var(--overlay-opacity))
+      )
+      0%,
+    transparent 35%,
+    transparent 65%,
+    color-mix(
+        in srgb,
+        var(--overlay-color),
+        transparent calc(100% - var(--overlay-opacity))
+      )
+      100%
+  );
+}
+
+.overlay-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    color-mix(
+        in srgb,
+        var(--overlay-color),
+        transparent calc(100% - var(--overlay-opacity))
+      )
+      100%
+  );
+}

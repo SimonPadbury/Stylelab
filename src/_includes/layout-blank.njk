@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    {% if page.isHome %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}
+  </title>
+  <meta name="description" content="{{ page.description or site.description }}">
+  <link rel="stylesheet" href="{{ baseUrl }}css/stylelab.min.css?v={{ version }}">
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+    {#{% include "_includes/partials/header.njk" %}#}
+
+    <main id="site-main" class="grow">
+      {# Page content goes in here #}
+      {{ content | safe }}
+    </main>
+  </div>
+
+  <script src="{{ baseUrl }}js/scripts.js?v={{ version }}" defer></script>
+</body>
+
+</html>

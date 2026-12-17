@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Text basics | Stylelab  </title>
+  <meta name="description" content="Stylelab’s HTML typographic elements look good out-of-the-box.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --h-header: 62px;
+      --w-content: var(--w-lg);
+      --w-sidebar: var(--w-xs);
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    /* * {
+      outline: 3px dashed #f003;
+    } */
+
+    .main-frame {
+      width: min(var(--w-content), 100%);
+      margin-inline: auto;
+      padding-inline: 1rem;
+      background-color: var(--surface);
+
+      &>* {
+        width: min(100%, var(--w-content));
+        min-width: 0;
+        margin-inline: auto;
+      }
+    }
+
+    #page-content>div> :is(h2, h3, h4) {
+      font-family: var(--t-serif);
+    }
+
+    .left-sidebar {
+      position: relative;
+      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+
+      .link-list {
+        gap: var(--s-1);
+      }
+
+      a {
+        position: relative;
+        display: block;
+        margin-inline: calc(var(--s-2) * -1);
+        padding: var(--s-1) var(--s-2);
+        border-radius: var(--s-2);
+        font-weight: var(--t-semibold);
+        color: var(--ink);
+        opacity: 0.75;
+
+        &:hover {
+          color light-dark(black, white);
+          opacity: 1;
+        }
+
+        &[aria-current="page"] {
+          color light-dark(black, white);
+          background-color: light-dark(oklch(from var(--surface) var(--t200)), oklch(from var(--surface) var(--t900)));
+          opacity: 1;
+        }
+      }
+    }
+
+    @media (width >=64rem) {
+      .page-container {
+        display: grid;
+        grid-template-columns: var(--w-sidebar) 1fr;
+      }
+
+      .main-frame {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: calc(100dvh - var(--h-header));
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .left-sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        border-right: var(--b-thin);
+        width: var(--w-sidebar);
+
+        &>* {
+          position: sticky;
+          top: 62px;
+          height: calc(100vh - 62px);
+          overflow-y: auto;
+        }
+      }
+    }
+
+    @media (width >=90rem) {
+      .main-frame {
+        width: 100%;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr var(--w-sidebar);
+        grid-template-areas: "header right-sidebar"
+          "article right-sidebar"
+          "footer empty";
+        gap: 2rem;
+      }
+
+      #page-header {
+        grid-area: header;
+      }
+
+      .right-sidebar {
+        grid-area: right-sidebar;
+
+        .sticky {
+          top: 61px;
+          max-height: calc(100dvh - 61px);
+          overflow-y: auto;
+          padding-block: var(--s-6);
+        }
+      }
+
+      #page-content {
+        min-width: 0;
+        /* Prevents the PRE CODE blocks breaking the layout */
+        grid-area: article;
+        display: flex;
+        flex-direction: column;
+
+        &>*:first-child {
+          flex: 1;
+        }
+      }
+
+      #page-footer {
+        grid-area: footer;
+      }
+    }
+
+    #page-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #page-toc li {
+      padding-top: var(--s-3);
+    }
+
+    #page-toc a {
+      font-size: var(--fs-n1);
+    }
+
+    #page-toc ul ul {
+      padding-left: var(--s-4);
+    }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
+    #page-toc a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 65%;
+      display: block;
+      transition: color 0.15s ease;
+
+      &:hover {
+        text-decoration: underline;
+        opacity: 1;
+      }
+    }
+
+    #page-toc a.active {
+      color: var(--info);
+      font-weight: var(--t-semibold);
+      opacity: 1;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-5);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-4);
+      background-image: linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-2);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+      margin-block: var(--s-5);
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-height: unset;
+      padding: var(--s-1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+<header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
+  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/stylelab/">
+        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+          <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+          <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+        </svg>
+        Stylelab
+      </a>
+    </div>
+
+    <nav class="grow flex gap-6" aria-label="Main">
+      <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/start/">Docs</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/examples/">Examples</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/playground/">Playground</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="https://github.com/SimonPadbury/stylelab">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn" href="/stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>CSS</a>
+      <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="true" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+    <main id="site-main" class="grow page-container">
+      <div class="main-frame">
+        <header id="page-header" class="pt-7 pb-6">
+          <p class="eyebrow">Typography</p>
+          <div class="mb-3 t-serif display">
+            <h1>Text basics</h1>
+          </div>
+          <p class="lede t-muted">HTML typographic elements look good out-of-the-box.</p>
+        </header>
+
+        <nav class="right-sidebar mb-6">
+          <div class="sticky">
+            <p class="eyebrow t-sm">On this page</p>
+            <nav id="page-toc"></nav>
+          </div>
+        </nav>
+
+        <article id="page-content">
+          <div class="prose pb-7">
+            
+            
+<h2>Font stacks</h2>
+
+<p>Three tiny modern font stacks — just enough to get you started. Stylelab doesn’t load you down with fallbacks.</p>
+
+<div class="code-block">
+  <pre><code id="code-font-stacks"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-font-stacks').textContent = `:root {
+  --t-sans: ui-sans-serif, sans-serif;
+  --t-serif: ui-serif, serif;
+  --t-mono: ui-monospace, monospace;
+}
+`;
+</script>
+
+<h2>Classless HTML tags</h2>
+
+<p>Stylelab makes HTML typographic elements look good out-of-the-box. Text is a default system sans-serif. Base font size is 100% (usually defaults to 16px). Line height is 1.5. Body copy has <code>text-wrap: pretty</code> so orphans are rare. <a href="#/">Links</a> have a muted underline, not a harsh full stroke.
+
+<p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="/stylelab/decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
+
+<p>Text flow whitesace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
+
+<p>Headings are set on typographic scale 1.2 (minor third) for phones and narrow containers, that ramps up to 1.25 (major third) when there’s enough width available.</p>
+
+<div class="demo-stage">
+  <article>
+    <h1>Stylelab Typography</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+    <p class="h2 t-bold">A list, a quote, a highlight</p>
+    <ul>
+      <li>This is an unordered list</li>
+      <li>This list has two list items</li>
+    </ul>
+    <blockquote>Most of what you need. All of it ships.</blockquote>
+    <p>Highlight with <mark>mark</mark> when you must.</p>
+  </article>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-classless"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-classless').textContent = `
+<article>
+  <h1>Stylelab Typography</h1>
+  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+  <h2>A list, a quote, a highlight</h2>
+  <ul>
+    <li>This is an unordered list</li>
+    <li>This list has two list items</li>
+  </ul>
+  <blockquote>Most of what you need. All of it ships.</blockquote>
+  <p>Highlight with <mark>mark</mark> when you must.</p>
+</article>
+`;
+</script>
+
+<h2>Prose flow whitespace</h2>
+
+<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
+
+<p>Here’s the same example again, with <code>prose</code> on the wrap:</p>
+
+<div class="demo-stage">
+  <article class="prose">
+    <h1>Stylelab Typography</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+    <p class="h2 t-bold">A list, a quote, a highlight</p>
+    <ul>
+      <li>This is an unordered list</li>
+      <li>This list has two list items</li>
+    </ul>
+    <blockquote>Most of what you need. All of it ships.</blockquote>
+    <p>Highlight with <mark>mark</mark> when you must.</p>
+  </article>
+</div>
+
+<div class="code-block">
+  <pre><code id="code-prose"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-prose').textContent = `.prose > *:not(.eyebrow) + *:not(hr) {
+  margin-top: var(--s-prose, 1em);
+}
+
+/* Sets whitespace as 1rem between grouped headings */
+.prose > :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
+  --s-prose: var(--s-2);
+}
+`;
+</script>
+
+<h2>Typographic utility classes</h2>
+
+<p>Besides the classless styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
+
+<p>The <code>t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
+
+<h3>Text sizes</h3>
+
+<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. For narrow viewports below 30rem, the headings typographic scale is 1.2. Stylelab then uses a <code>clamp()</code> to ramp this up to 1.25 for 64rem (1024px) and up. Font sizes are set in <code>em</code>.</p>
+
+<div class="my-6 stack">
+  <p>Token <code>--fs-6</code></p>
+  <p class="h1 px-4"><code>&lt;h1&gt;</code> tag and utility <code>h1</code></p>
+  <p>Token <code>--fs-5</code></p>
+  <p class="h2 px-4"><code>&lt;h2&gt;</code> tag and utility <code>h2</code></p>
+  <p>Token <code>--fs-4</code></p>
+  <p class="h3 px-4"><code>&lt;h3&gt;</code> tag and utility <code>h3</code></p>
+  <p>Token <code>--fs-3</code></p>
+  <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
+  <p>Token <code>--fs-2</code></p>
+  <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
+  <p>Token <code>--fs-1</code></p>
+  <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
+  <p>Token <code>--fs-0</code></p>
+  <p class="px-4">Classless, normal text</p>
+  <p>Token <code>--fs-n1</code></p>
+  <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
+  <p>Token <code>--fs-n2</code></p>
+  <p class="t-xs px-4">Utility only <code>t-xs</code></p>
+</div>
+
+<p>The normal text font-size is 1rem (16px).</p>
+
+<p>See also Stylelab’s responsive components for <a href="/stylelab/components/#making-text-bigger">making text bigger</a>.
+
+<h3>Font weights</h3>
+
+<ul>
+  <li><code>t-thin</code> — <span class="t-thin">thin</span></li>
+  <li><code>t-normal</code> — <span class="t-normal">normal</span></li>
+  <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
+  <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
+  <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+</ul>
+
+<h3>Text alignment</h3>
+
+<ul>
+  <li><code>t-right</code>, <code>t-center</code>, and <code>t-left</code></li>
+</ul>
+
+<p class="t-left">Text with <code>t-left</code></p>
+
+<p class="t-center">Text with <code>t-center</code></p>
+
+<p class="t-right">Text with <code>t-right</code></p>
+
+<div class="notice ui-info-soft">
+  If you require text to align differently depending on its container width, use flexbox <a href="/stylelab/layout/#positioning-flex-items">flex item positioning</a>.
+</div>
+
+<h2>Links</h2>
+
+<p>Links have been set with a 1px underline, that has a semi-transparent (muted) version of the link color – the conventional default color is “info blue”. On hover, the underline’s opacity is raised to 1. Also on hover, the text color slightly darkens (or slightly lightens in dark mode).</p>
+
+<p>Within the main prose content, it is good practice to have underlines on links. For other contexts, Stylelab has options:</p>
+
+<ul>
+  <li><a href="">This is a link to nowhere</a> as a demonstration</li>
+  <li><a class="t-underline-none" href="">This link has no underline</a> — <code>t-underline-none</code></li>
+  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>t-underline-hover-only</code></li>
+  <li>Menu wraps:</li>
+  <ul>
+    <li><code>links-underline-none</code></li>
+    <li><code>links-underline-hover-only</code></li>
+  </ul>
+</ul>
+
+<p>See also Stylelab’s <a href="/stylelab/components/#panel-links">panel link</a> component.</p>
+          </div>
+        </article>
+
+        <footer class="bt-thin pt-4 pb-6">
+<div class="flex flex-wrap justify-between gap-2">
+  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div><a href="/stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
+</div>
+<p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
+
+      </div>
+
+      <div class="left-sidebar">
+        <div class="p-4">
+<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/start/">Get started</a></li>
+  <li><a  href="/stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  aria-current="page"  href="/stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/stylelab/text-components/">Text components</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/stylelab/grid/">Grid</a></li>
+  <li><a  href="/stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/color/">Color</a></li>
+  <li><a  href="/stylelab/box-model/">Spacing, borders, etc.</a></li>
+  <li><a  href="/stylelab/images-and-overlays/">Images and overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/forms/">Forms</a></li>
+  <li><a  href="/stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+  <li><a  href="/stylelab/panels/">Panels</a></li>
+  <li><a  href="/stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/examples/">Examples</a></li>
+  
+  <li><a  href="/stylelab/playground/">Playground</a></li>
+  <li><a  href="/stylelab/cheatsheet/">Cheatsheet</a></li>
+</ul>        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+
+  <script>
+    function generateTOC(options = {}) {
+      const {
+        contentSelector = '#page-content',
+        tocSelector = '#page-toc',
+        headingSelector = 'h2, h3',
+        listType = 'ul',
+        activeClass = 'active',          // class added to the active TOC link
+        rootMargin = '-20% 0px -60% 0px' // when a heading is considered "active"
+      } = options;
+
+      const content = document.querySelector(contentSelector);
+      const tocContainer = document.querySelector(tocSelector);
+      if (!content || !tocContainer) return;
+
+      const headings = Array.from(content.querySelectorAll(headingSelector));
+      if (headings.length === 0) {
+        tocContainer.innerHTML = '';
+        return;
+      }
+
+      // --- Helpers ---
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      // Ensure unique IDs
+      const usedIds = new Set();
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          let id = slugify(heading.textContent) || `heading-${index}`;
+          let uniqueId = id;
+          let counter = 1;
+          while (usedIds.has(uniqueId) || document.getElementById(uniqueId)) {
+            uniqueId = `${id}-${counter++}`;
+          }
+          heading.id = uniqueId;
+        }
+        usedIds.add(heading.id);
+      });
+
+      // --- Build TOC ---
+      const rootList = document.createElement(listType);
+      let currentH2List = null;
+
+      headings.forEach(heading => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent.trim();
+        a.dataset.target = heading.id; // for easy lookup later
+        li.appendChild(a);
+
+        if (heading.tagName === 'H2') {
+          rootList.appendChild(li);
+          currentH2List = document.createElement(listType);
+          li.appendChild(currentH2List);
+        } else {
+          (currentH2List || rootList).appendChild(li);
+        }
+      });
+
+      tocContainer.innerHTML = '';
+      tocContainer.appendChild(rootList);
+
+      // --- Scroll Spy (Intersection Observer) ---
+      const links = tocContainer.querySelectorAll('a');
+      let activeLink = null;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          // Find the most relevant intersecting heading
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const targetId = visible[0].target.id;
+            const newActive = tocContainer.querySelector(`a[data-target="${targetId}"]`);
+
+            if (newActive && newActive !== activeLink) {
+              if (activeLink) activeLink.classList.remove(activeClass);
+              newActive.classList.add(activeClass);
+              activeLink = newActive;
+            }
+          }
+        },
+        {
+          root: null,               // viewport
+          rootMargin: rootMargin,   // adjust this to change when a section becomes active
+          threshold: 0
+        }
+      );
+
+      // Observe all headings
+      headings.forEach(heading => observer.observe(heading));
+
+      // Optional: smooth scroll when clicking a TOC link
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById(link.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      generateTOC();
+    });
+
+  </script>
+
+</body>
+
+</html>

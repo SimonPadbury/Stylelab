@@ -1,0 +1,256 @@
+---
+title: "Tables"
+description: "Basic grid tables, lined tables, and more."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Typography"
+lede: "Basic grid tables, lined tables, and more."
+---
+
+<p>A table with no additional classes have the basic reset syling. Stylelab table styles are declased on <code>table</code> classes, so that there’s no clash with styles supplied by a CMS, plugin, or datatable kit.</p>
+
+<h2>Basic table</h2>
+
+<p>Add the <code>table</code> class to style a basic table:</p>
+
+<table class="table my-3">
+  <caption>This is a Table Caption</caption>
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Table variations</h2>
+
+<p>The following alternatives to <code>table</code> have the basic table styles baked in. (So you just need e.g. <code>table-lined</code> not <code>table table-lined</code>.)</p>
+
+<ul>
+  <li><code>table-borderless</code> — same padding as <code>table</code>, but no border lines</li>
+  <li><code>table-compact</code> — less padding</li>
+  <li><code>table-lined</code> — table top line and rows bottom lines (no vertical lines)</li>
+  <li><code>table-fixed</code> — columns are equal width</li>
+  <li><code>table-striped</code> — odd rows have a nearly transparent black background in light mode, or nearly transparent white background in dark mode.</li>
+</ul>
+
+<p><code>table-compact</code></p>
+
+<table class="table-compact my-3">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>table-lined</code></p>
+
+<table class="table-lined my-3">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>table-fixed</code></p>
+
+<table class="table-fixed my-3">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1. Having different amounts of content in fixed table cells does not make the columns uneqiual width.</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>table-striped</code></p>
+
+<table class="table-striped my-3">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>table-hover-rows</code></p>
+
+<table class="table-hover-rows my-3">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Table varations can be combined, e.g. <code>table-lined table-striped table-hover-rows</code>.</p>
+
+<table class="my-3 table-lined table-striped table-hover-rows">
+  <thead>
+    <tr>
+      <th>Table Header 1</th>
+      <th>Table Header 2</th>
+      <th>Table Header 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Table content 1.1</td>
+      <td>Table content 2.1</td>
+      <td>Table content 3.1</td>
+    </tr>
+    <tr>
+      <td>Table content 1.2</td>
+      <td>Table content 2.2</td>
+      <td>Table content 3.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Overflowing tables</h2>
+
+<p>When a table is too wide for their container, wrap it <code>&lt;div class="my-3 overflow-x-auto"&gt;</code> to make it scrollable:</p>
+
+<div class="my-3 overflow-x-auto">
+  <table class="table table-grid">
+    <thead>
+      <tr>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+        <th>Column title</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+        <td>Table cell content</td>
+      </tr>
+    </tbody>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-wide-table"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-wide-table').textContent = `
+<div class="overflow-x-auto">
+  <table class="table">
+    ...
+  </table>
+</div>
+`;
+</script>

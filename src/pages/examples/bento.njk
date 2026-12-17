@@ -1,0 +1,196 @@
+---
+title: "Bento grid"
+layout: "_includes/layout-basic.njk"
+---
+
+<div class="wrap-lg mt-8 prose">
+
+  <h1>Bento grid using <code>grid-template-area</code></h1>
+
+  <p>If you want to create a large infographic with a complex bento grid, that can be done with Stylelab — it has up to 6 columns and up to 6 rows, with positioning and spanning, and 3 container query threshold tiers. And with the <code>col-span-*</code> and <code>row-span-*</code> class not being. It’s complex but doable.</p>
+
+  <p>There is another way that you may find more understandble: Using <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas">grid-template-area</a> to draw a grid.</p>
+
+  <p>There are no Stylelab classes for specifying grid-template-areas — you construct them. In the example below, I have put a grid-template-area (actually two tiers) on a CSS class named <code>infographic</code>.</p>
+
+  <p>The grid iterms can be positioned in any location within the infographic. But in the HTML, place them in the order that you want them to appear on a phone, or in the smallest container width (i.e. the DOM order).</p>
+
+</div>
+<div class="wrap-xl mt-6 prose">
+
+  <style>
+    @container (width > 28rem) {
+      .infographic {
+        grid-template-areas:
+          "ig-ma ig-ma ig-ma"
+          "ig-v1 ig-v2 ig-s1"
+          "ig-v1 ig-v2 ig-s2"
+          "ig-h1 ig-h1 ig-h1"
+          "ig-s3 ig-v3 ig-v4"
+          "ig-s4 ig-v3 ig-v4"
+          "ig-h2 ig-h2 ig-h2"
+          "ig-h3 ig-h3 ig-s5"
+          "ig-h4 ig-h4 ig-h4"
+      }
+
+      .ig-ma {
+        grid-area: ig-ma;
+      }
+
+      .ig-v1 {
+        grid-area: ig-v1;
+      }
+
+      .ig-v2 {
+        grid-area: ig-v2;
+      }
+
+      .ig-v3 {
+        grid-area: ig-v3;
+      }
+
+      .ig-v4 {
+        grid-area: ig-v4;
+      }
+
+      .ig-h1 {
+        grid-area: ig-h1;
+      }
+
+      .ig-h2 {
+        grid-area: ig-h2;
+      }
+
+      .ig-h3 {
+        grid-area: ig-h3;
+      }
+
+      .ig-h4 {
+        grid-area: ig-h4;
+      }
+
+      .ig-s1 {
+        grid-area: ig-s1;
+      }
+
+      .ig-s3 {
+        grid-area: ig-s3;
+      }
+
+      .ig-s4 {
+        grid-area: ig-s4;
+      }
+
+      .ig-s5 {
+        grid-area: ig-s5;
+      }
+    }
+
+    @container (width > 45rem) {
+      .infographic {
+        grid-template-areas:
+          "ig-v1 ig-v2 ig-h1 ig-h1 ig-s1 ig-s2"
+          "ig-v1 ig-v2 ig-ma ig-ma ig-ma ig-v3"
+          "ig-h2 ig-h2 ig-ma ig-ma ig-ma ig-v3"
+          "ig-h3 ig-h3 ig-ma ig-ma ig-ma ig-v4"
+          "ig-s3 ig-s4 ig-s5 ig-h4 ig-h4 ig-v4"
+      }
+    }
+  </style>
+
+  <div class="demo-stage">
+    <div class="infographic grid sm:equal-3-cols md:equal-6-cols gap-4">
+      <div class="ig-ma card">Main infographic content area // Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus ducimus praesentium temporibus optio! Et fugit ut officia nostrum voluptatum voluptatem quo quibusdam corporis, iure ullam earum quae, eveniet eligendi! Assumenda?</div>
+      <div class="ig-v1 card">Vertical area 1 // Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
+      <div class="ig-v2 card">Vertical area 2</div>
+      <div class="ig-h1 card">Horizontal area 1</div>
+      <div class="ig-s1 card">Single 1</div>
+      <div class="ig-s2 card">Single 2</div>
+      <div class="ig-h2 card">Horizontal area 2</div>
+      <div class="ig-h3 card">Horizontal area 3</div>
+      <div class="ig-v3 card">Vertical area 3</div>
+      <div class="ig-v4 card">Vertical area 4</div>
+      <div class="ig-h4 card">Horizontal area 4</div>
+      <div class="ig-s3 card">Single 3</div>
+      <div class="ig-s4 card">Single 4</div>
+      <div class="ig-s5 card">Single 5</div>
+    </div>
+  </div>
+
+</div>
+<div class="wrap-lg mt-6 mb-8 prose">
+
+  <div class="code-block">
+    <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+    <pre><code id="code-bento-2"></code></pre>
+  </div>
+
+  <script>
+    document.getElementById('code-bento-2').textContent = `
+<style>
+  /*
+  ig = infographic; ma = main area;
+  v = verical; h = horizontal; s = single
+  */
+  @container (width > 28rem) {
+    .infographic {
+      grid-template-areas:
+        "ig-ma ig-ma ig-ma"
+        "ig-v1 ig-v2 ig-s1"
+        "ig-v1 ig-v2 ig-s2"
+        "ig-h1 ig-h1 ig-h1"
+        "ig-s3 ig-v3 ig-v4"
+        "ig-s4 ig-v3 ig-v4"
+        "ig-h2 ig-h2 ig-h2"
+        "ig-h3 ig-h3 ig-s5"
+        "ig-h4 ig-h4 ig-h4"
+    }
+    .ig-ma { grid-area: ig-ma; }
+    .ig-v1 { grid-area: ig-v1; }
+    .ig-v2 { grid-area: ig-v2; }
+    .ig-v3 { grid-area: ig-v3; }
+    .ig-v4 { grid-area: ig-v4; }
+    .ig-h1 { grid-area: ig-h1; }
+    .ig-h2 { grid-area: ig-h2; }
+    .ig-h3 { grid-area: ig-h3; }
+    .ig-h4 { grid-area: ig-h4; }
+    .ig-s1 { grid-area: ig-s1; }
+    .ig-s3 { grid-area: ig-s3; }
+    .ig-s4 { grid-area: ig-s4; }
+    .ig-s5 { grid-area: ig-s5; }
+  }
+
+  @container (width > 45rem) {
+    .infographic {
+      grid-template-areas:
+        "ig-v1 ig-v2 ig-h1 ig-h1 ig-s1 ig-s2"
+        "ig-v1 ig-v2 ig-ma ig-ma ig-ma ig-v3"
+        "ig-h2 ig-h2 ig-ma ig-ma ig-ma ig-v3"
+        "ig-h3 ig-h3 ig-ma ig-ma ig-ma ig-v4"
+        "ig-s3 ig-s4 ig-s5 ig-h4 ig-h4 ig-v4"
+    }
+  }
+</style>
+
+<div class="infographic grid sm:equal-3-cols md:equal-6-cols gap-2">
+  <div class="ig-ma card">Main infographic content area</div>
+    <div class="ig-v1">Vertical area 1</div>
+    <div class="ig-v2">Vertical area 2</div>
+    <div class="ig-h1">Horizontal area 1</div>
+    <div class="ig-s1">Single 1</div>
+    <div class="ig-s2">Single 2</div>
+    <div class="ig-h2">Horizontal area 2</div>
+    <div class="ig-h3">Horizontal area 3</div>
+    <div class="ig-v3">Vertical area 3</div>
+    <div class="ig-v4">Vertical area 4</div>
+    <div class="ig-h4">Horizontal area 4</div>
+    <div class="ig-s3">Single 3</div>
+    <div class="ig-s4">Single 4</div>
+    <div class="ig-s5">Single 5</div>
+</div>
+`;
+  </script>
+
+  <p><strong>Note:</strong> The assigning classes (in this example, <code>ig-ma</code>, <code>ig-v1</code>, etc.) need to be within the smaller container query.</p>
+
+</div>

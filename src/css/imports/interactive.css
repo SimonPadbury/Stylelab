@@ -1,0 +1,153 @@
+/* Switch */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch input {
+  /* Visually hidden but still accessible */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 2.75em;
+  height: 1.5em;
+  padding: 0.15em;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--s-pill);
+  corner-shape: unset;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.switch-thumb {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--ink);
+  border-radius: 50%;
+  corner-shape: unset;
+  box-shadow: var(--bs-1);
+  transition: translate 0.15s var(--ease-out, ease);
+}
+
+/* Checked state */
+.switch:has(input:checked) .switch-track {
+  background: var(--ink-soft);
+}
+
+.switch:has(input:checked) .switch-thumb {
+  translate: 1.2em 0;
+}
+
+.switch:has(input:focus-visible) .switch-track {
+  outline: var(--focus-width, 2px) solid var(--focus-ring);
+  outline-offset: var(--focus-offset, 2px);
+}
+
+.switch:has(input:disabled) {
+  opacity: var(--muted, 0.5);
+  cursor: not-allowed;
+}
+
+/* Details */
+
+.details {
+  padding-block: var(--s-2);
+  & + details {
+    margin-top: 0;
+    border-top: var(--b-thin);
+  }
+}
+
+.details > summary {
+  position: relative;
+  padding: var(--s-2);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: var(--t-semibold);
+  list-style: none;
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    right: var(--s-2);
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    background: currentColor;
+    transform: translateY(-50%);
+  }
+  &::after {
+    transform: translateY(-50%) rotate(90deg);
+  }
+}
+
+.details[open] > summary::after {
+  display: none;
+}
+
+.details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  margin-inline: var(--s-2);
+  transition:
+    block-size 0.3s,
+    content-visibility 0.3s;
+  transition-behavior: allow-discrete;
+}
+
+.details[open]::details-content {
+  block-size: auto;
+}
+
+/* Dialog */
+
+dialog {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    display 1s allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 0%);
+  transition:
+    background-color 1s ease,
+    display 1s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background-color: rgb(0 0 0 / 0%);
+  }
+}

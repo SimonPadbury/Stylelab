@@ -1,0 +1,246 @@
+---
+title: "Cheatsheet"
+description: "A quick reference for the most useful classes and utilities in Stylelab."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Workshop"
+lede: "A quick reference for the most useful classes and utilities in Stylelab."
+---
+
+<h2>Container Queries</h2>
+
+<table class="table table-lined table-fixed">
+  <tbody>
+    <tr>
+      <td><code>&lt;body&gt;</code>, <code>container</code> class</td>
+      <td>container-type: inline-size</td>
+    </tr>
+    <tr>
+      <td>Container query prefixes</td>
+      <td><code>sm:</code> 448px (28rem) <br> <code>md:</code> 720px (45rem) <br> <code>lg:</code> 1024px (64rem)</td>
+    </tr>
+    <tr>
+      <td>Layout classes that can take a container query prefix</td>
+      <td><code>fixed</code>, <code>sticky</code>, <code>flex</code>, <code>grid</code>, <code>hidden</code>, <code>hidden-below</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Responsive using <code>clamp()</code></h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Typographic scale<br>— used for heading font-size, and some utilities</td>
+    <td>1.2 &rarr; 1.25</td>
+  </tr>
+  <tr>
+    <td>Text wraps</td>
+    <td><code>reader</code>, <code>display</code></td>
+  </tr>
+  <tr>
+    <td>Spacing <br>— Used in tokens <code>--s-3</code> and <code>--s-4</code></td>
+    <td>padding, margin, gap, and border radius</td>
+  </tr>
+</table>
+
+<h2>Typography</h2>
+
+<p>Stylelab classless typography styling already makes content look good.</p>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Inline text sizing using heading classes <br>— Doesn’t directly affect SEO|but impacts UX</td>
+    <td><code>h1</code>, <code>h2</code>, <code>h3</code>, <code>h4</code>, <code>h5</code>, <code>h6</code></td>
+  </tr>
+  <tr>
+    <td>Other inline text sizing</td>
+    <td><code>t-sm</code>, <code>t-lg</code></td>
+  </tr>
+  <tr>
+    <td>Responsive wraps for text sizing</td>
+    <td><code>reader</code>, <code>display</code></td>
+  </tr>
+  <tr>
+    <td>Weight</td>
+    <td><code>t-thin</code>, <code>t-normal</code>, <code>t-semibold</code>, <code>t-bold</code>, <code>t-heavy</code></td>
+  </tr>
+  <tr>
+    <td>Typeface</td>
+    <td><code>t-sans</code>, <code>t-serif</code>, <code>t-mono</code></td>
+  </tr>
+  <tr>
+    <td>Style</td>
+    <td><code>t-italic</code>, <code>t-muted</code>, <code>t-uppercase</code>, <code>eyebrow</code>, <code>lede</code></td>
+  </tr>
+  <tr>
+    <td>Text alignment <br>— With <code>{sm|md|lg}:</code> container query prefix options</td>
+    <td><code>t-left</code>, <code>t-center</code>, <code>t-right</code></td>
+  </tr>
+  <tr>
+    <td>Prose text flow <br>— Adds whitespace between blocks of prose text using the owl selector and top margin (using <code>em</code> so that headings get more space)</td>
+    <td><code>prose</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Link decoration <br>— Links are underlined by default</td>
+    <td><code>t-underline-{none|hover-only}</code>, <code>links-underline-{none|hover-only}</code>, <code>panel-link</code>, <code>panel-name</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Other</td>
+    <td><code>eyebrow</code> <code>lede</code>, <code>pullquote</code>
+    </td>
+  </tr>
+</table>
+
+<h2>Colors</h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Utility class prefixes for background|text|and border colors</td>
+    <td><code>bg-</code> | <code>t-</code> | <code>b-</code></td>
+  </tr>
+  <tr>
+    <td>Semantic name colors</td>
+    <td><code>surface</code>, <code>ink</code>, <code>brand</code>, <code>accent</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
+  </tr>
+  <tr>
+    <td>Lightness variants (used separately from colors)</td>
+    <td><code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code><br>
+      Usage e.g. <code>bg-brand bg-700</code></td>
+  </tr>
+  <tr>
+    <td>Dark theme prefix (for lightness variants)</td>
+    <td><code>dark:</code><br>
+      Usage e.g. <code>bg-brand bg-700 dark:bg-300</code></td>
+  </tr>
+  <tr>
+    <td>surfaces <br>— 3 layers: surface-inset|surface|surface-raised</td>
+    <td><code>bg-surface-inset</code>, <code>bg-surface</code>, <code>bg-surface-raised</code> (not border or text)</td>
+    </td>
+  </tr>
+  <tr>
+    <td>Other</td>
+    <td><code>{b|bg}-transparent</code> (not text)<br>
+      <code>{b|bg}-currentColor</code> (not text)<br>
+      <code>{b|t|bg}-black</code><br>
+      <code>{b|t|bg}-white</code>
+    </td>
+  </tr>
+</table>
+
+<h2>Layout</h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Wrappers</td>
+    <td><code>wrap</code>, <code>wrap-{xs|sm|md|lg|xl}</code></td>
+  </tr>
+  <tr>
+    <td>Widths</td>
+    <td><code>w-{xs|sm|md|lg|xl}</code><br><code>w-100%</code>, <code>w-100vw</code>, <code>w-max-100vw</code>, <code>w-fit-content</code>, <code>w-auto</code></td>
+  </tr>
+  <tr>
+    <td>Heights</td>
+    <td><code>h-100%</code>, <code>h-100dvh</code>, <code>h-min-100dvh</code>, <code>h-max-100dvh</code></td>
+  </tr>
+  <tr>
+    <td>Width and height both 100%</td>
+    <td>See <code>area-fill</code> below (requires a relative context)</td>
+  </tr>
+  <tr>
+    <td>Squares <br>— For icons and author photos</td>
+    <td><code>square-{1|2|3}</code></td>
+  </tr>
+  <tr>
+    <td>Positions</td>
+    <td><code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code><br>
+      <code>top-0</code>, <code>right-0</code>, <code>bottom-0</code>, <code>left-0</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Area-fill <br>— Uses <code>inset-0; width: 100%; height: 100%</code> and requires a a relative context</td>
+    <td><code>area-fill</code></td>
+  </tr>
+  <tr>
+    <td>Z-index <br>—five low, five high</td>
+    <td><code>z-{0|1|2|3|4}</code>, <code>z-{1000|1001|1002|1003|1004}</code></td>
+  </tr>
+  <tr>
+    <td>Flexbox <br>— All with <code>{sm|md|lg}:</code> container query prefix options</td>
+    <td><code>flex</code>, <code>flex-column</code>, <code>flex-wrap</code>, <code>flex-start</code>, <code>flex-center</code>, <code>flex-end</code>, <code>flex-top</code>, <code>flex-middle</code>, <code>flex-bottom</code>, <code>flex-space-between</code>, <code>flex-space-around</code></td>
+  </tr>
+  <tr>
+    <td>Flexbox components</td>
+    <td><code>cluster</code>, <code>stack</code>, <code>midfield</code></td>
+  </tr>
+  <tr>
+    <td>Gaps <br>— Used by both flexbox and grid</td>
+    <td><code>gap-{0|1|2|3|4}</code></td>
+  </tr>
+  <tr>
+    <td>Grid system <br>— For when you want grid cell positioning and spanning control for up to 4 columns and 4 rows (two dimensional grid). With with <code>{sm|md|lg}:</code> container query prefix options.</td>
+    <td><code>grid</code>, <code>grid-bento</code>, <code>grid-dense</code>, <code>grid-auto-rows-equal</code>, <code>equal-{2|3|4}-cols</code><br>
+      <code>col-{1|2|3|4}</code>, <code>col-span-{2|3|4}</code>,
+      <code>row-{1|2|3|4}</code>, <code>row-span-{2|3|4}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Grid components</td>
+    <td><code>auto-grid</code>, <code>content-grid</code>, <code>pile</code>, <code>reel</code></td>
+  </tr>
+  <tr>
+    <td>Invisibility</td>
+    <td><code>hidden</code>,<code>{sm|md|lg}:hidden</code>, <code>{sm|md|lg}:hidden-below</code></td>
+  </tr>
+</table>
+
+<h2>Decoration</h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Margin</td>
+    <td><code>m-{0|1|2|3|4}</code>,<br>
+      <code>m{t|r|b|l|x|y}-{0|1|2|3|4|auto}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Padding</td>
+    <td><code>p-{0|1|2|3|4}</code>,<br>
+      <code>p{t|r|b|l|x|y}-{0|1|2|3|4}</code>,<br>
+      <code>p-cell</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Rounded corners (border radius)</td>
+    <td><code>r-{0|1|2|3|4|pill}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Gap (flexbox and grid)</td>
+    <td><code>gap-{0|1|2|3|4}</code></code>
+    </td>
+  </tr>
+  <tr>
+    <td>Borders <br>— Default color semi-transparent light ink. See also border colors.</td>
+    <td><code>b-{0|thin|thick|heavy}</code>, <br><code>b{t|r|b|l}-{0|thin|thick|heavy}</code></td>
+  </tr>
+  <tr>
+    <td>Box shadows</td>
+    <td><code>bs-{1|2|3}</code></td>
+  </tr>
+  <tr>
+    <td>Image handling</td>
+    <td><code>img-contain</code>, <code>img-cover</code>, <code>img-cover-{t|tr|r|br|b|bl|l|tl}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Filter and glass overlays <br>— Pair with <code>bg-{color}</code> (and <code>bg-{lightness}</code>)</td>
+    <td><code>bg-filter</code>, <code>bg-glass-1</code>, <code>bg-glass-2</code>, <code>bg-glass-3</code> (not border or text)
+    </td>
+  </tr>
+  <tr>
+    <td>Gradient overlays</td>
+    <td><code>overlay-slope</code>, <code>overlay-slope-strong</code>, <code>overlay-clear-middle</code>, <code>overlay-vignette</code></td>
+  </tr>
+
+</table>

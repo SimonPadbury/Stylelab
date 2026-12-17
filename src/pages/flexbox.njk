@@ -1,0 +1,159 @@
+---
+title: "Flexbox layouts"
+description: "A highly versatile flex system with container query tiers."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Layouts"
+lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <code>md</code>, and <code>lg</code> container width tiers. Plus a few popular components."
+---
+
+
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox">CSS flexbox</a> is used in Stylelab’s <code>flex</code> system. See <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">A Complete CSS Flexbox Layout Guide (CSS Tricks)</a> to learn flexbox.</p>
+
+<p>Flexbox wrap options in Stylelab:</p>
+
+<ul>
+  <li><code>flex</code> — flexbox context</li>
+  <li><code>flex-wrap</code> — allows wrapping of flex items (default is no wrap)</li>
+  <li><code>flex-column</code> — switches flexbox behavior to column(s) (default is row(s))</li>
+  <li><code>flex-row</code> — reverts flexbox behaior to row(s)</li>
+  <li><code>flex-grow-auto</code> – makes flex items fill a row width (or column height), with each item width (or height) depending on its content</li>
+  <code>flex-grow-equal</code> — makes flex items fill a row width (or column height), with each item width a equal fraction of the full row width (or column height)
+</ul>
+
+<p>Per flex item:</p>
+
+<ul>
+  <li><code>grow</code> — makes a single item width (or height) grow</li>
+</ul>
+
+<p>For flex item positioning, see <a href="{{ baseUrl}}positioning/#universal-justification-and-alignment">universal justification and alignment</a>.</p>
+
+<h2>Setting up a flexbox</h2>
+
+<p>Every utility class above also has container query width tier variants, <code>sm:flex</code>, <code>md:flex</code>, etc.</p>
+
+<p>The <code>flex</code> wrap sets up a flexbox (usually a row).</p>
+
+<div class="my-3 flex">
+  <div class="b-thin p-cell bg-surface-inset">One</div>
+  <div class="b-thin p-cell bg-surface-inset">Two</div>
+  <div class="b-thin p-cell bg-surface-inset">Three</div>
+  <div class="b-thin p-cell bg-surface-inset">Four</div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-flex"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-flex').textContent = `
+<div class="flex">
+  <div>One</div>
+  <div>Two</div>
+  <div>Three</div>
+  <div>Four</div>
+</div>
+`;
+</script>
+
+<p>A gap can be added by including <code>gap-{0, 1, 2, 3, 4, 5, 6}</code> on the flex wrap. The gap utility works for both flex and grid, and it uses the Stylelab’s spacing variables <code>var(--s-{1, 2, 3, 4, 5, 6})</code>.</p>
+
+<p>Example <code>flex gap-4</code>:</p>
+
+<div class="my-3 flex gap-4">
+  <div class="b-thin p-cell bg-surface-inset">One</div>
+  <div class="b-thin p-cell bg-surface-inset">Two</div>
+  <div class="b-thin p-cell bg-surface-inset">Three</div>
+  <div class="b-thin p-cell bg-surface-inset">Four</div>
+</div>
+
+<p>Add the <code>flex-wrap</code> modifier in you want flex-items to wrap. Add <code>flex-column</code> if you want the flexbox to stack as a column instead of a row.</p>
+
+<h2>Growing flex items</h2>
+
+<h3>On the wrap</h3>
+
+<p><code>flex-grow-auto</code> makes flex items expand according to their content, to fill a row (or column) 100%. <code>flex-grow-equal</code> makes the grow equally.</p>
+
+<p><code>flex-grow-equal</code>:</p>
+
+<div class="my-3 flex flex-grow-equal">
+  <div class="b-thin p-cell bg-surface-inset">One</div>
+  <div class="b-thin p-cell bg-surface-inset">Two</div>
+  <div class="b-thin p-cell bg-surface-inset">Three</div>
+  <div class="b-thin p-cell bg-surface-inset">Four</div>
+</div>
+
+<h3>On individual items</h3>
+
+<p>To make a single flex-item expand, give it the <code>grow</code> class (only works inside a flexbox).</p>
+
+<div class="my-3 flex gap-2">
+  <div class="b-thin p-cell bg-surface-inset">(no grow)</div>
+  <div class="grow b-thin p-cell bg-surface-inset">Has <code>grow</code></div>
+</div>
+
+<p>For positioning of items within a flexbox, see <a href="#universal-justification-and-alignment">universal justification and alignment</a> below.</p>
+
+<h2>Components</h2>
+
+<p>Besides the <code>flex / flex-*</code> layout utilities, that you can use the following shortcuts for common design patterns.</p>
+
+<h3>Cluster</h3>
+
+<p><code>cluster</code> aligns items along the midline, and allows them to wrap. It has a built-in gap that you can override using a <code>gap-*</code> utility. Good for clusters of tags and button links. good for use within menu lists and card components where you want even spacing.</p>
+
+<div class="demo-stage">
+  <div class="cluster">
+    <a class="btn" href="#/">Services</a>
+    <a class="btn" href="#/">Products</a>
+    <a class="btn" href="#/">Sale</a>
+    <a class="btn" href="#/">About</a>
+    <a class="btn" href="#/">Blog</a>
+    <a class="btn" href="#/">Contact</a>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-cluster"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cluster').textContent = `
+<div class="cluster">
+  <a class="btn" href="#/">Services</a>
+  <a class="btn" href="#/">Products</a>
+  <a class="btn" href="#/">Sale</a>
+  <a class="btn" href="#/">About</a>
+  <a class="btn" href="#/">Blog</a>
+  <a class="btn" href="#/">Contact</a>
+</div>
+`;
+</script>
+
+<h3>Stack</h3>
+
+<p><code>stack</code> is a vertical flexbox with a built-in gap (that you can override). Flex items stretch to 100% of the wrap width.</p>
+
+<div class="stack">
+  <span class="card">1</span>
+  <span class="card">2</span>
+  <span class="card">3</span>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-stack"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-stack').textContent = `
+<div class="stack">
+  <span class="card">1</span>
+  <span class="card">2</span>
+  <span class="card">3</span>
+</div>
+`;
+</script>

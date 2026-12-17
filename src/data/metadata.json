@@ -1,0 +1,11 @@
+{
+  "site": {
+    "title": "Stylelab",
+    "version": "1-alpha",
+    "cssmin_filesize": "43 KB",
+    "cssgzip_filesize": "10 KB",
+    "description": "Modern CSS. Most of what you need. All of it ships.",
+    "author": "Simon Padbury",
+    "baseUrl": "/"
+  }
+}

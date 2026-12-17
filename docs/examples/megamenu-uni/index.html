@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Megamenu (University) | Stylelab | Stylelab  </title>
+  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+    
+
+    <main id="site-main" class="grow">
+      
+      
+<style>
+  :root {
+    --megamenu-h: 4.25rem;
+    --surface: #fff;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  .megamenu-header {
+    height: var(--megamenu-h);
+  }
+
+  .megamenu-mobile-button {
+    display: none;
+    margin-left: var(--s-1);
+  }
+
+  /* Desktop popover megamenus */
+
+  .megamenu {
+    position: fixed;
+    top: var(--megamenu-h);
+    border: var(--b-thin);
+    border-radius: 0 0 1rem 1rem;
+    background: var(--surface);
+    box-shadow: var(--bs-3);
+  }
+
+  /* Mobile modal dialog */
+
+  .mobile-dialog {
+    width: var(--w-sm);
+    height: 100dvh;
+    padding: 0;
+    background: var(--surface-raised);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    translate: -100% 0;
+    transition:
+      translate 0.25s ease,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+
+    &[open] {
+      translate: 0 0;
+    }
+  }
+
+  .mobile-dialog .details summary {
+    padding-inline: var(--s-4);
+
+    &::before,
+    &::after {
+      right: var(--s-4);
+    }
+  }
+
+  .mobile-details-content {
+    padding-inline: var(--s-2);
+  }
+
+  @starting-style {
+    .mobile-dialog[open] {
+      translate: -100% 0;
+    }
+
+    .mobile-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Contact dialog */
+
+  .contact-dialog {
+    transform: translateY(40px) scale(0.75);
+    transition:
+      opacity var(--motion-med) ease,
+      transform var(--motion-med) var(--ease-out),
+      display var(--motion-med) allow-discrete,
+      overlay var(--motion-med) allow-discrete;
+  }
+
+  .contact-dialog[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .contact-dialog[open] {
+      opacity: 0;
+      transform: translateY(40px) scale(0.75);
+    }
+  }
+
+  @container (width < 720px) {
+    .megamenu-desktop-nav {
+      display: none;
+    }
+
+    .megamenu-mobile-button {
+      display: block;
+    }
+
+    .hero {
+      min-height: 65svh;
+    }
+
+    .megamenu {
+      display: none;
+    }
+  }
+
+  @container (width >=720px) {
+    .mobile-dialog {
+      display: none;
+    }
+
+    .contact-mobile {
+      display: none;
+    }
+  }
+
+  .mobile-dialog {
+    transition:
+      translate var(--motion-slow) var(--ease-out),
+      display var(--motion-slow) allow-discrete,
+      overlay var(--motion-slow) allow-discrete;
+  }
+
+  .mobile-dialog::backdrop {
+    transition:
+      opacity var(--motion-med) ease,
+      display var(--motion-med) allow-discrete,
+      overlay var(--motion-med) allow-discrete;
+  }
+
+  @starting-style {
+    .contact-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .mega-group,
+    .contact-dialog {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ======================================================= */
+
+  /* Demo page */
+
+  .hero {
+    min-height: 85svh;
+    background:
+      radial-gradient(circle at bottom left, #b3dfff 0%, transparent 65%),
+      radial-gradient(circle at top right, #f2ff7d 0%, transparent 35%);
+  }
+
+  .demo-section {
+    min-height: 70svh;
+
+    &:nth-child(odd) {
+      background: #f8fafc;
+    }
+  }
+</style>
+
+<div class="megamenu-header sticky top-0 z-1000 bs-1 bg-white bg-filter-3 bg-glass-3">
+  <div class="wrap py-3 flex justify-between items-center">
+    <a id="brand" class="h5 t-bold t-underline-none" href="#">Stylelab University</a>
+    <nav class="megamenu-desktop-nav cluster" aria-label="Main navigation">
+      <button class="nav-trigger btn-simple" type="button" popovertarget="academics-menu">
+        For Academics
+      </button>
+      <button class="nav-trigger btn-simple" type="button" popovertarget="services-menu">
+        Student Life
+      </button>
+      <a class="btn btn-simple" href="#about">About us</a>
+      <button class="megamenu-contact-button contact-open btn-simple ui-success" type="button" aria-label="Open contact form">
+        Contact us
+      </button>
+    </nav>
+
+    <button class="megamenu-contact-button contact-open contact-mobile ml-auto mr-2 btn-simple ui-success" type="button" aria-label="Open contact form">
+      Contact us
+    </button>
+    <button class="megamenu-mobile-button p-0" type="button" aria-label="Open mobile menu" aria-controls="megamenu-mobile" title="Mobile menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="megamenu wrap-xl" id="academics-menu" popover="auto">
+  <div class="p-6">
+    <div class="mb-5 bb-thin pb-5 flex justify-between">
+      <h2 class="h5">For Academics</h2>
+      <a class="t-underline-hover-only" href="*/">See all →</a>
+    </div>
+    <div class="grid md:equal-2-cols lg:equal-4-cols gap-6">
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Undergraduate Programs</h3>
+        <p class="mb-4 t-muted">
+          Explore bachelor’s degrees, majors, and pathways designed for
+          first-time and transfer students.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Bachelor’s Degrees</a></li>
+          <li><a href="#/">Majors & Minors</a></li>
+          <li><a href="#/">Honors College</a></li>
+          <li><a href="#/">Pre-Professional Tracks</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Graduate & Professional</h3>
+        <p class="mb-4 t-muted">
+          Advance your career with master’s, doctoral, and professional
+          programs across disciplines.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Master’s Programs</a></li>
+          <li><a href="#/">Doctoral Degrees</a></li>
+          <li><a href="#/">Professional Schools</a></li>
+          <li><a href="#/">Online & Hybrid Options</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Colleges & Schools</h3>
+        <p class="mb-4 t-muted">
+          Discover the academic home that matches your interests and goals.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">College of Arts & Sciences</a></li>
+          <li><a href="#/">School of Business</a></li>
+          <li><a href="#/">College of Engineering</a></li>
+          <li><a href="#/">School of Education</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Academic Resources</h3>
+        <p class="mb-4 t-muted">
+          Find the tools, calendars, and support that help you succeed in
+          your studies.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Course Catalog</a></li>
+          <li><a href="#/">Academic Calendar</a></li>
+          <li><a href="#/">Advising & Tutoring</a></li>
+          <li><a href="#/">Study Abroad</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="megamenu wrap-xl" id="services-menu" popover="auto">
+  <div class="p-6">
+    <div class="mb-5 bb-thin pb-5 flex justify-between">
+      <h2 class="h5">Student Life & Services</h2>
+      <a class="t-underline-hover-only" href="#/">Explore all services →</a>
+    </div>
+    <div class="grid md:equal-2-cols lg:equal-4-cols gap-6">
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Admissions & Aid</h3>
+        <p class="mb-4 t-muted">
+          Everything you need to apply, visit, and fund your education.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">How to Apply</a></li>
+          <li><a href="#/">Tuition & Fees</a></li>
+          <li><a href="#/">Scholarships & Financial Aid</a></li>
+          <li><a href="#/">Visit Campus</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Campus Life</h3>
+        <p class="mb-4 t-muted">
+          Get involved, live on campus, and make the most of university
+          life.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Housing & Dining</a></li>
+          <li><a href="#/">Student Organizations</a></li>
+          <li><a href="#/">Athletics & Recreation</a></li>
+          <li><a href="#/">Arts & Culture</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Support Services</h3>
+        <p class="mb-4 t-muted">
+          Access advising, health, career, and specialized support when you
+          need it.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Career Services</a></li>
+          <li><a href="#/">Health & Counseling</a></li>
+          <li><a href="#/">Disability Resources</a></li>
+          <li><a href="#/">International Student Services</a></li>
+        </ul>
+      </div>
+      <div class="mega-group subgrid row-span-3 gap-2">
+        <h3 class="h6 t-uppercase t-loose-1">Campus Resources</h3>
+        <p class="mb-4 t-muted">
+          Libraries, technology, safety, and everyday services that keep
+          campus running.
+        </p>
+        <ul class="link-list">
+          <li><a href="#/">Library & Research</a></li>
+          <li><a href="#/">IT Help Desk</a></li>
+          <li><a href="#/">Campus Safety</a></li>
+          <li><a href="#/">Transportation & Parking</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog class="mobile-dialog" id="megamenu-mobile">
+  <div class="bb-thin p-cell flex justify-between items-center">
+    <h2 class="h5">Menu</h2>
+    <button class="mobile-close btn-simple p-0 r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="Main navigation">
+    <!-- For Academics -->
+    <div class="mt-3 p-4">
+      <h3 class="h4 t-bold">For Academics</h3>
+    </div>
+    <details class="details">
+      <summary>Undergraduate Programs</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Explore bachelor’s degrees, majors, and pathways designed for
+            first-time and transfer students.
+          </p>
+          <ul class="link-list t-semibold">
+            <li><a href="#/">Bachelor’s Degrees</a></li>
+            <li><a href="#/">Majors & Minors</a></li>
+            <li><a href="#/">Honors College</a></li>
+            <li><a href="#/">Pre-Professional Tracks</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Graduate & Professional</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Advance your career with master’s, doctoral, and professional
+            programs across disciplines.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">Master’s Programs</a></li>
+            <li><a href="#/">Doctoral Degrees</a></li>
+            <li><a href="#/">Professional Schools</a></li>
+            <li><a href="#/">Online & Hybrid Options</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Colleges & Schools</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Discover the academic home that matches your interests and
+            goals.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">College of Arts & Sciences</a></li>
+            <li><a href="#/">School of Business</a></li>
+            <li><a href="#/">College of Engineering</a></li>
+            <li><a href="#/">School of Education</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Academic Resources</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Find the tools, calendars, and support that help you succeed in
+            your studies.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">Course Catalog</a></li>
+            <li><a href="#/">Academic Calendar</a></li>
+            <li><a href="#/">Advising & Tutoring</a></li>
+            <li><a href="#/">Study Abroad</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <p class="p-4">
+      <a class="t-underline-hover-only" href="#/">See all for academics →</a>
+    </p>
+
+    <!-- Student Life -->
+    <div class="mt-6 p-4">
+      <h3 class="h4 t-bold">Student life & services</h3>
+    </div>
+    <details class="details">
+      <summary>Admissions & Aid</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Everything you need to apply, visit, and fund your education.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">How to Apply</a></li>
+            <li><a href="#/">Tuition & Fees</a></li>
+            <li><a href="#/">Scholarships & Financial Aid</a></li>
+            <li><a href="#/">Visit Campus</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Campus Life</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Get involved, live on campus, and make the most of university
+            life.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">Housing & Dining</a></li>
+            <li><a href="#/">Student Organizations</a></li>
+            <li><a href="#/">Athletics & Recreation</a></li>
+            <li><a href="#/">Arts & Culture</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Support Services</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Access advising, health, career, and specialized support when
+            you need it.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">Career Services</a></li>
+            <li><a href="#/">Health & Counseling</a></li>
+            <li><a href="#/">Disability Resources</a></li>
+            <li><a href="#/">International Student Services</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="details">
+      <summary>Campus Resources</summary>
+      <div class="mobile-details-content">
+        <div class="mobile-group py-4 stack gap-4">
+          <p class="t-muted">
+            Libraries, technology, safety, and everyday services that keep
+            campus running.
+          </p>
+          <ul class="link-list">
+            <li><a href="#/">Library & Research</a></li>
+            <li><a href="#/">IT Help Desk</a></li>
+            <li><a href="#/">Campus Safety</a></li>
+            <li><a href="#/">Transportation & Parking</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <p class="p-4">
+      <a class="t-underline-hover-only" href="#/">Explore all services →</a>
+    </p>
+    <p class="mt-6 bt-thin p-4">
+      <a href="#About">About us</a>
+    </p>
+  </nav>
+</dialog>
+
+<dialog class="contact-dialog w-sm m-auto b-thin r-4 p-0 bg-surface-raised" id="contact-dialog">
+  <div class="bb-thin p-cell flex justify-between items-center">
+    <h2 class="h4">Contact us</h2>
+    <button class="contact-close btn-sm btn-simple p-0 r-pill" type="button" aria-label="Close contact form">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+  <form class="px-4 py-6 stack" method="dialog">
+    <div class="field">
+      <label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="field">
+      <label for="contact-company">Company</label><input id="contact-company" name="company" autocomplete="organization" />
+    </div>
+    <div class="field">
+      <label for="contact-message">How can we help?</label><textarea id="contact-message" name="message" required></textarea>
+    </div>
+    <div class="form-actions pt-4 flex justify-end gap-2">
+      <button class="contact-cancel" type="button">Cancel</button><button class="ui-brand" type="submit">Send enquiry</button>
+    </div>
+  </form>
+</dialog>
+
+<main>
+  <section class="hero midfield px-4 py-8">
+    <div class="w-lg stack gap-6">
+      <p class="eyebrow t-center">Native responsive navigation</p>
+      <div class="promo t-center">
+        <h1>Modern HTML megamenu,<br />without the machinery.</h1>
+      </div>
+      <p class="w-md mx-auto reader t-balance t-center">
+        Desktop uses native popovers and broad four-column navigation panels.
+        Phones use a modal dialog and details groups.
+      </p>
+    </div>
+  </section>
+
+  <section class="demo-section p-6 flex flex-column justify-center" id="academics">
+    <div class="wrap">
+      <div class="w-md prose">
+        <div class="display">
+          <h2>For Academics around Campus</h2>
+        </div>
+        <p>
+          The desktop menu makes categories immediately scannable. The
+          mobile version preserves the same hierarchy vertically instead of
+          squeezing four columns onto a narrow screen.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section p-6 flex flex-column justify-center" id="services">
+    <div class="wrap">
+      <div class="w-md prose">
+        <div class="display">
+          <h2>Student Life & Services</h2>
+        </div>
+        <p>
+          Open the Services megamenu on desktop, then resize below 760px to
+          see the same navigation hierarchy presented within the mobile
+          dialog.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="demo-section p-6 flex flex-column justify-center" id="about">
+    <div class="wrap">
+      <div class="w-md prose">
+        <div class="display">
+          <h2>About us</h2>
+        </div>
+        <p>
+          Simple destinations do not need another disclosure level and
+          remain ordinary links.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap-md mt-6 bt-thin py-4">
+  <p class="t-center">A <a href="/stylelab/">Stylelab</a> demo.</p>
+</footer>
+
+<script>
+  const mobileMenu = document.querySelector("#megamenu-mobile");
+  const menuButton = document.querySelector(".megamenu-mobile-button");
+  const closeButton = document.querySelector(".mobile-close");
+  const contactDialog = document.querySelector("#contact-dialog");
+  const megamenus = document.querySelectorAll(".megamenu[popover]");
+
+  function closeMobileDisclosures() {
+    mobileMenu.querySelectorAll("details[open]").forEach((details) => {
+      details.open = false;
+    });
+  }
+
+  function closeOpenMegamenus() {
+    megamenus.forEach((menu) => {
+      if (menu.matches(":popover-open")) menu.hidePopover();
+    });
+  }
+
+  menuButton.addEventListener("click", () => mobileMenu.showModal());
+  closeButton.addEventListener("click", () => mobileMenu.close());
+
+  /* Reset disclosure state after any dismissal: close button, Esc, link, etc. */
+  mobileMenu.addEventListener("close", closeMobileDisclosures);
+
+  mobileMenu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) mobileMenu.close();
+  });
+
+  document.querySelectorAll(".contact-open").forEach((button) => {
+    button.addEventListener("click", () => contactDialog.showModal());
+  });
+
+  document
+    .querySelector(".contact-close")
+    .addEventListener("click", () => contactDialog.close());
+  document
+    .querySelector(".contact-cancel")
+    .addEventListener("click", () => contactDialog.close());
+
+  /* Orientation/layout tidy-up. Intentionally leaves the contact dialog open. */
+  let lastViewportWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    const width = window.innerWidth;
+    if (width === lastViewportWidth) return;
+    lastViewportWidth = width;
+
+    if (mobileMenu.open) mobileMenu.close();
+    closeOpenMegamenus();
+  });
+</script>
+    </main>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+</body>
+
+</html>

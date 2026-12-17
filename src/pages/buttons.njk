@@ -1,0 +1,161 @@
+---
+title: "Buttons"
+description: ""
+layout: "_includes/layout-with-sidebar.njk"
+category: "Components"
+lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
+---
+
+<h2>Basic buttons</h2>
+
+<form class="cluster">
+  <button type="button" name="button">Button</button>
+  <input type="button" name="input" value="Input Button">
+  <input type="submit" name="submit" value="Submit Button">
+  <input type="reset" name="reset" value="Reset Button">
+  <a class="btn" href="#/">Link</a>
+</form>
+
+<p>The <code>btn</code> class makes a link look the same as a button (with the same focus ring).</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-basic-buttons"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-basic-buttons').textContent = `
+<button type="button" name="button">Button</button>
+
+<input type="button" name="input" value="Input Button">
+
+<input type="submit" name="submit" value="Submit Button">
+
+<input type="reset" name="reset" value="Reset Button">
+
+<a class="btn" href="#/">Link</a>
+`;
+</script>
+
+<h2>Stretched buttons</h2>
+
+<p>Adding some inline padding.</p>
+
+<div class="cluster">
+  <button type="button" name="button">Button</button>
+  <button class="px-6" type="button" name="button">With px-6</button>
+</div>
+
+<p>For full-width, add <code>w-100%</code>.</p>
+
+<button class="w-100%" type="button" name="button">Full-width button</button>
+
+<p>Since Stylelab buttons already have <code>display: inline-flex</code>, <a href="{{ baseUrl }}layout/#flexbox">flexbox</a> modifiers work in buttons. Buttons come with built-in gap <code>var(--s-1)</code>, but you can override that.</p>
+
+<a class="btn w-100% justify-between gap-1" href="#/">
+  Link
+  <span>&rarr;</span>
+</a>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-stretched-buttons"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-stretched-buttons').textContent = `
+<button class="px-4" type="button" name="button">With px-4</button>
+
+<button class="w-100%" type="button" name="button">Full-width button</button>
+
+<a class="btn w-100% justify-between gap-1" href="#/">
+  Link
+  <span>&rarr;</span>
+</a>
+`;
+</script>
+
+<h2>Button variations</h2>
+
+<p>Stylelab buttons can accommodate icons of different sizes, up to 1.5em. If text is 1rem (16px), that means 24px icon height.</p>
+
+<button class="r-pill">Search <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
+    <path d="m21 21-4.34-4.34" />
+    <circle cx="11" cy="11" r="8" />
+  </svg></button>
+
+<p>Buttons come with comfortable padding that’s twice as wide as it is high, using <code>--s-cell</code> (same as for table cells). If you want a <em>square button</em> e.g. for a single claracter or icon, simply add <code>p-0</code>. The equal min-width and height will then make the button a square. Adding <code>r-pill</code> will make a circlar button.</p>
+
+<div class="cluster">
+  <button class="p-0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round preview-icon">
+      <circle cx="12" cy="8" r="5" />
+      <path d="M20 21a8 8 0 0 0-16 0" />
+    </svg></button>
+  <button class="p-0 r-pill"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
+      <path d="m21 21-4.34-4.34" />
+      <circle cx="11" cy="11" r="8" />
+    </svg></button>
+</div>
+
+<h2>Buttons and UI colors</h2>
+
+<p><a href="{{ baseUrl }}ui-colors">User interface colors</a> can be added using the <code>ui-*</code> classes.</p>
+
+<div class="cluster">
+  <button>Default</button>
+  <button class="ui-inverse">Inverse</button>
+  <button class="ui-brand">Primary</button>
+  <button class="ui-accent">Secondary</button>
+  <button class="ui-info">Info</button>
+  <button class="ui-success">Success</button>
+  <button class="ui-warning">Warning</button>
+  <button class="ui-danger">Danger</button>
+</div>
+
+<h2>Button sizes</h2>
+
+<p>Go small or go big, with text sizing. Min height/width, and padding are set using ems so that they will adjust accordingly.</p>
+
+<div class="cluster">
+  <button class="t-sm">With t-sm</button>
+  <button>Normal</button>
+  <button class="t-lg">With t-lg</button>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-button-sizes"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-button-sizes').textContent = `
+<div class="cluster">
+  <button class="t-sm">With t-sm</button>
+  <button>Normal</button>
+  <button class="t-lg">With t-lg</button>
+</div>
+`;
+</script>
+
+<p>In addition to the above, there are situations in components where a compact small button is useful. The <code>btn-sm</code> utility reduces all padding to <code>--s-1</code>, and sets minumum width and height to 2em. That will give you a square if you have only one glyph or icon in the button.</p>
+
+<p class="inline-flex flex-middle gap-1"><button class="btn-sm" type="button">btn-sm</button> <button class="btn-sm t-sm" type="button">btn-sm t-sm</button><button class="btn-sm" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg></button></p>
+
+<h2>Simple buttons</h2>
+
+<p>Add <code>btn-simple</code> to create a simple button. This utility removes the default button border and shadows.</p>
+
+<p><a href="#/" class="btn btn-simple">Simple button</a></p>
+
+<p><a href="#/" class="btn btn-simple ui-info">Simple info button</a></p>
+
+<p>Use simple buttons where you want a minimal, unobtrusive appearance, e.g. in a menubar.</p>
+
+<h2>Disabled buttons</h2>
+
+<p>Default disabled button: <button disabled>Disabled</button></p>
+
+<p>Colored disabled button: <button disabled class="ui-brand">Disabled primary</button></p>

@@ -1,0 +1,196 @@
+---
+title: "Forms"
+description: ""
+layout: "_includes/layout-with-sidebar.njk"
+category: "Components"
+lede: "Form inputs, selects, textareas, and buttons are classless, and already look good in Stylelab."
+---
+
+<h2>Basic inputs</h2>
+
+<form class="stack">
+  <p class="field">
+    <label for="example-input-email">Email address</label>
+    <input type="email" id="example-input-email" placeholder="Enter email">
+  </p>
+  <p class="field">
+    <label for="example-input-password1">Number</label>
+    <input type="number" id="example-input-number" placeholder="Number">
+  </p>
+  <p class="field">
+    <label for="example-input-password">Password</label>
+    <input type="password" id="example-input-password" placeholder="Password">
+  </p>
+  <p class="field">
+    <label for="example-input-search">Search</label>
+  <div class="flex gap-1">
+    <input type="search" id="example-input-serach" placeholder="Search ...">
+    <button>Go</button>
+  </div>
+  <span class="hint">Use <code>flex gap-1</code> to place form elements in a row.</span>
+  </p>
+  <p class="field">
+    <label for="example-input-tel">Telephone number</label>
+    <input type="tel" id="example-input-tel" placeholder="Telephone number">
+  </p>
+  <p class="field">
+    <label for="example-input-text">Text</label>
+    <input type="text" id="example-input-text" placeholder="Enter some text here">
+  </p>
+  <p class="field">
+    <label for="example-input-url">Url</label>
+    <input type="url" id="example-input-url" placeholder="Enter a url here">
+  </p>
+  <p class="field">
+    <label for="example-input-date">Date</label>
+    <input type="date" id="example-input-date" placeholder="date">
+  </p>
+  <p class="field">
+    <label for="example-input-date-time">Date / Time</label>
+    <input type="datetime" id="example-input-date-time" placeholder="date / time">
+  </p>
+  <p class="field">
+    <label for="example-input-date-time-local">Date / Time local</label>
+    <input type="datetime-local" id="example-input-date-time-local" placeholder="date / time local">
+  </p>
+  <p class="field">
+    <label for="example-input-month">Month</label>
+    <input type="month" id="example-input-month" placeholder="Month">
+  </p>
+  <p class="field">
+    <label for="example-input-week">Week</label>
+    <input type="week" id="example-input-week" placeholder="Week">
+  </p>
+  <p class="field">
+    <label for="example-input-time">Time</label>
+    <input type="time" id="example-input-time" placeholder="Time">
+  </p>
+</form>
+
+<h2>Selects</h2>
+
+<form class="stack">
+  <p class="field">
+    <label for="example-select1">Example select</label>
+    <select id="example-select1">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+    </select>
+  </p>
+  <p class="field">
+    <label for="example-select2">Example multiple select</label>
+    <select multiple id="example-select2">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+    </select>
+  </p>
+  <p>
+    <label for="input-list1">Datalist: Favourite dog breed:</label>
+    <input list="dog-breeds" id="input-list1" name="dog-breeds">
+    <datalist id="dog-breeds">
+      <option value="Springer spaniel"></option>
+      <option value="Dachshund"></option>
+      <option value="Golden retriever"></option>
+      <option value="Beagle"></option>
+      <option value="German Shepherd"></option>
+    </datalist>
+  </p>
+</form>
+
+<h2>Textarea</h2>
+
+<form class="stack">
+  <p class="field">
+    <label for="example-textarea">Example textarea</label>
+    <textarea id="example-textarea" rows="3"></textarea>
+  </p>
+</form>
+
+<h2>Other inputs</h2>
+
+<form class="stack">
+  <p class="field">
+    <label for="example-input-file">File input</label>
+    <input type="file" id="example-input-file">
+  </p>
+  <p class="field">
+    <label for="example-input-color">Color</label>
+    <input type="color" id="example-inupt-color" placeholder="#fff">
+  </p>
+  <p class="field">
+    <label>Range</label>
+    <input type="range" min="0" max="100" value="40" />
+  </p>
+  <p class="field">
+    <label class="field">Progress</label>
+    <progress value="0.62" max="1"></progress>
+  </p>
+</form>
+
+<h2>Fieldsets</h2>
+
+<form class="stack">
+  <fieldset>
+    <legend>I am legend</legend>
+    <div class="field">
+      <label>
+        <input type="radio" name="options-radios" id="optionsR-radios1" value="option1" checked> Option one is
+        this
+        and that&mdash;be sure to include why it's great
+      </label>
+    </div>
+    <div class="field">
+      <label>
+        <input type="radio" name="options-radios" id="options-radios2" value="option2"> Option two can be
+        something
+        else and selecting it will deselect option one
+      </label>
+    </div>
+    <div class="field">
+      <label>
+        <input type="radio" name="optionsRadios" id="options-radios3" value="option3" disabled> Option three is
+        disabled
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>I am also legend</legend>
+    <div class="field">
+      <label><input type="checkbox"> Check me out</label>
+    </div>
+    <div class="field">
+      <label><input type="checkbox"> Or check me out</label>
+    </div>
+  </fieldset>
+</form>
+
+<h2>Buttons</h2>
+
+<form>
+  <p class="field">
+    <span><button type="button" name="button">Button</button>
+      <input type="button" name="input" value="Input Button">
+      <input type="submit" name="submit" value="Submit Button">
+      <input type="reset" name="reset" value="Reset Button">
+      <a class="btn" href="#">Link</a>
+    </span>
+    <span class="hint">Pseudo button link using <code>.btn</code>.</span>
+  </p>
+</form>
+
+<h2>Form utilities</h2>
+
+<p>A few helpers.</p>
+
+<ul>
+  <li><code>field</code> — flexbox column with <code>var(--s-1)</code> gap</li>
+  <li><code>hint</code> — <span class="hint">same as muted text</span> </li>
+  <li><code>required</code> — <span class="required">same as warning amber text</span></li>
+</ul>

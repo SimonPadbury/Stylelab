@@ -1,0 +1,82 @@
+input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="hidden"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  [type="color"]
+),
+select,
+textarea {
+  border: var(--b-thin);
+  border-radius: var(--s-1);
+  color: var(--ink);
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3.25em;
+  padding: var(--s-cell);
+  background: var(--surface);
+}
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--s-2) center;
+  background-size: 1em auto;
+}
+textarea {
+  min-block-size: 5lh;
+  field-sizing: content;
+}
+
+[type="checkbox"],
+[type="radio"] {
+  accent-color: var(--info);
+  block-size: 1.15em;
+  inline-size: 1.15em;
+  margin-top: -0.2em;
+  vertical-align: middle;
+}
+[type="range"] {
+  accent-color: var(--info);
+  inline-size: 100%;
+}
+[type="color"] {
+  block-size: 3.325rem;
+  border: var(--b-thin);
+  border-radius: var(--s-2);
+  inline-size: 3.325rem;
+  padding: 0.325rem;
+}
+
+label {
+  display: block;
+}
+
+label:has([type="checkbox"], [type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+}
+
+fieldset {
+  border: var(--b-thin);
+  border-radius: var(--s-2);
+  padding: var(--s-4);
+}
+legend {
+  padding-inline: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: var(--t-semibold);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}

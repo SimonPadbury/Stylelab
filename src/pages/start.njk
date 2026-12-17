@@ -1,0 +1,92 @@
+---
+title: "Get Started"
+description: "Stylelab is a small, single CSS file. Link it, write HTML, restyle with variables. That is the whole workflow."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Start"
+lede: "<em>Stylelab</em> is a small, single CSS file. Link it, write HTML, restyle with variables. That is the whole workflow."
+---
+
+<h2>Add the file</h2>
+
+<p>Stylelab is a single CSS file. <a href="{{ baseUrl}}css/stylelab.min.css" download>Download it</a> and link it in the <code>&lt;head&gt;</code> of your HTML.</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-1"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-1').textContent = `
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="stylelab.min.css" />
+    <title>Site</title>
+  </head>
+  <body>
+    <main>
+      <h1>Hello</h1>
+      <p>Unclassed HTML already has type, forms, and focus styles.</p>
+    </main>
+  </body>
+</html>
+`;
+</script>
+
+<h2>What Stylelab is for</h2>
+
+<p>Stylelab CSS may be all you need for small projects such as static websites or blogs. Or you may use it as a good place to start for your mega project. Being so small ({{ site.cssmin_filesize }} minified; {{ site.cssgzip_filesize }} gzipped), it can be included whole in your CMS — making it an ideal tool for designing content on-the-fly.</p>
+
+<p>Stylelab is not a Tailwind competitor. Tailwind may be good when you have a build step where its JavaScript tools include only the classes you use from its hundreds of candidate classes, removing what you didn’t use to keep its uploaded CSS small. Stylelab is good when you want the whole library in one request, with no build step or purging, and where you may need to create content on-the-fly in a web content management system.</p>
+
+<h2>How Stylelab is put together</h2>
+
+<p>Stylelab has been created in pure CSS, without a preprocessor (no Sass, etc.). PostCSS has been used to concatenate a number of partial files, remove comments, and minify.</p>
+
+<p>Everything in Stylelab lives in cascade layers. Your own CSS, written outside of these layers, beats all of it — you do not need <code>!important</code> or extra specificity.
+</p>
+</p>
+
+<ul>
+  <li>Base typography styles unclassed HTML so that a document already looks good.</li>
+  <li>Most content is intrinsically responsive.</li>
+  <li>Some typography, decoration, and gap spacing utilities are enlarged for larger devices via a <code>clamp()</code> ramp.</li>
+  <li>Container-query variants exist for text alignment, flexbox, and the grid system, e.g. <code>sm:equal-3-cols</code>.</li>
+  <li>Built-in colors have semantic names (<code>--surface</code>, <code>--ink</code>, <code>--success</code>, etc.).</li>
+  <li>Surfaces and inks follow the user’s preferred color-scheme via <code>light-dark()</code>.</li>
+  <li>Stylelab’s unclassed (HTML tags), utility, and simple component classes are built using the same set of tokens in the <code>:root{}</code>.</li>
+  <li>Stylelab uses a “utility first” approach. Several simple components have also been included. think of these as <em>shortcut</em> to commonly used combinations of utilities—e.g. <code>card</code> gets a fineline border, rounded corners, some padding, and a raised surface background.</li>
+</ul>
+
+<h2>Browser support</h2>
+
+<p>Evergreen browsers such as current Safari, Firefox, Chrome, and Edge are enough to use Stylelab.</p>
+
+<p>Stylelab uses <a href="https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility">baseline-widely-available</a> CSS. Most of these have have been around for many years; some are from 2023 onward. A few features are baseline 2025-2026 (scroll-deiven animations, popover, anchor positioning).</p>
+
+<p>It is envisioned that when more modern CSS features reach baseline-widely-available status, they will be added to Stylelab. Or they might not need additions to Stylelab, if its base styles and utility classes already do all that’s requied.</p>
+
+<h2>Stylelab uses container queries</h2>
+
+<p>Stylelab uses <code>@container</code> queries for width-responsive layouts. There are no <code>@media</code> queries.</p>
+
+<p>Container queries have had <a href="https://caniuse.com/css-container-queries">baseline widely available status</a> since 2023 for all major browsers.</p>
+
+<p>The <code>&lt;body&gt;</code> tag has container query context applied by <code>container-type: inline-size</code>. There is also the Stylelab <code>container</code> class that adds another container query context specific to wherever you need it, e.g. for specific components.</p>
+
+<p>For x-axis centered layouts like that traditionally accomplished by the e.g. the Bootstrap container, you need what Stylelab calls <a href="#wraps">wraps</a>.</p>
+
+<p>The primitives and utilities in Stylelab that have container query variants:</p>
+
+<ul>
+  <li><a href="{{ baseUrl }}positioning/">Blocks</a></li>
+  <li><a href="{{ baseUrl }}flexbox/">Flex system (flexbox)</a></li>
+  <li><a href="{{ baseUrl }}grid/">Grid system</a></li>
+  <li><a href="{{ baseUrl }}invisibility/">Invisibility classes</a></li>
+</ul>
+
+<p>In the the Stylelab partial CSS files, these are all in <code>layout.css</code>. No other Stylelab partial has <code>@container</code> styles.</p>
+
+<p>Container query units are used elsewhere in setting a responsive typescale, begger text for <code>reader</code> and <code>display</code>, and for the larger y-axis margin and padding sizes <code>--s-7</code> and <code>--s-8</code>.</p>

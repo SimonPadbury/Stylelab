@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    {% if page.isHome %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}
+  </title>
+  <meta name="description" content="{{ page.description or site.description }}">
+  <link rel="stylesheet" href="{{ baseUrl }}css/stylelab.min.css?v={{ version }}">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    .t-serif {
+      font-feature-settings: normal;
+      font-variation-settings: normal;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-3);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-2);
+      background-image:
+        linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-1);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-block-size: unset;
+      padding: 0.325rem 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top" class="h-min-100dvh flex flex-column">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+    {% include "_includes/partials/header.njk" %}
+
+    <main id="site-main" class="grow">
+      {# Page content goes in here #}
+      {{ content | safe }}
+    </main>
+
+    <footer id="site-footer" class="py-4">
+      <div class="wrap-xl bt-thin pt-2">
+        {% include "_includes/partials/footer.njk" %}
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ baseUrl }}js/scripts.js?v={{ version }}" defer></script>
+</body>
+
+</html>

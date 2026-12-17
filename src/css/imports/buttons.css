@@ -1,0 +1,55 @@
+.btn,
+[type="button"],
+[type="file"]::file-selector-button,
+[type="reset"],
+[type="submit"],
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-width: 2.75em;
+  min-height: 2.75em;
+  padding: var(--s-cell);
+  border: var(--b-thin);
+  border-radius: var(--s-1);
+  background-color: var(--surface);
+  color: var(--ink);
+  line-height: 1;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  &:hover:not(:disabled, .btn-simple),
+  &:focus-visible:not(:disabled, .btn-simple) {
+    border: 1px solid var(--ink-soft);
+    box-shadow: var(--bs-inset-hover);
+  }
+  &:active {
+    transform: scale(0.99, 0.96);
+    box-shadow: none;
+  }
+}
+
+[type="file"]::file-selector-button {
+  min-height: auto;
+  padding: var(--s-1);
+}
+
+.btn-sm {
+  min-width: 2em;
+  min-height: 2em;
+  padding: var(--s-1);
+}
+
+.btn-simple {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  &:hover {
+    border-color: transparent;
+  }
+}
+
+.btn-outline:not(:hover) {
+  color: var(--ui-color, var(--ink)) !important;
+  background-color: transparent !important;
+}

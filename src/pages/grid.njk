@@ -1,0 +1,659 @@
+---
+title: "Grid layouts"
+description: "An incredible two dimentional grid system container width tiers."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Layouts"
+lede: "An incredible two dimentional <code>grid</code> system with base, <code>sm</code>, <code>md</code>, and <code>lg</code> container width tiers. Plus a few popular components."
+---
+
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS grid</a> is used in Stylelab’s <code>grid</code> system. See <a href="https://css-tricks.com/complete-guide-css-grid-layout/">A Complete CSS Grid Layout Guide (CSS Tricks)</a> to learn grid.</p>
+
+<p>The more versatile and complex <code>grid</code> allows you to control columns (up to 6) and rows (up to 6), positioning, spanning, packing, and container query thresholds.</p>
+
+<p>Stylelab’s <code>grid</code> is highly versatile. Here are some simple examples of what you can do with it:</p>
+
+<div class="mt-6 mb-4 bb-thin pb-2 grid sm:equal-3-cols gap-4">
+  <div class="h3 t-thin">Layouts</div>
+  <div class="col-span-2">
+    <div class="grid equal-4-cols gap-4">
+      <div class="col-2 col-span-3 row-1 b-thin p-cell bg-surface-inset">Main</div>
+      <div class="col-1 row-1 b-thin p-cell bg-surface-inset">Sidebar</div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-4 bb-thin pb-4 grid sm:equal-3-cols gap-4">
+  <div class="h3 t-thin">Split sections</div>
+  <div class="col-span-2">
+    <div class="grid equal-2-cols grid-dense">
+      <div class="col-1 p-6 midfield">
+        <div>
+          <p class="h4 mb-1 t-bold">Sub title</p>
+          <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+        </div>
+      </div>
+      <div class="col-2">
+        <div class="ratio-4x3 relative">
+          <div class="area-fill" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid equal-2-cols grid-dense">
+      <div class="col-2 p-6 midfield">
+        <div>
+          <p class="h4 mb-1 t-bold">Sub title</p>
+          <p class="mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+        </div>
+      </div>
+      <div class="col-1">
+        <div class="ratio-4x3 relative">
+          <div class="area-fill" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-4 bb-thin pb-4 grid sm:equal-3-cols gap-4">
+  <div class="h3 t-thin">Galleries</div>
+  <div class="col-span-2">
+    <div class="grid equal-2-cols sm:equal-3-cols gap-4">
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title of this picture or video</p>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title</p>
+          <p>Minima quis numquam veritatis quas consectetur officia culpa accusantium repellendus similique.</p>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title of this picture or video</p>
+          <p>Lorem ipsum</p>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title</p>
+          <p>Lorem ipsum</p>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title of this picture or video</p>
+          <p>Assumenda expedita quos neque saepe tempore?</p>
+        </div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <p class="t-semibold">Title of this picture or video</p>
+          <p>Voluptatibus, vel laboriosam tempora obcaecati numquam fuga excepturi consequuntur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-4 bb-thin pb-4 grid sm:equal-3-cols gap-4">
+  <div class="h3 t-thin">Bento grids</div>
+  <div class="col-span-2">
+    <div class="container">
+      <div class="grid grid-rows-equal equal-4-cols gap-3">
+        <div class="col-span-2 row-span-2 card">1</div>
+        <div class="card">2 Lorem ipsum dolor sit amet</div>
+        <div class="card">3</div>
+        <div class="col-span-2 card">4</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p>Grid wrap options:</p>
+
+<ul>
+  <li><code>grid</code>, <code>{sm, md, lg}:grid</code> — grid context (takes effect above one of the container tiers; below which there is only one column, and no gap).</li>
+  <li><code>equal-{2|3|4|5|6}-cols</code>, <code>{sm, md, lg}:equal-{2|3|4|5|6}-cols</code> — modifier specifying up to 4 equal-width columns (above container tiers).<br><strong>Note:</strong> if you have a number of grid items more than the specified number of columns, the surplus will wrap onto a new row. This enables you to set up simple galleries.</li>
+  <li><code>grid-rows-equal</code> — modifier for auto equalizing the width of columns and height of rows using <code>1fr</code>.</li>
+  <li><code>grid-dense</code> — modifier for dense packing.</li>
+  <li><code>gap-{0|1|2|3|4|5|6}</code> gaps (horizontal and vertical).</li>
+</ul>
+
+<p>Grid item options:</p>
+
+<ul>
+  <li><code>col-{1,2,3,4}</code>, <code>{sm, md, lg}:col-{1,2,3,4}</code> — column positioning.<br><strong>Note:</strong> if you don’t use one of the <code>equal-*</code> classes on the wrap, then using the <code>col-*</code> classes on the grid items will give you auto-width columns.</li>
+  <li><code>col-span-{2|3|4|5|6}</code>, <code>{sm, md, lg}:col-span-{2|3|4|5|6}</code> — column spanning.</li>
+  <li><code>row-{1|2|3|4|5|6}</code>, <code>{sm, md, lg}:row-{1|2|3|4|5|6}</code> — column positioning.</li>
+  <li><code>row-span-{2|3|4|5|6}</code>, <code>{sm, md, lg}:row-span-{2|3|4|5|6}</code> — column spanning.</li>
+</ul>
+
+<p>For grid item positioning, see <a href="{{ baseUrl}}positioning/#universal-justification-and-alignment">universal justification and alignment</a>.</p>
+
+<h2>Setting up a grid</h2>
+
+<p>Grid lyouts can be simple or complex.</p>
+
+<div class="demo-stage">
+  <div class="grid sm:equal-2-cols md:equal-4-cols gap-4">
+    <div class="p-2 bg-surface-raised">A</div>
+    <div class="md:col-span-3 p-2 bg-surface-raised">B</div>
+    <div class="sm:col-span-2 md:col-3 md:row-2 md:row-span-2 p-2 bg-surface-raised">C</div>
+    <div class="md:col-1 md:col-span-2 md:row-2 p-2 bg-surface-raised">D</div>
+    <div class="md:col-1 md:col-span-2 md:row-3 p-2 bg-surface-raised">E</div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-4"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-4').textContent = `
+<div class="grid sm:equal-2-cols md:equal-4-cols gap-4">
+    <div>A</div>
+    <div class="md:col-span-3">B</div>
+    <div class="sm:col-span-2 md:col-3 md:row-2 md:row-span-2">C</div>
+    <div class="md:col-1 md:col-span-2 md:row-2</div>
+    <div class="md:col-1 md:col-span-2 md:row-3</div>
+  </div>
+`;
+</script>
+
+<h3>Dense grid packing</h3>
+
+<p>When you control the positioning and spanning of grid items, you can sometimes leave leave spaces of unoccupied cells. This is because CSS grid tries to place the next item in the next available cell — it does not automatically back-fill any empty cells that you have left.</p>
+
+<div class="my-4 grid gap-2 equal-4-cols">
+  <div class="card">Item 1</div>
+  <div class="col-1 col-span-2 card">2</div>
+  <div class="col-2 col-span-3 card">3</div>
+  <div class="col-4 card">4</div>
+  <div class="col-3 card">5</div>
+</div>
+
+<p>With the <code>grid-dense</code> modifier you can back-fill some or all of these unoccupied cells, by CSS grid reordering (rearranging) your grid items to fill in the spaces. Here’s the example above again, but with <code>grid grid-dense</code>:</p>
+
+<div class="my-4 grid gap-2 equal-4-cols grid-dense">
+  <div class="card">Item 1</div>
+  <div class="col-1 col-span-2 card">2</div>
+  <div class="col-2 col-span-3 card">3</div>
+  <div class="col-4 card">4</div>
+  <div class="col-3 card">5</div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-grid-dense"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-grid-dense').textContent = `
+<div class="grid gap-1 equal-4-cols grid-dense">
+  <div class="card">Item 1</div>
+  <div class="col-1 col-span-2 card">2</div>
+  <div class="col-2 col-span-3 card">3</div>
+  <div class="col-4 card">4</div>
+  <div class="col-3 card">5</div>
+</div>
+`;
+</script>
+
+<h3>Subgrid</h3>
+
+<p>The Stylelab <code>subgrid</code> class can be used on <em>grid items</em> to enable a nested grid to inherit the parent grid’s configurations. <code>subgrid</code> has the following built-in, which makes it very easy to use:</p>
+
+<div class="code-block">
+  <pre><code id="code-subgrid"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-subgrid').textContent = `.subgrid {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+`;
+</script>
+
+<p>In these two examples, items 4-6 are wrapped in a nested <code>&lt;div&gt;</code>:</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="b-thin p-3">
+    <p class="mb-2 t-bold">Without subgrid</p>
+    <div class="grid equal-3-cols gap-4">
+      <div class="b-thin p-2">1</div>
+      <div class="b-thin p-2">2</div>
+      <div class="b-thin p-2">3</div>
+      <div class="col-span-3 bg-warning bg-200 dark:bg-600">
+        <div class="b-thin b-currentColor p-2">4</div>
+        <div class="b-thin b-currentColor p-2">5</div>
+        <div class="b-thin b-currentColor p-2">6 </div>
+      </div>
+    </div>
+  </div>
+  <div class="b-thin p-3">
+    <p class="mb-2 t-bold">With subgrid</p>
+    <div class="grid equal-3-cols gap-4">
+      <div class="b-thin p-2">1</div>
+      <div class="b-thin p-2">2</div>
+      <div class="b-thin p-2">3</div>
+      <div class="col-span-3 bg-warning bg-200 dark:bg-600 subgrid">
+        <div class="b-thin b-currentColor p-2">4</div>
+        <div class="b-thin b-currentColor p-2">5</div>
+        <div class="b-thin b-currentColor p-2">6 </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-subgrid-ex-1"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-subgrid-ex-1').textContent = `
+<div class="grid equal-3-cols gap-2">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div class="subgrid">
+    <div>4</div>
+    <div>5</div>
+    <div>6 </div>
+  </div>
+</div>
+`;
+</script>
+
+<p>The <code>grid-template-rows: subgrid</code> rule in <code>subgrid</code> utility emables the rows of nested items to line up, as in the following example. Here, each card has <code>row-span-4</code> and its four cells contain the icon, title, teaser, and “readmore”.</p>
+
+<div class="my-6 grid md:equal-3-cols gap-4">
+  <div class="subgrid row-span-4 card">
+    <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles preview-icon">
+        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+        <path d="M20 2v4" />
+        <path d="M22 4h-4" />
+        <circle cx="4" cy="20" r="2" />
+      </svg></div>
+    <div class="h3">A long title that will wrap</div>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+    <div><a class="t-uppercase" href="#/">Read more</a></div>
+  </div>
+  <div class="subgrid row-span-4 card">
+    <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles preview-icon">
+        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+        <path d="M20 2v4" />
+        <path d="M22 4h-4" />
+        <circle cx="4" cy="20" r="2" />
+      </svg></div>
+    <div class="h3">A short title</div>
+    <div>Necessitatibus unde quia ipsam, dicta assumenda doloremque consequatur tempore tempora doloribus ex suscipit illum ipsum in debitis earum nisi eligendi sequi sint?</div>
+    <div><a class="t-uppercase" href="#/">Read more</a></div>
+  </div>
+  <div class="subgrid row-span-4 card">
+    <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles preview-icon">
+        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+        <path d="M20 2v4" />
+        <path d="M22 4h-4" />
+        <circle cx="4" cy="20" r="2" />
+      </svg></div>
+    <div class="h3">another short title </div>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
+    <div><a class="t-uppercase" href="#/">Read more</a></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-subgrid-ex-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-subgrid-ex-2').textContent = `
+<div class="grid md:equal-3-cols gap-4">
+
+  <div class="subgrid row-span-4 card">
+    <!-- icon -->
+    <div class="h3">The title</div>
+    <div>Lorem ipsum dolor sit amet.</div>
+    <div>READ MORE</div>
+  </div>
+
+  <div class="subgrid row-span-4 card">
+    <!-- icon -->
+    <div class="h3">The title</div>
+    <div>Lorem ipsum dolor sit amet.</div>
+    <div>READ MORE</div>
+  </div>
+
+  <div class="subgrid row-span-4 card">
+    <!-- icon -->
+    <div class="h3">The title</div>
+    <div>Lorem ipsum dolor sit amet.</div>
+    <div>READ MORE</div>
+  </div>
+
+</div>
+`;
+</script>
+
+<p>Example of <code>subgrid</code> working on columns. Here the outer <code>grid</code> has 6 columns (for small widths up).</p>
+
+<div class="container">
+  <div class="sm:grid equal-6-cols gap-2">
+    <div class="b-thin r-1 p-2 bg-surface-raised col-span-6 subgrid gap-4">
+      <div class="col-span-2">
+        <div class="flex items-center gap-2">
+          <div class="square-2 bg-thin r-1 bg-accent"></div>
+          <div class="grow t-bold">First product</div>
+        </div>
+      </div>
+      <div class="col-span-2 align-self-center">A short description about what this thing is, that should make you want to buy it.</div>
+      <div class="py-1 justify-self-end">£10.00</div>
+      <div><button class="w-100% ui-success">Add to cart</button></div>
+    </div>
+    <div class="b-thin r-1 p-2 bg-surface-raised col-span-6 subgrid gap-4">
+      <div class="col-span-2">
+        <div class="flex items-center gap-2">
+          <div class="square-2 bg-thin r-1 bg-accent"></div>
+          <div class="grow t-bold">Second product</div>
+        </div>
+      </div>
+      <div class="col-span-2 align-self-center">A short description about what this thing is, that should make you want to buy it.</div>
+      <div class="py-1 justify-self-end">£20.00</div>
+      <div><button class="w-100% ui-success">Add to cart</button></div>
+    </div>
+    <div class="b-thin r-1 p-2 bg-surface-raised col-span-6 subgrid gap-4">
+      <div class="col-span-2">
+        <div class="flex items-center gap-2">
+          <div class="square-2 bg-thin r-1 bg-accent"></div>
+          <div class="grow t-bold">Third product</div>
+        </div>
+      </div>
+      <div class="col-span-2 align-self-center">A short description about what this thing is, that should make you want to buy it. This explainer is a little longer.</div>
+      <div class="py-1 justify-self-end">£30.00</div>
+      <div><button class="w-100% ui-success">Add to cart</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-subgrid-ex-3"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-subgrid-ex-3').textContent = `
+<div class="container">
+  <div class="grid gap-1 sm:equal-6-cols gap-2">
+    <div class="col-span-6 subgrid p-2 t-bold">
+      <div class="col-span-2">
+        Product
+      </div>
+      <div class="col-span-2">Description</div>
+      <div class="t-right">Price</div>
+    </div>
+
+    <div class="b-thin r-1 p-2 bg-surface-raised col-span-6 subgrid gap-2">
+      <div class="col-span-2">
+        <div class="flex flex-middle gap-1">
+          <div class="square-2 bg-thin r-1"><img src="" alt=""></div>
+          <div class="grow t-bold">Name of product</div>
+        </div>
+      </div>
+      <div class="col-span-2 align-self-center">A short description about what this thing is...</div>
+      <div class="pt-1 justify-self-end">£10.00</div>
+      <div class="flex flex-bottom"><button class="w-100% ui-success">Add to cart</button></div>
+    </div>
+    ...
+  </div>
+</div>
+`;
+</script>
+
+<h2>Components</h2>
+
+<p>CSS grid based components. <strong>Note:</strong> these do not use container queries.</p>
+
+<h3>Auto grid</h3>
+
+<p><code>auto-grid</code> uses <code>auto-fit</code>, <code>minmax(min(100%, var(--min, 16rem)), 1fr)</code>, and gap <code>var(--gap, var(--s-4))</code>. cards drop to one column without a breakpoint class.</p>
+
+<p>You can override <code>--min</code> directly, and you can use one of the Stylelab gap utilities.The default 16rem for <code>--min</code> gives you 3 columns in a <code>wrap-md</code>.</p>
+
+<p>Use <code>grid-auto</code> if all you need to line up is a set of small cards. Each grid item will occupy one grid cell (no spanning or positioning). Change the <code>--min</code> value will adjust the minimum width of a column, and this will affect the number of columns that fit in a row.</p>
+
+<div class="demo-stage">
+  <div class="auto-grid" style="--min: 11rem">
+    <div class="card">A</div>
+    <div class="card">B</div>
+    <div class="card">C</div>
+    <div class="card">D</div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-auto-grid"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-auto-grid').textContent = `
+<div class="auto-grid" style="--min: 11rem">
+  <div class="surface-raised">A</div>
+  <div class="surface-raised">B</div>
+  <div class="surface-raised">C</div>
+  <div class="surface-raised">D</div>
+</div>
+`;
+</script>
+
+<h3>Content grid</h3>
+
+<p><code>content-grid</code> is intended for longform prose such as blog losts, news articles, and academic articles. Using a 7 column CSS Grid layout, the default behavior of <code>content-grid</code> will place your content in the middle (column 4), where it will have maximum width <code>--w-content: 66ch</code>.</p>
+
+<p><code>content-grid</code> expects your content typographic blocks (headings, paragraphs, lists, tables, etc.), and the panel blocks below, to be its immediate children.</p>
+
+<p><strong>Note:</strong> the content grid below has been reduced to <code>style="--w-content: 55ch;"</code> for demonstration purposes.</p>
+
+<div class="my-4 content-grid prose" style="--w-content: 55ch;">
+  <p><code>content-grid</code> places its immediate child items in the 4th (middle) column.</p>
+  <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni rem animi quaerat accusantium illum architecto, nemo, ex harum voluptatum adipisci eum blanditiis dolorum. Natus debitis quisquam, expedita accusantium quos cumque?</p>
+  <p><code>&lt;div class="pop"&gt;</code> spans columns 3-5:</p>
+  <div aria-label="Note" class="popout notice ui-info-soft">
+    ☆ Information panel
+  </div>
+  <p><code>&lt;div class="expand"&gt;</code> spans columns 2-6 and has a max-width <code>var(--w-md)</code> (1024px):</p>
+  <div class="expand ratio-16x9 pile relative">
+    <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1016/800/500" alt="">
+    <div class="z-1 p-4 midfield">
+      <div class="w-content prose bg-black bg-filter bg-400">
+        <p class="h3 t-semibold t-white">This example text may or may not distort the 16×9 aspect ratio that has been given to this demo.</p>
+        <p class="h3 t-semibold t-white">See what it does on a narrow viewport width (e.g. phone).</p>
+      </div>
+    </div>
+  </div>
+  <p>The text layer above has a transparent black filter background. See <a href="{{ baseUrl}}overlays/#filters">overlays: filters</a>.</p>
+  <p>Here’s a styled <code>&lt;p class="full-bleed"&gt;</code>:</p>
+  <div class="full-bleed p-4 t-semibold t-white bg-danger">
+    <code>full-bleed</code> — expands to the full width of the avilable space. If there are no sidebars, it will reach the sides of the viewport.
+  </div>
+  <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni rem animi quaerat accusantium illum architecto, nemo, ex harum voluptatum adipisci eum blanditiis dolorum. Natus debitis quisquam, expedita accusantium quos cumque?</p>
+</div>
+
+<h3>Midfield</h3>
+
+<p><code>midfield</code> is a grid with its item content centered and middled using <code>place-center</code>.</p>
+
+<div class="w-sm mx-auto b-thin ratio-16x9 midfield bg-surface-inset">Hello</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-midfield"></code></pre>
+</div>
+
+<p>Use <code>midfield</code> when you want to horizontally and vertically center content in a container. This is especially useful for hero sections, modals, and other components where you want the text content to be the focal point.</p>
+
+<script>
+  document.getElementById('code-midfield').textContent = `
+<div class="ratio-16x9 midfield">
+  Hello
+</div>
+`;
+</script>
+
+<h3>Pile</h3>
+
+<p><code>pile</code> is a grid of one cell, where everything is placed within it; everything is automatically centered and middled; and DOM order is the default stacking order (i.e. piled up; we’re calling it a z-axis <em>pile</em> so as not to confuse with a y-axis <a href="#stack">stack</a>.</p>
+
+<div class="my-3 notice ui-info-soft stack">
+  <p class="t-bold">Tips:</p>
+  <ol>
+    <li><code>pile</code> is designed for creating hero components where you have a background image or pattern, and some text and buttons placed in front.</li>
+    <li>For a full-cover background image, put <code>relative</code> on the <code>pile</code>, and <code>absolute area-fill img-cover</code> on the image itself.</li>
+    <li>You may also need an <a href="{{ baseUrl}}overlays/">overlay, filter or glass background layer</a>.</li>
+    <li>Where any opacities are involved (e.g. overlay, filter or glass background layer), these affect the normal layering order. So you will need to add one or more <a href="{{ baseUrl }}layout/#block-positioning">block positioning z-index classes</a> to ensure that your text is in front.</li>
+  </ol>
+</div>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+    <p class="h1 t-bold t-white">Title of this pile grid</p>
+    <p class="t-lg t-white">Some text that tells you all about it.</p>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-pile"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-pile').textContent = `
+<div class="ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+    <p class="h1 t-bold t-white">Title of this pile grid</p>
+    <p class="t-lg t-white">Some text that tells you all about it.</p>
+  </div>
+</div>
+`;
+</script>
+
+<p><em>Stacking order</em> is affected by absolute positioning. E.g. if an overlay is positioned absolutely, it will be layered on top of other elements. To put the content layer in front again, you would need to use a higher z-index value (<code>z-1</code> is sufficient).</p>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
+  <div class="overlay-vignette"></div>
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+    <p class="h1 t-bold t-white">Title of this pile grid</p>
+    <p class="t-lg t-white">Some text that tells you all about it.</p>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-pile-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-pile-2').textContent = `
+<div class="ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+  <div class="overlay-vignette"></div>
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+    <p class="h1 t-bold t-white">Title of this pile grid</p>
+    <p class="t-lg t-white">Some text that tells you all about it.</p>
+  </div>
+</div>
+`;
+</script>
+
+<h3>Reel</h3>
+
+<p><code>reel</code> is an x-axis overflowing grid that doesn’t wrap, with scroll-snapping to the center of flex items.</p>
+
+<p>Panel aspect ratio 9:16 added for demonstration purposes.</p>
+
+<div class="demo-stage">
+  <div class="reel">
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">1</div>
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">2</div>
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">3</div>
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">4</div>
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">5</div>
+    <div class="ratio-9x16 p-cell midfield bg-surface-raised">6</div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-reel"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-reel').textContent = `
+<div class="reel">
+  <div class="ratio-9x16">1</div>
+  <div class="ratio-9x16">2</div>
+  <div class="ratio-9x16">3</div>
+  ...
+</div>
+`;
+</script>
+
+<h2>Bento grids</h2>
+
+<p>Stylelab has no special bento grid classes — you just use <code>grid</code> and then lay it out any way you want.</p>
+
+<h3>Using <code>grid-rows-equal</code></h3>
+
+<p>The <code>grid-rows-equal</code> modifier class simply has <code>grid-auto-rows: 1fr</code> — this makes all grid rows of equal height. So, row height is determined by the height of content inside whichever grid item has the most vertical content (e.g. tallest paragraph or image). That tallest item may span a single row or multipe rows, and the row height cadence will adjust accordingly.</p>
+
+<p>That is easier to understand with a visualization. So consider the grid below. Grid item 3’s content is setting the height of each grid row.</p>
+
+<div class="demo-stage">
+  <div class="grid grid-rows-equal grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
+    <div class="sm:col-span-2 sm:row-span-2 card midfield">
+      <div>1 // Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum, dignissimos facilis! Veniam modi asperiores velit quibusdam enim! Itaque illum possimus optio quam quas nesciunt esse eius harum cupiditate placeat, voluptates at enim aperiam beatae alias eos obcaecati eaque? Omnis, dolore nemo! Suscipit nemo voluptas ullam beatae placeat autem earum mollitia.</div>
+    </div>
+    <div class="sm:col-span-2 sm:row-3 card">2</div>
+    <div class="card">3 // Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima, est magni dignissimos rerum alias delectus.</div>
+    <div class="sm:row-span-2 md:col-3 card">4</div>
+    <div class="card">5</div>
+    <div class="card">6</div>
+    <div class="card">7</div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-bento-1"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-bento-1').textContent = `
+<div class="grid grid-rows-equal grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
+  <div class="sm:col-span-2 sm:row-span-2">1</div>
+  <div class="sm:col-span-2 sm:row-3 card">2</div>
+  <div class="card">3</div>
+  <div class="sm:row-span-2 md:col-3">4</div>
+  <div class="card">5</div>
+  <div class="card">6</div>
+  <div class="card">7</div>
+</div>
+`;
+</script>

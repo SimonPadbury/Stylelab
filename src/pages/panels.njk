@@ -1,0 +1,344 @@
+---
+title: "Panel components"
+description: "A few common decorative and layout patterns."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Components"
+lede: "A few common decorative and layout patterns."
+---
+
+<h2>Card</h2>
+
+<p>In web design, a card is a simple decorative container used to display a discrete item.</p>
+
+<div class="card">This is a card.</div>
+
+<p>The Stylelab <code>card</code> adds a subtle border, rounded corners, some padding, and a raised <code>surface-raised</code> background color. Modify it to suit your needs.</p>
+
+<p>Color can simply be added using <a href="{{ baseUrl }}ui-colors/">UI color</a> utilities.</p>
+
+<div class="auto-grid">
+  <div class="card">This is a default card.</div>
+  <div class="card ui-brand">This is card with <code>card ui-brand</code>.</div>
+  <div class="card ui-accent-soft">This is a card with <code>card ui-accent-soft</code>.</div>
+</div>
+
+<h2>Notice</h2>
+
+<p>A <code>notice</code> can be used for callouts, alerts, toasts, notifications, etc.</p>
+
+<div class="notice">This is a notice.</div>
+
+<p><code>notice</code> by itself adds a thick ink border on the left side, smaller rounded corners, some padding, and an inset <code>surface-n1</code> background color.</p>
+
+<p>Add one of the <code>ui-{color}-soft</code> classes to change its appearance. See <a href="#user-interface-colors">user interface colors</a> above.</p>
+
+<div class="notice ui-info-soft">This is an information notice.</div>
+<div class="notice ui-success-soft">This is a success notice.</div>
+<div class="notice ui-warning-soft">This is a warning notice.</div>
+<div class="notice ui-danger-soft">This is a danger notice.</div>
+
+<h2>Panel links</h2>
+
+<p>The underline style can’t be inherited in CSS. Therefore, Stylelab has the utility <code>panel-link</code> that “throws” the underline onto its child <code>panel-name</code>. For panel links, use the <code>&lt;a&gt;</code> element as the wrap for the whole panel (surface-raised, or whatever).</p>
+</p>
+
+<div class="my-3 auto-grid gap-2" style="--min: 15rem;">
+  <a class="card panel-link" href="#/">
+    <h4 class="mb-1 panel-name">Title of this card</h4>
+    <p class="t-ink">Some text in this card</p>
+  </a>
+  <a class="card t-underline-none" href="#/">
+    <h4 class="mb-1 panel-name">Title of this card</h4>
+    <p class="t-ink">This card has <code>panel-link t-underline-none</code></p>
+  </a>
+  <a class="card panel-link t-underline-hover-only" href="#/">
+    <h4 class="mb-1 t-ink">Title of this card</h4>
+    <p class="mb-1 t-ink">This card has <code>panel-link t-underline-hover-only</code></p>
+    <p class="pt-2 panel-name">Read more...</p>
+  </a>
+</div>
+
+<p>You can put <code>panel-name</code> on a panel title or on a “read more” pseudo-link (since the whole card is the link).</p>
+
+<p>Text color does get inherited; there you will want to color whatever is not the <code>panel-name</code>.</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-panel-link"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-panel-link').textContent = `
+  <a class="block b-thin r-2 p-2 panel-link t-underline-hover-only" href="#/">
+    <h4 class="mb-1 t-ink">Title of this card</h4>
+    <p class="mb-1 t-ink">Some text in this card</p>
+    <p class="pt-2 panel-name">Read more...</p>
+  </a>
+`;
+</script>
+
+<h2>Link lists</h2>
+
+<p>Some panels have link-lists. The Stylelab <code>link-list</code> pattern can be used on e.g. unordered lists, and it does all the usual stuff people want in a link-list: it simplifies the list (removes the bulletpoint and padding), sets the link color to ink (not prose hyperlink blue), hides the underline until hover to improve readability in the list, down-sizes the text slightly, so that more of a long list fits in the viewport, and adds whitespace between items so that a finger on a touch screen doesn’t tap the wrong link.</p>
+
+<div class="grid sm:equal-2-cols gap-4">
+  <div class="stack gap-4">
+    <p>Without <code>link-list</code>:</p>
+    <ul>
+      <li><a href="">Home</a></li>
+      <li><a href="">Products</a></li>
+      <li><a href="">Services</a></li>
+      <li><a href="">About</a></li>
+      <li><a href="">Blog</a></li>
+      <li><a href="">Contact</a></li>
+    </ul>
+  </div>
+  <div class="stack gap-4">
+    <p>With <code>link-list</code>:</p>
+    <ul class="link-list">
+      <li><a href="">Home</a></li>
+      <li><a href="">Products</a></li>
+      <li><a href="">Services</a></li>
+      <li><a href="">About</a></li>
+      <li><a href="">Blog</a></li>
+      <li><a href="">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<h2>Media object</h2>
+
+<p>The <a href="https://www.stubbornella.org/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/">media object</a> is a common pattern for displaying content with a prominent image or media element. They have been around since the early days of web design, and their structure has been rebuilt and improved in various ways. Here’s an implementation using Stylelab’s flexbox utilities.</p>
+
+<p>At minimum, put a <code>flex</code> on the wrap and a <code>grow</code> on the content container.</p>
+
+<div class="w-sm mx-auto my-6">
+  <!-- Media object -->
+  <div class="flex gap-2">
+    <div><img class="b-thin square-3 r-pill bg-white" src="https://picsum.photos/id/64/200/200" alt="Image"></div>
+    <div class="grow stack">
+      <div class="h4">Media object title</div>
+      <p>This is some text that goes along with the media object. It could say anything.</p>
+      <p><span class="t-muted">Yesterday</span> · <a href="#/">Learn more</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-media-object"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-media-object').textContent = `
+<!-- Minimum -->
+
+<div class="flex">
+  <img src="" alt="">
+
+  <div class="grow stack"> ... </div>
+</div>
+
+<!-- Embellished -->
+
+<div class="flex gap-2">
+  <div><img class="b-thin square-3 r-pill bg-white" src="" alt=""></div>
+  <div class="grow">
+    <div class="h4">Media object title</div>
+    <p>This is some text that goes along with the media object.</p>
+    <p><span class="t-muted">Yesterday</span> · <a href="#/">Learn more</a></p>
+  </div>
+</div>
+`;
+</script>
+
+<h2>Hero</h2>
+
+<p>If a hero image’s focal point is <em>not</em> centered, or if the entire image is attractive (like e.g. countryside scenery), then the text and call-to-action can be arranged in the center. The Stylelab grid <code>pile</code> does this automatically.</p>
+
+<p>Example centered hero:</p>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+
+  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+
+  <div class="z-1 p-4">
+    <div class="w-sm mx-auto t-white">
+      <p class="h1 t-semibold">Title of this hero demo</p>
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="my-3 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn ui-accent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-hero-centered"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-hero-centered').textContent = `
+<div class="ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+
+  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+
+  <div class="z-1 p-4">
+    <div class="w-sm mx-auto t-white">
+      <p class="h1 t-semibold">Title of this hero demo</p>
+      <p class="t-lg">Some compelling text that makes you really want to do something, 
+        like click one of these links (preferably the first one).</p>
+      <p class="my-3 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn ui-accent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+`;
+</script>
+
+<p>Its’s better to optimize the image and its lightness in an image editor first, but that's not always possible. Stylelab includes filter, glass, and gradient overlay utilities that can help make text readable. You can also use the flex and/or grid item positioning utilities to move the text to where you want it in the over the hero image — it doesn’t have to be in the center.</p>
+
+<p>Don’t forget to test your hero section on different screen sizes to ensure it looks good across all devices.</p>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+
+  <div class="overlay-slope"></div>
+
+  <div class="z-1 area-fill p-4 flex flex-column justify-between gap-4">
+    <div class="container">
+      <div class="reader t-black">
+        <p class="h1 t-semibold">Title of this hero demo</p>
+      </div>
+    </div>
+    <div class="w-sm t-white">
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="mt-2 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-hero-spread"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-hero-spread').textContent = `
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+
+  <div class="overlay-slope-strong"></div>
+
+  <div class="z-1 area-fill p-2 flex flex-column flex-space-between gap-4 ">
+    <div class="container">
+      <div class="reader t-black">
+        <p class="h1 t-semibold">Title of this hero demo</p>
+      </div>
+    </div>
+    <div class="w-sm t-white">
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="mt-2 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>`;
+</script>
+
+<h2>Split section</h2>
+
+<p>The split section or “two-up” layout is a common approach for structuring hero and/or later sections on a landing page, where the image or video is placed on one side and the text and call-to-action are on the other.</p>
+
+<div class="demo-stage">
+  <div class="grid sm:equal-2-cols gap-4">
+    <div class="h-100% midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h1 t-semibold">Two-up title</p>
+        <p class="t-pretty t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1040/800/500" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<p>In the above example, the text is before the image in the DOM; therefore the text appears on the left for left-to-right languages, when there is sufficient width for the two-column layout.</p>
+
+<p>When there is a series of split sections, a alternating or zig-zag layout is often preferred, where there is content + image, image + content, and so on. However, you will not want the phones single column layout to be text – image – image – text – text etc. So for the zig-zag, start with the DOM order the way you want it to appear on smaller screens; then use grid column positioning to achieve the desired layout. Here is where the <code>grid-dense</code> helper class comes in handy.</p>
+
+<div class="my-3">
+  <div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
+    <div class="col-1 h-100% p-3 midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h2 t-semibold t-white">Our primary service</p>
+        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a class="t-200" href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="col-2 ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1040/800/500" alt=""></div>
+    </div>
+  </div>
+  <div class="grid grid-dense sm:equal-2-cols t-white bg-accent bg-600">
+    <div class="col-2 h-100% p-3 midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h2 t-semibold t-white">Our secondary service</p>
+        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a class="t-200" href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="col-1 ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1036/800/500" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-two-up"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-two-up').textContent = `
+<!-- Grid columns follow the DOM order -->
+<div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
+  <div class="col-1 h-100% p-3 midfield">
+    <div class="w-sm stack gap-2">
+      <p class="h2 t-semibold">Our primary service</p>
+      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p><a class="t-200" href="#/">Read more...</a></p>
+    </div>
+  </div>
+  <div>
+    <div class="col-2 ratio-4x3 "><img class="img-cover img-cover-left" src="" alt=""></div>
+  </div>
+</div>
+
+<!-- Grid columns swapped -->
+<div class="grid grid-dense sm:equal-2-cols t-white bg-accent bg-600">
+  <div class="col-2 h-100% p-3 midfield">
+    <div class="w-sm stack gap-2">
+      <p class="h2 t-semibold">Our secondary service</p>
+      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p><a class="t-200" href="#/">Read more...</a></p>
+    </div>
+  </div>
+  <div>
+    <div class="col-1 ratio-4x3 "><img class="img-cover img-cover-left" src="" alt=""></div>
+  </div>
+</div>
+`;
+</script>

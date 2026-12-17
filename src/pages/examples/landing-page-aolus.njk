@@ -1,0 +1,1474 @@
+---
+title: "Demo Landing Page"
+layout: "_includes/layout-blank.njk"
+---
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+  :root {
+    --t-sans: "Barlow", system-ui, sans-serif;
+    --th-brand: #26b6d6;
+    --th-surface: #edf1f3;
+    --th-ink: #181c21;
+  }
+
+  .logo-name {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    display: block;
+  }
+
+  .logo-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  #desktop-nav li {
+    padding: var(--s-cell);
+  }
+
+  #desktop-nav a {
+    display: inline-block;
+    height: 1.5em;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    transition: background-size 200ms ease, color 180ms ease;
+
+    &:hover {
+      background-size: 100% 2px;
+    }
+  }
+
+  #theme-switcher [aria-pressed="true"] {
+    color: var(--surface);
+    background-color: var(--ink);
+  }
+
+  .eyebrow {
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  button,
+  .btn {
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .mobile-trigger {
+    anchor-name: --mobile-trigger;
+  }
+
+  .mobile-popover {
+    position-anchor: --mobile-trigger;
+    top: anchor(--mobile-trigger bottom);
+  }
+
+  @keyframes scroll-progress {
+    from {
+      scale: 0 1;
+    }
+
+    to {
+      scale: 1 1;
+    }
+  }
+
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 9999;
+    height: 0.25rem;
+    background: var(--info);
+    transform-origin: left;
+    animation: scroll-progress linear;
+    animation-timeline: scroll();
+  }
+
+  /* SVG figure corners */
+
+  .plate {
+    position: relative;
+  }
+
+  .plate::before,
+  .plate::after {
+    content: "";
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-color: var(--info);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .plate::before {
+    top: 0.5rem;
+    left: 0.5rem;
+    border-width: 1px 0 0 1px;
+  }
+
+  .plate::after {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    border-width: 0 1px 1px 0;
+  }
+
+  .plate .vessel {
+    max-width: 300px;
+  }
+
+  .plate .liquid {
+    fill: var(--brand);
+  }
+</style>
+
+<div class="scroll-progress"></div>
+
+<div id="top-ribbon" class="px-4 py-2 flex items-center bg-brand md:hidden-below">
+  <div><a id="head-back" class="flex items-center t-surface t-underline-hover-only" href="{{ baseUrl}}">
+      <svg height="20" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+        <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+        <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+      </svg>
+    </a>
+  </div>
+  <div class="grow h6 t-balance t-center t-surface">2026 launch · Buy a turbine, or hire us for the whole build, installation &amp; service ·
+    <a class="t-surface t-bold t-nowrap t-underline-hover-only" href="#pricing">See launch terms</a>
+  </div>
+</div>
+
+<header id="masthead" class="sticky top-0 z-1000 bb-thin py-4 bg-surface bg-filter-3 bg-glass-3">
+  <div class="wrap-xl flex justify-between flex-wrap">
+    <div>
+      <a class="flex gap-2 t-ink t-underline-none" href="#top">
+        <svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="2.2" fill="currentColor"></circle>
+          <path d="M16 15.2 L16 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+          <path d="M16.6 16.6 L27 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+          <path d="M15.4 16.6 L5 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Aolus</span>
+          <span class="logo-sub">Works · est. 1978</span>
+        </span>
+      </a>
+    </div>
+
+    <nav id="desktop-nav" class="flex gap-1 list-style-none links-underline-none lg:hidden-below" aria-label="Primary menu">
+      <li><a class="t-ink" href="#machine">Machine</a></li>
+      <li><a class="t-ink" href="#service">Service</a></li>
+      <li><a class="t-ink" href="#figures">Figures</a></li>
+      <li><a class="t-ink" href="#work">Work</a></li>
+      <li><a class="t-ink" href="#terms">Terms</a></li>
+      <li><a class="t-ink" href="#voices">Voices</a></li>
+      <li><a class="t-ink" href="#slot">Yard slot</a></li>
+    </nav>
+
+    <button class="mobile-trigger lg:hidden" type="button" popovertarget="mobile-sections">Menu <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+        <path d="M4 5h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 19h16"></path>
+      </svg></button>
+
+    <div id="mobile-sections" class="mobile-popover wrap-lg mt-2 b-thin r-2 bg-surface-raised overflow-clip" popover="auto">
+      <nav id="mobile-nav" class="list-style-none links-underline-hover-only" aria-label="Primary menu">
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#machine">Machine</a></li>
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#service">Service</a></li>
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#figures">Figures</a></li>
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#work">Work</a></li>
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#terms">Terms</a></li>
+        <li><a class="block bb-thin p-cell t-ink hover-state" href="#voices">Voices</a></li>
+        <li><a class="block p-cell t-ink hover-state" href="#slot">Yard slot</a></li>
+      </nav>
+    </div>
+
+    <div class="cluster lg:hidden-below">
+      <div id="theme-switcher" class="cluster" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="true" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="false" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========== HERO ========== -->
+
+  <section class="mt-6 mb-8">
+    <div class="wrap-xl grid lg:equal-2-cols gap-6">
+      <div class="midfield">
+        <div>
+          <div class="eyebrow">
+            M-14 Skerry · 14.2 MW offshore wind turbine · Spring 2026
+          </div>
+          <div class="mt-6 display">
+            <h1 class="">
+              The M-14 turbine is for sale. So is the work of standing it up.
+            </h1>
+          </div>
+          <p class="h5 mt-4 t-balance">Aeolus Works has cut steel for hulls and spans since 1978. This season we open the book on the <strong>M-14 <em>Skerry</em></strong> — a 14.2 MW offshore turbine. Buy the machine, FCA Busan. Or hire the yard from the first borehole to year fifteen.</p>
+          <div class="mt-6 flex justify-center lg:justify-start flex-wrap gap-4">
+            <a class="btn ui-brand" href="#slot">Request a launch slot</a>
+            <a class="btn" href="#machine">Read the yard sheet</a>
+          </div>
+          <div id="hero-stats" class="mt-6 bt-thin sm:flex justify-around gap-4 t-center">
+            <div class="h4 py-3 t-semibold">14.2 MW</div>
+            <div class="h4 py-3 t-semibold">230 M ROTOR</div>
+            <div class="h4 py-3 t-semibold">30 YR LIFE</div>
+            <div class="h4 py-3 t-semibold">IEC 1B</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="w-sm mx-auto bs-3">
+          <figure class="plate hover-scale-lift b-thin p-5 bg-surface-raised">
+            <div class="flex justify-center">
+              <svg viewBox="0 0 460 600" role="img" aria-labelledby="elev-title">
+                <title id="elev-title">Front elevation of the M-14 Skerry on a monopile, rotor diameter called out at 230 metres.</title>
+                <defs>
+                  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path d="M0 7 L7 0" stroke="currentColor" stroke-width="0.6" opacity="0.55"></path>
+                  </pattern>
+                  <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="var(--info)"></path>
+                  </marker>
+                  <marker id="arrS" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M8 0 L0 4 L8 8 Z" fill="var(--info)"></path>
+                  </marker>
+                </defs>
+                <rect x="36" y="548" width="390" height="28" fill="url(#hatch)"></rect>
+                <line x1="36" y1="548" x2="426" y2="548" stroke="currentColor" stroke-width="1"></line>
+                <text x="40" y="542" font-size="11">SEABED</text>
+                <line class="lat" x1="28" y1="478" x2="432" y2="478" stroke="var(--info)" stroke-width="1.5"></line>
+                <text x="40" y="470" font-size="11" fill="var(--info-deep)">LAT</text>
+                <path d="M238 464 V545 M262 464 V545" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"></path>
+                <path d="M241 202 L232 436 H268 L259 202 Z" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+                <path d="M224 436 H276 V464 H224 Z" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+                <path d="M214 452 H225 M214 458 H225" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+                <rect x="232" y="176" width="36" height="28" rx="3" fill="var(--surface-inset)" stroke="currentColor" stroke-width="1.5"></rect>
+                <path d="M238 182 H262 M238 188 H262 M238 194 H256" stroke="currentColor" stroke-width="0.8" opacity="0.7"></path>
+                <g class="rotor">
+                  <path fill="currentColor" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                  <path fill="currentColor" transform="rotate(120 250 190)" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                  <path fill="currentColor" transform="rotate(240 250 190)" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                </g>
+                <circle cx="250" cy="190" r="11" fill="var(--surface-inset)" stroke="currentColor" stroke-width="1.75"></circle>
+                <circle cx="250" cy="190" r="3.5" fill="currentColor"></circle>
+                <line x1="105" y1="28" x2="395" y2="28" stroke="var(--info)" stroke-width="1" marker-start="url(#arrS)" marker-end="url(#arr)"></line>
+                <line x1="105" y1="22" x2="105" y2="48" stroke="var(--info)" stroke-width="0.75"></line>
+                <line x1="395" y1="22" x2="395" y2="48" stroke="var(--info)" stroke-width="0.75"></line>
+                <text x="250" y="20" text-anchor="middle" font-size="12" fill="var(--info)">ROTOR 230 m</text>
+                <line x1="78" y1="190" x2="78" y2="478" stroke="var(--info)" stroke-width="1" marker-start="url(#arrS)" marker-end="url(#arr)"></line>
+                <text x="70" y="340" text-anchor="middle" font-size="12" fill="var(--info)" transform="rotate(-90 70 340)">HUB 138 m LAT</text>
+              </svg>
+            </div>
+            <figcaption>
+              <dl class="bt-thin pt-2 stack t-sm t-loose-3">
+                <dd class="grid equal-5-cols gap-2">
+                  <div class="col-span-4">M-14 SKERRY · FRONT ELEVATION</div>
+                  <div>REV C</div>
+                </dd>
+                <dd class="grid equal-5-cols gap-2">
+                  <div class="col-span-4">AEOLUS WORKS · STAVANGER</div>
+                  <div>NES</div>
+                </dd>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="wrap-md mt-7">
+      <p class="notice bs-1 ui-warning-soft"><strong>Note:</strong> Aolus Works is not a real company. All content here is for demonstration purposes only, mostly invented by Grok AI. Fictional content is more realistic than “Lorem ipsum dolor sit amet”.</p>
+    </div>
+  </section>
+
+  <!-- ========== TICKER ========== -->
+
+  <style>
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee {
+      overflow: hidden;
+      padding: var(--s-3) 0;
+      user-select: none;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 46s linear infinite;
+    }
+
+    .marquee ul {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .marquee li {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      padding-inline: 0 1rem;
+    }
+
+    .marquee li::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 1rem;
+      background: var(--brand);
+      transform: translateY(-1px);
+    }
+  </style>
+
+  <section class="bt-thin">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <ul>
+          <li>DNV</li>
+          <li>Lloyd’s Register</li>
+          <li>ABS</li>
+          <li>Bureau Veritas</li>
+          <li>IEC 61400</li>
+          <li>IECRE</li>
+          <li>ISO 3834-2</li>
+          <li>EN 1090 EXC4</li>
+          <li>NORSOK M-101</li>
+          <li>S355NL</li>
+          <li>S460ML</li>
+          <li>GWO</li>
+          <li>IMCA</li>
+        </ul>
+        <ul>
+          <li>DNV</li>
+          <li>Lloyd’s Register</li>
+          <li>ABS</li>
+          <li>Bureau Veritas</li>
+          <li>IEC 61400</li>
+          <li>IECRE</li>
+          <li>ISO 3834-2</li>
+          <li>EN 1090 EXC4</li>
+          <li>NORSOK M-101</li>
+          <li>S355NL</li>
+          <li>S460ML</li>
+          <li>GWO</li>
+          <li>IMCA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCT / SERVICE ========== -->
+
+  <section class="bt-thin">
+    <div class="grid md:equal-2-cols">
+      <div>
+        <div class="ml-auto w-md px-4 py-7">
+          <div class="w-sm mx-auto scroll-blur-in">
+            <p class="eyebrow">01 – The product</p>
+            <div class="mt-4 display">
+              <h2>Buy the machine</h2>
+            </div>
+            <p class="mt-3">Nacelle, hub, three blades, tower and the turbine controller. Type-certificate file is open with DNV. You install, or your marine contractor does. Steel is reserved in lots of six — that is one blade-mould run, not a sales policy.</p>
+            <p class="mt-5 t-bold">FROM €16.8M · FCA BUSAN · 22 MONTHS</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-ink bg-900 dark:bg-100">
+        <div class="mr-auto w-md px-4 py-7">
+          <div class="w-sm mx-auto scroll-blur-in">
+            <p class="eyebrow">02 – The service</p>
+            <div class="mt-4 display">
+              <h2 class="t-surface t-100 dark:t-900">Hire the yard</h2>
+            </div>
+            <p class="mt-3 t-surface">Same machine, plus the work around it: geotech, foundation, cables to the offshore substation, jack-up, commissioning. Stay on if you want the fifteen-year keep and a 97.5% availability covenant.</p>
+            <p class="mt-5 t-bold t-surface">FROM €29.4M INSTALLED · 28 MONTHS</p>
+            <p class="mt-5"><a href="#terms" class="btn">See launch terms</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THE MACHINE ========== -->
+
+  <section class="bt-thin py-7" id="machine">
+    <div class="wrap-xl">
+      <p class="eyebrow">03 – Showcase · The machine</p>
+      <div class="mt-4 display">
+        <h2>A direct-drive turbine for 18 to 55 metres of water.</h2>
+      </div>
+      <p class="w-md mt-3 reader">The Skerry is aimed at the North Sea, the Baltic and the Gulf, on a monopile or a jacket. Outside that depth band we can still talk — we will not pretend the drawing already exists.</p>
+    </div>
+    <div class="mt-7 wrap-xl grid md:equal-2-cols gap-6">
+      <div>
+        <div class="w-sm mx-auto">
+          <figure class="plate b-thin p-5 bg-surface-raised">
+            <div class="flex justify-center">
+              <svg viewBox="0 0 460 600" role="img" aria-labelledby="elev-title">
+                <title id="elev-title">Front elevation of the M-14 Skerry on a monopile, rotor diameter called out at 230 metres.</title>
+                <defs>
+                  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path d="M0 7 L7 0" stroke="currentColor" stroke-width="0.6" opacity="0.55"></path>
+                  </pattern>
+                  <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="var(--info)"></path>
+                  </marker>
+                  <marker id="arrS" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M8 0 L0 4 L8 8 Z" fill="var(--info)"></path>
+                  </marker>
+                </defs>
+                <rect x="36" y="548" width="390" height="28" fill="url(#hatch)"></rect>
+                <line x1="36" y1="548" x2="426" y2="548" stroke="currentColor" stroke-width="1"></line>
+                <text x="40" y="542" font-size="11">SEABED</text>
+                <line class="lat" x1="28" y1="478" x2="432" y2="478" stroke="var(--info)" stroke-width="1.5"></line>
+                <text x="40" y="470" font-size="11" fill="var(--info-deep)">LAT</text>
+                <path d="M238 464 V545 M262 464 V545" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"></path>
+                <path d="M241 202 L232 436 H268 L259 202 Z" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+                <path d="M224 436 H276 V464 H224 Z" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+                <path d="M214 452 H225 M214 458 H225" fill="none" stroke="currentColor" stroke-width="1.2"></path>
+                <rect x="232" y="176" width="36" height="28" rx="3" fill="var(--surface-inset)" stroke="currentColor" stroke-width="1.5"></rect>
+                <path d="M238 182 H262 M238 188 H262 M238 194 H256" stroke="currentColor" stroke-width="0.8" opacity="0.7"></path>
+                <g class="rotor">
+                  <path fill="currentColor" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                  <path fill="currentColor" transform="rotate(120 250 190)" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                  <path fill="currentColor" transform="rotate(240 250 190)" d="M250 202 C259 200 264 150 261 92 C260 64 256 44 250 36 C244 44 240 64 239 92 C236 150 241 200 250 202 Z"></path>
+                </g>
+                <circle cx="250" cy="190" r="11" fill="var(--surface-inset)" stroke="currentColor" stroke-width="1.75"></circle>
+                <circle cx="250" cy="190" r="3.5" fill="currentColor"></circle>
+                <line x1="105" y1="28" x2="395" y2="28" stroke="var(--info)" stroke-width="1" marker-start="url(#arrS)" marker-end="url(#arr)"></line>
+                <line x1="105" y1="22" x2="105" y2="48" stroke="var(--info)" stroke-width="0.75"></line>
+                <line x1="395" y1="22" x2="395" y2="48" stroke="var(--info)" stroke-width="0.75"></line>
+                <text x="250" y="20" text-anchor="middle" font-size="12" fill="var(--info)">ROTOR 230 m</text>
+                <line x1="78" y1="190" x2="78" y2="478" stroke="var(--info)" stroke-width="1" marker-start="url(#arrS)" marker-end="url(#arr)"></line>
+                <text x="70" y="340" text-anchor="middle" font-size="12" fill="var(--info)" transform="rotate(-90 70 340)">HUB 138 m LAT</text>
+              </svg>
+            </div>
+            <figcaption>
+              <dl class="bt-thin pt-2 stack t-sm t-loose-3">
+                <dd class="grid equal-2-cols gap-2">
+                  <div>REPEAT PLATE · BAY 2
+                  </div>
+                  <div>BUSAN</div>
+                </dd>
+                <dd class="grid equal-2-cols gap-2">
+                  <div>NACELLE, HUB, ROTOR</div>
+                  <div>DWG M14-EL-02</div>
+                </dd>
+              </dl>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div>
+        <table class="table-lined">
+          <tbody>
+            <tr>
+              <th scope="row" style="width: 30%">Rated power</th>
+              <td>14.2 MW at 12 m/s</td>
+            </tr>
+            <tr>
+              <th scope="row">Rotor / blade</th>
+              <td>230 m · blade 112 m, carbon spar</td>
+            </tr>
+            <tr>
+              <th scope="row">Hub height</th>
+              <td>138 m above LAT</td>
+            </tr>
+            <tr>
+              <th scope="row">Drive</th>
+              <td>Direct-drive permanent magnet</td>
+            </tr>
+            <tr>
+              <th scope="row">Envelope</th>
+              <td>Cut-in 3 · rated 12 · cut-out 28 m/s</td>
+            </tr>
+            <tr>
+              <th scope="row">Class</th>
+              <td>IEC IB · design life 30 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Foundations</th>
+              <td>Monopile or jacket, 18–55 m</td>
+            </tr>
+            <tr>
+              <th scope="row">Nacelle mass</th>
+              <td>415 t, excluding rotor</td>
+            </tr>
+            <tr>
+              <th scope="row">Where it is built</th>
+              <td>Nacelles and blades in Busan. Towers and transition pieces in Stavanger. Gulf secondary steel in Corpus Christi.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="my-6">Power curve, indicative</h3>
+
+        <table class="table-lined">
+          <tbody>
+            <tr>
+              <th scope="row" style="width: 30%">3 m/s cut-in</th>
+              <td>0.2 MW</td>
+            </tr>
+            <tr>
+              <th scope="row">6 m/s</th>
+              <td>2.7 MW</td>
+            </tr>
+            <tr>
+              <th scope="row">8 m/s</th>
+              <td>6.4 MW</td>
+            </tr>
+            <tr>
+              <th scope="row">10 m/s</th>
+              <td>11.2 MW</td>
+            </tr>
+            <tr>
+              <th scope="row">12–25 m/s</th>
+              <td>14.2 MW rated</td>
+            </tr>
+            <tr>
+              <th scope="row">28 m/s</th>
+              <td>Cut-out</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THE SERVICE ========== -->
+
+  <style>
+    @container (width >=1024px) {
+      .steps::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--ink);
+      }
+    }
+
+    .step-no {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      position: relative;
+      z-index: 1;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .step:hover .step-no {
+      background: var(--brand);
+      color: var(--surface);
+      border-color: var(--brand);
+    }
+  </style>
+
+  <section class="bt-thin py-7" id="service">
+    <div class="wrap-xl scroll-scale-in">
+      <p class="eyebrow">04 – Showcase · The service</p>
+      <div class="mt-6 display">
+        <h2>Four stations. One notice to proceed.</h2>
+      </div>
+      <p class="w-md mt-3 reader">A campaign is not a brochure wrapped around a turbine. It is four yards of work, priced as one, with the interfaces already argued.</p>
+      <ol class="mt-6 steps grid sm:equal-2-cols lg:equal-4-cols gap-6 list-style-none relative">
+        <li class="step stack">
+          <div class="step-no">01</div>
+          <h3>Survey</h3>
+          <p>Geotech, metocean, UXO and the consent pack. If the till is not where the desk study put it, the foundation changes inside the slot.</p>
+        </li>
+        <li class="step stack">
+          <div class="step-no">02</div>
+          <h3>Fabricate</h3>
+          <p>Busan cuts nacelles, hubs and blades. Stavanger rolls towers and transition pieces. Steel grade and weld procedure travel with the drawing.</p>
+        </li>
+        <li class="step stack">
+          <div class="step-no">03</div>
+          <h3>Install</h3>
+          <p>Monopile or jacket, tower, rotor, array cables to the offshore substation, then commissioning against the grid code you actually have.</p>
+        </li>
+        <li class="step stack">
+          <div class="step-no">04</div>
+          <h3>Keep</h3>
+          <p>Optional. Fifteen years, a parts pool in Esbjerg, SOV days, and a 97.5% time-based availability covenant with a yearly make-good.</p>
+        </li>
+      </ol>
+    </div>
+
+  </section>
+
+  <!-- ========== BIG STATS (SCROLL-DRIVEN SCRUB) ========== -->
+
+  <style>
+    @property --n {
+      syntax: "<integer>";
+      inherits: false;
+      initial-value: 0;
+    }
+
+    @property --p {
+      syntax: "<number>";
+      inherits: true;
+      initial-value: 1;
+    }
+
+    @property --end {
+      syntax: "<number>";
+      inherits: false;
+      initial-value: 1;
+    }
+
+    @keyframes scrub {
+      from {
+        --p: 0;
+      }
+
+      to {
+        --p: 1;
+      }
+    }
+
+    .ruler {
+      position: relative;
+      height: 56px;
+      overflow: hidden;
+    }
+
+    .ruler-base,
+    .ruler-fill {
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      height: 1px;
+      width: 100%;
+    }
+
+    .ruler-base {
+      background: var(--ink-detail);
+    }
+
+    .ruler-fill {
+      background: var(--brand);
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .caret {
+      position: absolute;
+      top: 9px;
+      left: calc(100% - 12px);
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent var(--brand);
+    }
+
+    .ticks {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--fs-n1);
+      color: var(--ink-soft);
+    }
+
+    .slot {
+      display: inline-grid;
+    }
+
+    .slot>.sizer,
+    .slot>.visual,
+    .slot>.final {
+      grid-area: 1 / 1;
+    }
+
+    .sizer {
+      visibility: hidden;
+    }
+
+    .visual {
+      display: none;
+      white-space: nowrap;
+    }
+
+    .final {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .count {
+      --n: calc(var(--end) * var(--p));
+      counter-reset: n var(--n);
+    }
+
+    .count::after {
+      content: counter(n);
+    }
+
+    @supports (animation-timeline: view()) {
+      .measure {
+        animation: scrub linear both;
+        animation-timeline: view();
+        animation-duration: auto;
+        animation-range: entry 0% cover 55%;
+      }
+
+      .visual {
+        display: block;
+      }
+
+      .final {
+        display: none;
+      }
+
+      .ruler-fill {
+        transform: scaleX(var(--p));
+        animation: none;
+      }
+
+      .caret {
+        left: calc(var(--p) * (100% - 12px));
+        animation: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .measure {
+        animation: none !important;
+      }
+
+      .visual {
+        display: none !important;
+      }
+
+      .final {
+        display: block !important;
+      }
+
+      .ruler-fill {
+        transform: scaleX(1) !important;
+      }
+
+      .caret {
+        left: calc(100% - 12px) !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <section class="bt-thin py-7" id="figures">
+    <div class="wrap-xl">
+      <p class="eyebrow">05 – Aolus · By the numbers</p>
+      <div class="mt-6 display">
+        <h2>How we measure up.</h2>
+      </div>
+      <p class="w-md mt-3 reader">Scroll this block. The figures count-up tied to the scroll, not a timer. Wind, bridge and ship projects are all in the numbers.</p>
+    </div>
+    <div class="mt-6 wrap-xl measure">
+      <div class="flex justify-between items-baseline ruler-row">
+        <p class="t-muted t-uppercase">Scroll station</p>
+        <p class="station-num">
+          <span class="sr-only t-muted">100</span>
+          <span class="slot t-muted">
+            <span class="sizer" aria-hidden="true">100</span>
+            <span class="visual" aria-hidden="true"><span class="count c100" style="--end: 100"></span></span>
+            <span class="final" aria-hidden="true">100</span>
+          </span>
+          <span class="t-muted"> / 100</span>
+        </p>
+      </div>
+      <div class="ruler" aria-hidden="true">
+        <div class="ruler-base"></div>
+        <div class="ruler-fill"></div>
+        <div class="caret"></div>
+        <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+      <div class="mt-6 grid sm:equal-2-cols lg:equal-4-cols gap-6" aria-label="Launch figures">
+        <article>
+          <div class="promo">
+            <p class="h1">
+              <span class="sr-only">12480</span>
+              <span class="slot">
+                <span class="sizer" aria-hidden="true">12&#8239;480</span>
+                <span class="visual" aria-hidden="true"><span class="count c12" style="--end: 12"></span><span>&#8239;</span><span class="count c480" style="--end: 480"></span></span>
+                <span class="final" aria-hidden="true">12&#8239;480</span>
+              </span>
+            </p>
+          </div>
+          <p class="mt-4 t-balance">Tonnes of primary steel raised last season, all three bays.</p>
+        </article>
+        <article>
+          <div class="promo">
+            <p class="h1">
+              <span class="sr-only">540</span>
+              <span class="slot">
+                <span class="sizer" aria-hidden="true">540</span>
+                <span class="visual" aria-hidden="true"><span class="count c540" style="--end: 540"></span></span>
+                <span class="final" aria-hidden="true">540</span>
+              </span>
+            </p>
+          </div>
+          <p class="mt-4 t-balance">Metres. Longest bridge span closed — Harrow Crossing, 2023.</p>
+        </article>
+        <article>
+          <div class="promo">
+            <p class="h1">
+              <span class="sr-only">16400</span>
+              <span class="slot">
+                <span class="sizer" aria-hidden="true">16&#8239;400</span>
+                <span class="visual" aria-hidden="true"><span class="count c16" style="--end: 16"></span><span>&#8239;</span><span class="count c400" style="--end: 400"></span></span>
+                <span class="final" aria-hidden="true">16&#8239;400</span>
+              </span>
+            </p>
+          </div>
+          <p class="mt-4 t-balance">Ship tonnes deadweight. MV Cindrel, delivered Busan, 2024.</p>
+        </article>
+        <article>
+          <div class="promo">
+            <p class="h1">
+              <span class="sr-only">41</span>
+              <span class="slot">
+                <span class="sizer" aria-hidden="true">41</span>
+                <span class="visual" aria-hidden="true"><span class="count c41" style="--end: 41"></span></span>
+                <span class="final" aria-hidden="true">41</span>
+              </span>
+            </p>
+          </div>
+          <p class="mt-4 t-balance">M-class turbines already turning. The Skerry is the next frame.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OTHER WORK ========== -->
+
+  <section class="bt-thin py-7" id="work">
+    <div class="wrap-xl scroll-fade-up">
+      <p class="eyebrow">06 – Other work we do</p>
+      <div class="mt-6 display">
+        <h2>We’re more than turbines.</h2>
+      </div>
+      <p class="w-md mt-3 reader">Aolus Works is a design and fabrication yard. The M-14 Skerry is our current showcase. All our order books are open, and we have a long history of delivering offshore structures. We still make bridges, ships, and other offshore structures. Two recent deliveries:</p>
+    </div>
+    <div class="mt-6 bt-thin pt-6 wrap-xl grid lg:equal-2-cols gap-6">
+      <div class="stack gap-4">
+        <p class="eyebrow">Bridge</p>
+        <h3>Harrow Crossing</h3>
+        <p>Cable-stayed road bridge for the North Sea Road Authority. Composite deck, four lanes and a cycle way, twin concrete pylons. The stay cables were detailed in the same room that now sizes the Skerry flange.</p>
+        <div class="mt-3 bt-thin pt-6 grid equal-2-cols gap-4">
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Completed</span>
+            <span>2023</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Main span</span>
+            <span>540 m</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Pylons</span>
+            <span>168 m</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Our role</span>
+            <span>Detail design, stays, site</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <figure class="plate b-thin p-5 bg-surface-raised">
+          <svg viewBox="0 0 680 260" role="img" aria-label="Elevation of Harrow Crossing, a cable-stayed bridge with a 540 metre main span.">
+            <line x1="16" y1="196" x2="664" y2="196" stroke="var(--info)" stroke-width="1.25"></line>
+            <text x="24" y="188" font-size="11" fill="var(--info)">LAT</text>
+            <path d="M24 168 H656 M24 176 H656" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+            <path d="M70 176 V120 M90 176 V120 M600 176 V120 M620 176 V120" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M210 176 L232 40 L254 176" fill="none" stroke="currentColor" stroke-width="2"></path>
+            <path d="M218 112 H246" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M446 176 L468 40 L490 176" fill="none" stroke="currentColor" stroke-width="2"></path>
+            <path d="M454 112 H482" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <g fill="none" stroke="currentColor" stroke-width="0.9">
+              <path d="M232 44 L125 168 M232 44 L160 168 M232 44 L195 168"></path>
+              <path d="M232 44 L270 168 M232 44 L310 168 M232 44 L350 168"></path>
+              <path d="M468 44 L350 168 M468 44 L390 168 M468 44 L430 168"></path>
+              <path d="M468 44 L510 168 M468 44 L540 168 M468 44 L570 168"></path>
+            </g>
+            <line x1="232" y1="224" x2="468" y2="224" stroke="var(--info)" stroke-width="1"></line>
+            <line x1="232" y1="218" x2="232" y2="230" stroke="var(--info)"></line>
+            <line x1="468" y1="218" x2="468" y2="230" stroke="var(--info)"></line>
+            <text x="350" y="242" text-anchor="middle" font-size="12" fill="var(--info)">540 m MAIN SPAN</text>
+          </svg>
+          <figcaption class="titleblock">
+            <div class="grid equal-4-cols gap-2">
+              <strong class="col-span-3">Harrow Crossing</strong>
+              <span>DWG HC-540</span>
+            </div>
+            <div class="grid equal-4-cols gap-2">
+              <span class="col-span-3">Cable-stayed · composite deck</span>
+              <span>Rev D</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="mt-6 bt-thin pt-6 wrap-xl grid lg:equal-2-cols gap-6">
+      <div class="stack gap-4">
+        <p class="eyebrow">Bridge</p>
+        <h3>MV Cindrel</h3>
+        <p>Geared general cargo for Kestrel Line. Dual-fuel, methanol lines blanked and ready, ice class 1A. Delivered three weeks inside the weather window. A sister ship is in enquiry, not in steel — yet.</p>
+        <div class="mt-3 bt-thin pt-6 grid equal-2-cols gap-4">
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Delivered</span>
+            <span>2024 · Busan</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Deadweight</span>
+            <span>16,400 t</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">LOA / beam</span>
+            <span>148.2 m / 22.8 m</span>
+          </div>
+          <div class="stack gap-0">
+            <span class="t-xs t-uppercase">Our role</span>
+            <span>Hull, cargo gear, trials</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <figure class="plate b-thin p-5 bg-surface-raised">
+          <svg viewBox="0 0 680 240" role="img" aria-label="Profile of MV Cindrel, a 148 metre general-cargo ship.">
+            <line class="lat" x1="20" y1="168" x2="660" y2="168" stroke="var(--info)" stroke-width="1.25"></line>
+            <text x="28" y="160" font-size="11" fill="var(--info)">DWL</text>
+            <path fill="none" stroke="currentColor" stroke-width="1.75" d="M78 148 L78 126 L150 120 L430 120 C520 120 590 110 648 96 L668 114 L654 150 C638 176 588 184 520 184 L168 184 C112 184 82 168 78 148 Z"></path>
+            <circle cx="64" cy="156" r="11" fill="none" stroke="currentColor" stroke-width="1.3"></circle>
+            <path d="M75 156 H82" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M100 125 V82 H186 V120" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M122 82 V60 H164 V82" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M130 60 V34 H147 L152 60" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M214 120 V72 M214 74 L268 120" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M230 120 V106 H284 V120 M300 120 V106 H354 V120 M370 120 V106 H424 V120" fill="none" stroke="currentColor" stroke-width="1.3"></path>
+            <text x="560" y="156" font-size="13" letter-spacing="1.5">CINDREL</text>
+            <text x="520" y="214" font-size="12" fill="var(--info)">LOA 148.2 m</text>
+          </svg>
+          <figcaption class="titleblock">
+            <div class="grid equal-4-cols gap-2">
+              <strong class="col-span-3">MV Cindrel · Profile</strong>
+              <span>DWG MV-CIN-04</span>
+            </div>
+            <div class="grid equal-4-cols gap-2">
+              <span class="col-span-3">ICE 1A · Methanol-ready</span>
+              <span>Busan</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING ========== -->
+
+  <style>
+    ul.yn {
+      list-style: none;
+      margin: 0;
+      border-top: var(--b-thin);
+      padding: 0;
+    }
+
+    .yn li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      border-bottom: var(--b-thin);
+      padding: 0.5rem 0;
+    }
+  </style>
+
+  <section class="bt-thin py-7" id="terms">
+    <div class="wrap-xl scroll-fade-up">
+      <div class="prose">
+        <div class="eyebrow">07 — Pricing · Launch book 2027–28</div>
+        <div class="display">
+          <h2 class="mt-6 ">Three ways to take a Skerry.</h2>
+        </div>
+        <p class="w-md">Constant 2026 euros. The Machine is ex-works. Campaign and Stewardship are installed prices, one array, marine spread included. Not an offer — a yard slot starts with a paid feasibility.</p>
+      </div>
+      <div class="mt-6 grid lg:equal-3-cols gap-6">
+        <article class="b-thin bg-surface-raised p-5 subgrid row-span-6 gap-3 hover-scale-lift">
+          <p class="eyebrow">Supply</p>
+          <h3 class="h5">Machine</h3>
+          <p class="price stack gap-0 h4"><span class="amount h1 t-semibold t-brand">€16.8m</span><span class="per">per unit, FCA Busan</span></p>
+          <ul class="yn">
+            <li>Nacelle, hub, blades, tower <span class="tag-yes">Yes</span></li>
+            <li>Controller and type file <span class="tag-yes">Yes</span></li>
+            <li>Foundation and cables <span class="tag-no">No</span></li>
+            <li>Install and commissioning <span class="tag-no">No</span></li>
+            <li>Fifteen-year keep <span class="tag-no">No</span></li>
+          </ul>
+          <p class="my-2 t-balance">Minimum six units · 22 months from steel reservation · 24-month defect liability.</p>
+          <div>
+            <a class="btn w-100% ui-brand" href="#inquiry">Discuss supply</a>
+          </div>
+        </article>
+        <article class="p-5 subgrid row-span-6 gap-3 bg-ink bg-900 dark:bg-100 hover-scale-lift">
+          <div>
+            <p class="eyebrow">Launch slot</p>
+          </div>
+          <h3 class="h5 t-surface">Campaign</h3>
+          <p class="price stack gap-0 h4 t-surface"><span class="amount h1 t-semibold t-brand t-400 dark:t-600">€29.4m</span><span class="per">per unit, installed</span></p>
+          <ul class="yn t-surface">
+            <li>The whole machine <span class="tag-yes">Yes</span></li>
+            <li>Foundation design and steel <span class="tag-yes">Yes</span></li>
+            <li>Array cables to the OSS <span class="tag-yes">Yes</span></li>
+            <li>Install and commissioning <span class="tag-yes">Yes</span></li>
+            <li>Fifteen-year keep <span class="tag-no">Separate</span></li>
+          </ul>
+          <p class="my-2 t-balance t-surface">Minimum eight units · 28 months from notice to proceed · interfaces to the OSS included.</p>
+          <div>
+            <a class="btn w-100%" href="#inquiry">Reserve a campaign</a>
+          </div>
+        </article>
+        <article class="b-thin bg-surface-raised gap-3 p-5 subgrid row-span-6 hover-scale-lift">
+          <p class="eyebrow">Keep</p>
+          <h3 class="h5">Stewardship</h3>
+          <p class="price stack gap-0 h4"><span class="amount h1 t-semibold t-brand">€980k</span><span class="per">per unit, each year, on top of a campaign</span></p>
+          <ul class="yn">
+            <li>Everything in Campaign <span class="tag-yes">Yes</span></li>
+            <li>Parts pool and SOV days <span class="tag-yes">Yes</span></li>
+            <li>97.5% availability <span class="tag-yes">Yes</span></li>
+            <li>Yearly make-good <span class="tag-yes">Yes</span></li>
+            <li>Term <span class="tag-yes">15 yr</span></li>
+          </ul>
+          <p class="my-2 t-balance">Minimum ten units, one array. Capex matches Campaign. The annuity is the keep.</p>
+          <div>
+            <a class="btn w-100% ui-brand" href="#inquiry">Ask about the keep</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="overflow-x-auto mt-6">
+        <table class="table-lined table-hover-rows">
+          <caption class="mb-2 t-left t-uppercase">Schedule of what moves with the money</caption>
+          <thead>
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col">Machine</th>
+              <th scope="col">Campaign</th>
+              <th scope="col">Stewardship</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Nacelle, rotor, tower</th>
+              <td>Included</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">DNV type-certificate file</th>
+              <td>Included</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Foundation design and steel</th>
+              <td>—</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Marine install</th>
+              <td>—</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Cables to offshore substation</th>
+              <td>—</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Commissioning</th>
+              <td>—</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row">Defect liability</th>
+              <td>24 months</td>
+              <td>24 months</td>
+              <td>Folded into the keep</td>
+            </tr>
+            <tr>
+              <th scope="row">Operations &amp; maintenance</th>
+              <td>—</td>
+              <td>—</td>
+              <td>15 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Availability covenant</th>
+              <td>—</td>
+              <td>—</td>
+              <td>97.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">Minimum</th>
+              <td>6 units</td>
+              <td>8 units</td>
+              <td>10 units, one array</td>
+            </tr>
+            <tr>
+              <th scope="row">Lead</th>
+              <td>22 months</td>
+              <td>28 months</td>
+              <td>28 months, then 15 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Price basis</th>
+              <td>€16.8m FCA</td>
+              <td>€29.4m installed</td>
+              <td>Campaign + €980k / unit-year</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VOICES ========== -->
+
+  <style>
+    @keyframes nudge {
+      0% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(4px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .nudge {
+      display: inline-block;
+      animation: nudge 1.6s ease-in-out infinite;
+    }
+  </style>
+
+  <section class="bt-thin py-7" id="voices">
+    <div class="wrap-xl">
+      <div class="prose">
+        <div class="eyebrow">08 — Voices</div>
+        <div class="display">
+          <h2 class="mt-6 ">Signed in the margin.</h2>
+        </div>
+      </div>
+      <div class="mt-6">
+        <p class="t-right t-uppercase t-muted">Slide sideways <span class="nudge" aria-hidden="true">→</span></p>
+        <div class="mt-4 reel reel-snap-start scrub-stop-always gap-4" tabindex="0" role="region" aria-label="Testimonials" style="--reel-size: var(--w-sm);">
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“First winter availability was 96.8 against a covenant of 97.5. They sent the number before we asked, and made the hours up in May.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">SV</span>
+              <span class="stack gap-0"><strong>Sigrid Vale</strong><span class="t-sm t-uppercase">Asset Director, Fjordkraft Offshore</span></span>
+            </footer>
+          </article>
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“Harrow’s stay cables arrived with the weld procedures in the same transmittal. That is the whole office, in one envelope.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">CA</span>
+              <span class="stack gap-0"><strong>Colin Adeyemi</strong><span class="t-sm t-uppercase">Chief Engineer, North Sea Road Authority</span></span>
+            </footer>
+          </article>
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“Cindrel was alongside three weeks early. Ice class intact, methanol lines blanked and ready. We have asked for a price on the sister.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">HD</span>
+              <span class="stack gap-0"><strong>Harun Demir</strong><span class="t-sm t-uppercase">Naval Architect, Kestrel Line</span></span>
+            </footer>
+          </article>
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“The blade mould is a six-piece run. That is why the machine starts at six. One turbine, faster, is a drawing — not a rotor.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">MZ</span>
+              <span class="stack gap-0"><strong>Mei-Lin Zhou</strong><span class="t-sm t-uppercase">Superintendent, Busan Bay 4</span></span>
+            </footer>
+          </article>
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“The till was not where the desk study put it. They redrew the foundation inside the yard slot and did not dress the change as a surprise.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">AP</span>
+              <span class="stack gap-0"><strong>Anouk Pellier</strong><span class="t-sm t-uppercase">Principal, Pellier Géotechnique</span></span>
+            </footer>
+          </article>
+          <article class="quote b-thin p-5 bg-surface-raised subgrid row-span-2">
+            <blockquote>
+              <p class="h5">“The reactive-power schedule matched the grid code the first time. I do not get to say that often.”</p>
+            </blockquote>
+            <footer class="mt-4 flex gap-2">
+              <span class="avatar square-2 midfield ui-info" aria-hidden="true">TW</span>
+              <span class="stack gap-0"><strong>Tomasz Wójcik</strong><span class="t-sm t-uppercase">Grid Lead, Baltic Offtaker</span></span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 09 / FAQ (DETAILS DISCLOSURE) ========== -->
+
+  <section class="bt-thin py-7" id="faq">
+    <div class="wrap-xl">
+      <div class="prose scroll-fade-up">
+        <div class="eyebrow">09 — Questions</div>
+        <div class="display">
+          <h2 class="mt-6">Before you write to the yard.</h2>
+        </div>
+      </div>
+      <div class="mt-6 h6">
+        <details class="details scroll-fade-up">
+          <summary>Can we buy a single turbine?</summary>
+          <p class="w-md pb-1 t-muted">Not on this launch. The blade mould runs six. Machine starts at six units, Campaign at eight, Stewardship at ten on one array. A feasibility can still be for a smaller site — we would rather tell you no in week two than in month twenty.</p>
+        </details>
+        <details class="details scroll-fade-up">
+          <summary>Do you still take bridges and ships?</summary>
+          <p class="w-md pb-1 t-muted">Yes. Wind is the piece we are launching, not a new company. Harrow Crossing and MV Cindrel are recent work from the same office. Say which book you are writing into when you ask for a slot.</p>
+        </details>
+        <details class="details scroll-fade-up">
+          <summary>What water depth will you actually build in?</summary>
+          <p class="w-md t-muted">Eighteen to fifty-five metres, monopile or jacket. Deeper or shallower, the Skerry drawing does not already cover you. We will look, and we will say if it is a variation or a different machine.</p>
+        </details>
+        <details class="details scroll-fade-up">
+          <summary>Is the price an offer?</summary>
+          <p class="w-md t-muted">Yes. Ampoule is a supply contract. Take Keep later, or never. Covenant is the seat if you want the price and the reserved release day together.</p>
+        </details>
+        <details class="details scroll-fade-up">
+          <summary>Who owns the machine?</summary>
+          <p class="w-md t-muted">You own the site and the energy. We own the Skerry design. Stewardship is a service contract, not a lease of the rotor — unless you want that structure, in which case say so in the note and the commercial lead will answer, not the brochure.</p>
+        </details>
+        <details class="details scroll-fade-up">
+          <summary>Where is the steel cut?</summary>
+          <p class="w-md t-muted">Drawing office in Stavanger. Nacelles, hubs and blades in Busan. Towers and transition pieces in Stavanger. Secondary steel and Gulf mobilization in Corpus Christi. Service parts sit in Esbjerg once a stewardship array is running.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10 / Inquiry ========== -->
+
+  <section class="bt-thin py-7" id="slot">
+    <div class="wrap-xl">
+      <div class="prose">
+        <div class="eyebrow">10 — Inquiry</div>
+        <div class="display">
+          <h2 class="mt-6 ">Ask for a yard slot.</h2>
+        </div>
+        <p>Tell us which book — machine, campaign, keep, bridge or ship — and where the weather is. A person in Stavanger reads it. This starter only shows the confirmation; point the form at your own endpoint.</p>
+      </div>
+    </div>
+    <div class="wrap-md mt-6 b-thin r-6 p-6 bg-surface-inset scroll-fade-up">
+      <form class="grid md:equal-2-cols gap-6" action="https://example.com/submit" method="POST">
+        <p class="field">
+          <label for="inquiry-name">Name<span class="required">*</span></label>
+          <input type="text" id="inquiry-name" name="name" required="">
+        </p>
+        <p class="field">
+          <label for="inquiry-organization">Organization<span class="required">*</span></label>
+          <input type="text" id="inquiry-organization" name="organization" required="">
+        </p>
+        <p class="field">
+          <label for="inquiry-role">Role<span class="required">*</span></label>
+          <input type="text" id="inquiry-role" name="role">
+        </p>
+        <p class="field">
+          <label for="inquiry-email">Email<span class="required">*</span></label>
+          <input type="email" id="inquiry-email" name="email" required="">
+        </p>
+        <p class="field">
+          <label for="inquiry-interest">Book <span class="required">*</span></label>
+          <select id="inquiry-interest" name="interest" required="">
+            <option value="">Select</option>
+            <option>M-14 Machine — supply</option>
+            <option>M-14 Campaign — supply and install</option>
+            <option>M-14 Stewardship — install and keep</option>
+            <option>Bridge</option>
+            <option>Ship</option>
+            <option>Not sure yet</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="inquiry-site">Coast or site</label>
+          <input type="text" id="inquiry-site" name="site" placeholder="Basin, port, or kilometre">
+        </p>
+        <div class="field md:col-span-2">
+          <label for="inquiry-note">Note</label>
+          <textarea id="inquiry-note" name="note" placeholder="Depth, number of units, year you need steel."></textarea>
+        </div>
+        <div class="form-actions md:col-span-2 cluster gap-4">
+          <button class="btn ui-inverse" type="submit">Send to the drawing office</button>
+          <p class="mute">Or write <a href="mailto:yards@example.com">yards@example.com</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" class="footer bt-thin py-7 bg-surface-raised">
+  <div class="wrap-xl-lg">
+    <div class="grid sm:equal-2-cols md:equal-3-cols lg:equal-4-cols gap-6">
+      <div class="sm:col-span-2 md:col-span-3 lg:col-span-1">
+        <p><a class="h3 t-semibold t-ink t-underline-hover-only flex gap-1" href="#top">
+            <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="2.2" fill="currentColor"></circle>
+              <path d="M16 15.2 L16 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+              <path d="M16.6 16.6 L27 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+              <path d="M15.4 16.6 L5 23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+            </svg>
+            Aolus Works
+          </a></p>
+        <p class="mt-2 t-balance">Heavy structures that live in weather. Drawing office in Stavanger since 1978. Yards in Stavanger, Busan and Corpus Christi.</p>
+        <p class="mt-1 t-xs">Aolus Works is a fictional company.</p>
+      </div>
+      <div class="stack gap-4">
+        <p class="t-sm t-loose-3 t-uppercase">Books</p>
+        <ul class="list-style-none stack links-underline-hover-only">
+          <li>Offshore wind</li>
+          <li>Long-span bridges</li>
+          <li>Short-sea ships</li>
+        </ul>
+      </div>
+      <div class="stack gap-4">
+        <p class="t-sm t-loose-3 t-uppercase">This launch</p>
+        <ul class="list-style-none stack links-underline-hover-only">
+          <li>M-14 Skerry</li>
+          <li>14.2 MW · IEC IB</li>
+          <li>Order book 12 Jan 2027</li>
+        </ul>
+      </div>
+      <div class="stack gap-4">
+        <p class=" t-sm t-loose-3 t-uppercase">Starter Kit</p>
+        <ul class="list-style-none stack links-underline-hover-only">
+          <li><a href="{{ baseUrl}}demo/" download>Download this HTML page</a></li>
+          <li><a href="{{ baseUrl}}css/stylelab.min.css" download>Download Stylelab CSS</a></li>
+          <li><a href="{{ baseUrl}}start/">Stylelab Documentation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div id="colophon" class="mt-6 bt-thin pt-6 grid equal-4-cols gap-6">
+      <div class="col-span-3 w-md t-columns-line t-sm">
+        Except for the JS light/dark theme switcher, and the function that closes the phones popover when an on-this-page link is clicked, everything here is HTML, CSS, and SVG. <a href="{{ baseUrl}}">Stylelab CSS</a> is used as the base layer; then this page-specific CSS is come after that (and uses some Stylelab tokens.
+      </div>
+      <div class="flex justify-end items-end">
+        <div><a class="flex items-center gap-1 h5 t-loose-3 t-bold t-ink t-underline-hover-only" href="{{ baseUrl}}">
+            <svg width="3rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                        fill-rule: evenodd;
+                        clip-rule: evenodd;
+                        stroke-linejoin: round;
+                        stroke-miterlimit: 10;
+                      " viewBox="0 0 362 190">
+              <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+              <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+            </svg>
+            Stylelab
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  const mobileSections = document.querySelector('#mobile-sections');
+
+  // Close the popover when an on-this-page link is clicked
+  mobileSections.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) mobileSections.hidePopover();
+  });
+
+  // Close the popover when the window is resized
+  window.addEventListener("resize", () => {
+    if (mobileSections.matches(":popover-open")) {
+      mobileSections.hidePopover();
+    }
+  });
+</script>

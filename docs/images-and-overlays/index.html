@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Images and overlays | Stylelab  </title>
+  <meta name="description" content="Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for the grid system and hiding elements.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --h-header: 62px;
+      --w-content: var(--w-lg);
+      --w-sidebar: var(--w-xs);
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    /* * {
+      outline: 3px dashed #f003;
+    } */
+
+    .main-frame {
+      width: min(var(--w-content), 100%);
+      margin-inline: auto;
+      padding-inline: 1rem;
+      background-color: var(--surface);
+
+      &>* {
+        width: min(100%, var(--w-content));
+        min-width: 0;
+        margin-inline: auto;
+      }
+    }
+
+    #page-content>div> :is(h2, h3, h4) {
+      font-family: var(--t-serif);
+    }
+
+    .left-sidebar {
+      position: relative;
+      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+
+      .link-list {
+        gap: var(--s-1);
+      }
+
+      a {
+        position: relative;
+        display: block;
+        margin-inline: calc(var(--s-2) * -1);
+        padding: var(--s-1) var(--s-2);
+        border-radius: var(--s-2);
+        font-weight: var(--t-semibold);
+        color: var(--ink);
+        opacity: 0.75;
+
+        &:hover {
+          color light-dark(black, white);
+          opacity: 1;
+        }
+
+        &[aria-current="page"] {
+          color light-dark(black, white);
+          background-color: light-dark(oklch(from var(--surface) var(--t200)), oklch(from var(--surface) var(--t900)));
+          opacity: 1;
+        }
+      }
+    }
+
+    @media (width >=64rem) {
+      .page-container {
+        display: grid;
+        grid-template-columns: var(--w-sidebar) 1fr;
+      }
+
+      .main-frame {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: calc(100dvh - var(--h-header));
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .left-sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        border-right: var(--b-thin);
+        width: var(--w-sidebar);
+
+        &>* {
+          position: sticky;
+          top: 62px;
+          height: calc(100vh - 62px);
+          overflow-y: auto;
+        }
+      }
+    }
+
+    @media (width >=90rem) {
+      .main-frame {
+        width: 100%;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr var(--w-sidebar);
+        grid-template-areas: "header right-sidebar"
+          "article right-sidebar"
+          "footer empty";
+        gap: 2rem;
+      }
+
+      #page-header {
+        grid-area: header;
+      }
+
+      .right-sidebar {
+        grid-area: right-sidebar;
+
+        .sticky {
+          top: 61px;
+          max-height: calc(100dvh - 61px);
+          overflow-y: auto;
+          padding-block: var(--s-6);
+        }
+      }
+
+      #page-content {
+        min-width: 0;
+        /* Prevents the PRE CODE blocks breaking the layout */
+        grid-area: article;
+        display: flex;
+        flex-direction: column;
+
+        &>*:first-child {
+          flex: 1;
+        }
+      }
+
+      #page-footer {
+        grid-area: footer;
+      }
+    }
+
+    #page-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #page-toc li {
+      padding-top: var(--s-3);
+    }
+
+    #page-toc a {
+      font-size: var(--fs-n1);
+    }
+
+    #page-toc ul ul {
+      padding-left: var(--s-4);
+    }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
+    #page-toc a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 65%;
+      display: block;
+      transition: color 0.15s ease;
+
+      &:hover {
+        text-decoration: underline;
+        opacity: 1;
+      }
+    }
+
+    #page-toc a.active {
+      color: var(--info);
+      font-weight: var(--t-semibold);
+      opacity: 1;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-5);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-4);
+      background-image: linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-2);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+      margin-block: var(--s-5);
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-height: unset;
+      padding: var(--s-1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+<header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
+  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/stylelab/">
+        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+          <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+          <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+        </svg>
+        Stylelab
+      </a>
+    </div>
+
+    <nav class="grow flex gap-6" aria-label="Main">
+      <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/start/">Docs</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/examples/">Examples</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/playground/">Playground</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="https://github.com/SimonPadbury/stylelab">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn" href="/stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>CSS</a>
+      <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="true" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+    <main id="site-main" class="grow page-container">
+      <div class="main-frame">
+        <header id="page-header" class="pt-7 pb-6">
+          <p class="eyebrow">Decoration</p>
+          <div class="mb-3 t-serif display">
+            <h1>Images and overlays</h1>
+          </div>
+          <p class="lede t-muted">Spacing, borders, rounded corners, box-shadows, and image utilities. Override root variables as you like. If you need a one-off class, write CSS — unlayered rules beat anything here.</p>
+        </header>
+
+        <nav class="right-sidebar mb-6">
+          <div class="sticky">
+            <p class="eyebrow t-sm">On this page</p>
+            <nav id="page-toc"></nav>
+          </div>
+        </nav>
+
+        <article id="page-content">
+          <div class="prose pb-7">
+            
+            
+<h2>Image contain and cover</h2>
+
+<p><code>img-contain</code> and <code>img-cover</code> are designed for use on an <code>&lt;img src=&quot;&quot;&gt;</code> tag. For both, the image is made to grow or shrink (from the center middle) relative to the dimensions required in the HTML or CSS, until the image is contained within, or covers, the rectangular area.</p>
+
+<p>In the examples below, the image is twice as tall as it is wide. But they are each set into a square.</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="ratio-1x1 relative bg-ink bg-500">
+    <img class="area-fill img-contain" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-contain</code></div>
+  </div>
+  <div class="ratio-1x1 relative">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-cover</code></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-cover"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cover').textContent = `
+<div class="ratio-1x1 relative">
+  <img class="area-fill img-cover" src="" alt="">
+</div>
+`;
+</script>
+
+<p>Suppose the focal point of your image is not center-middle? Or, what if you’re creating a full background covered hero where you want your title to the left and image focal point to the right? Then for <code>img-cover</code>, there are a set of alternatives: </p>
+
+<div class="w-sm mx-auto grid equal-3-cols gap-4">
+  <div class="p-cell"><code>img-cover-tl</code></div>
+  <div class="p-cell"><code>img-cover-t</code></div>
+  <div class="p-cell"><code>img-cover-tr</code></div>
+  <div class="p-cell"><code>img-cover-ml</code></div>
+  <div class="p-cell"><code>img-cover</code></div>
+  <div class="p-cell"><code>img-cover-mr</code></div>
+  <div class="p-cell"><code>img-cover-bl</code></div>
+  <div class="p-cell"><code>img-cover-bm</code></div>
+  <div class="p-cell"><code>img-cover-br</code></div>
+</div>
+
+<h2>Overlays</h2>
+
+<p>Stylelab overlays have numerous uses, such as on fixed or sticky menubars, and hero sections or feature panels on a layer over (i.e. in front of) a background image or pattern. The main purpose is to improve the legibility of text and icons on the panel layer. The vignette oval gradients may be used to add interesting frames to photos.</p>
+
+<p>Any Stylelab background color and lightness (opacity) classes can be combined with the <code>bg-filter</code> or <code>bg-glass-*</code> modifiers to create custom overlay effects. However, the <code>overlay-*</code> gradients supply their own black or white.</p>
+
+<p>The <a href="#filters">filter</a> and <a href="#glass-blurs">glass</a> utility modifiers are intended for use on overlays (e.g. hero panels, sticky menubars) in conjunction with a background color and a lightness <code>bg-100</code> though <code>bg-900</code> (<strong>note:</strong> the lightness level is repurposed as an <em>opacity</em> level).</p>
+
+<p>The <a href="#overlay-gradients">overlays</a> are are not used in combination with background colors or lightness levels. They have their own set of CSS vaiables.</p>
+
+<h3>Filters</h3>
+
+<p>The <code>bg-filter-{1|2|3}</code> does not itself include a color, and it will have no effect unless you also supply a color. The three levels are in increasing <em>background alpha channel</em> — not block opacity.</p>
+
+<div class="my-6 p-4 prose relative">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+  <div class="relative z-1">
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Black filter</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-black ratio-1x1">bg-filter-1</div>
+      <div class="p-2 t-white bg-filter-2 bg-black ratio-1x1">bg-filter-2</div>
+      <div class="p-2 t-white bg-filter-3 bg-black ratio-1x1">bg-filter-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">White filter</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-white ratio-1x1">bg-filter-1</div>
+      <div class="p-2 t-white bg-filter-2 bg-white ratio-1x1">bg-filter-2</div>
+      <div class="p-2 t-white bg-filter-3 bg-white ratio-1x1">bg-filter-3</div>
+    </div>
+    <div class="grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">bg-filter-1 tints</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-danger ratio-1x1">danger</div>
+      <div class="p-2 t-white bg-filter-1 bg-warning ratio-1x1">warning</div>
+      <div class="p-2 t-white bg-filter-1 bg-success ratio-1x1">success</div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-filter"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cover').textContent = `
+<div class="bg-black bg-filter-1"></div>
+`;
+</script>
+
+<h3>Glass blurs</h3>
+
+<p>The three levels of glass blue <code>bg-glass-{1, 2, 3}</code> do not include a color. But the blur effect is still present, so sometimes the glass blur by itself may be all you need.</p>
+
+<p class="my-5 notice ui-warning-soft">If you add a glass blur to a background color, then you must also add a filter.</p>
+
+<p>Some examples:</p>
+
+<div class="my-6 p-4 prose relative">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+  <div class="relative z-1">
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Black filter glass</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">White filter glass</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Glass only</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 ratio-1x1">bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 ratio-1x1">bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 ratio-1x1">bg-glass-3</div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-glass"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-glass').textContent = `
+<div class="bg-black bg-filter-1 bg-glass-1"></div>
+`;
+</script>
+
+<h3>Gradients</h3>
+
+<p>Stylelab’s overlay gradients add a black-to-transparent gradient from various directions. These overlays are set up using tokens that you can change, thereby changing the direction, slope, and tint color.</p>
+
+<p>Being overlays, they need to be on their own layer. And, since they involve opacities, they don’t respect the DOM order — so you must control the staking order using <strong>z-index</strong> <a href="/stylelab/positioning/#block-positioning">block positioning utilities</a>.</p>
+
+<p>Using gradient overlays over a photo:</p>
+
+<div class="my-6 grid sm:equal-2-cols md:equal-3-cols gap-2">
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+    </div>
+    (No overlay)
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-slope"></div>
+    </div>
+    <code>.overlay-slope</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-slope-strong"></div>
+    </div>
+    <code>.overlay-slope-strong</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-clear-middle"></div>
+    </div>
+    <code>.overlay-clear-middle</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-vignette"></div>
+    </div>
+    <code>.overlay-vignette</code>
+  </div>
+</div>
+
+<p>The purpose of Stylelab’s overlay gradients can be used to create various visual effects on images (and other elements). But they can also be used to improve the readability of text that’s places in front of an image.</p>
+
+<div class="w-md mx-auto">
+  <div class="r-1 ratio-4x3 pile overflow-clip">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+    <div class="z-1 overlay-slope"></div>
+    <div class="z-2 self-end p-4 t-white w-100%">
+      <p class="h3 t-bold">Title of this piece</p>
+      <p>Use overlay-slope and then position your text on a layer in front of where the overlay is most intense; in this case at the bottom. And set the text color to white.</p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-overlay-1"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-overlay-1').textContent = `
+<div class="ratio-4x3 pile overflow-clip">
+  <img class="area-fill img-cover" src="" alt="">
+  <div class="z-1 overlay-slope"></div>
+  <div class="z-2 self-end p-4 t-white w-100%">
+    <p class="h4 t-bold">Title of this piece</p>
+    <p>Some kind of description</p>
+  </div>
+</div>
+`;
+</script>
+
+<p>The same overlay gradients over a solid color:</p>
+
+<div class="grid sm:equal-2-cols md:equal-3-cols gap-2">
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+    </div>
+    (No overlay)
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-slope"></div>
+    </div>
+    <code>.overlay-slope</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-slope-strong"></div>
+    </div>
+    <code>.overlay-slope-strong</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-clear-middle"></div>
+    </div>
+    <code>.overlay-clear-middle</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-vignette"></div>
+    </div>
+    <code>.overlay-vignette</code>
+  </div>
+</div>
+
+<p>There are several overlay tokens that you can change the values of. This makes Stylelab’s overlay gradients highly versatile:</p>
+
+<ul>
+  <li><code>--overlay-color</code> — sets the color of the overlay (default: black)</li>
+  <li><code>--overlay-to-direction</code> — sets the direction of the overlay gradient (default: bottom; i.e. from top transparent to bottom black)</li>
+  <li><code>--overlay-end</code> — sets the end position of the overlay gradient (default: 85%; i.e. 85% from the top, meaning the bottom 15% is black)</li>
+  <li><code>--overlay-end-strong</code> — sets the end position of the overlay gradient (default: 45%; i.e. 45% from the top, meaning the bottom 55% is dark)</li>
+  <li><code>--overlay-opacity</code> — sets the opacity of the overlay (default is 30%; higher % means more opaque)</li>
+</ul>
+
+<p>Example: <code>.overlay-slope</code> uses all four tokens to create its effect. The overlay starts at the top as transparent, then gradually becomes the overlay color (black) at 85% of the height, and is black for the last 85% (at the bottom). But then the slope overlay’soverall opacity is 50%, so we’re not talking about solid black but black tint.</p>
+
+<p><code>.overlay-slope-strong</code> is similar but with the black tint having more coverage. <code>.overlay-slope-strong</code> is good for when you have a gallery of featured images (e.g. for news items) that require readable text in front.</p>
+
+<p>The other two overlays, <code>.overlay-clear-middle</code> and <code>.overlay-vignette</code>, only require tokens <code>--overlay-color</code> and <code>--overlay-opacity</code>.</p>
+
+<p>The slope overlay can be paired with some text or other elements on in front of the image, positioned where the overlay color is most intense. This can help improve readability and contrast.</p>
+
+<p>Here’s a snowy mountain scene with an intense white vignette:</p>
+
+<div class="w-md mx-auto">
+  <div class="r-1 ratio-4x3 pile overflow-clip">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/29/800/500" alt="">
+    <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-overlay-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-overlay-2').textContent = `
+<div class="r-1 ratio-4x3 pile overflow-clip">
+  <img class="area-fill img-cover" src="" alt="">
+  <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
+</div>
+`;
+</script>
+          </div>
+        </article>
+
+        <footer class="bt-thin pt-4 pb-6">
+<div class="flex flex-wrap justify-between gap-2">
+  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div><a href="/stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
+</div>
+<p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
+
+      </div>
+
+      <div class="left-sidebar">
+        <div class="p-4">
+<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/start/">Get started</a></li>
+  <li><a  href="/stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/stylelab/text-components/">Text components</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/stylelab/grid/">Grid</a></li>
+  <li><a  href="/stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/color/">Color</a></li>
+  <li><a  href="/stylelab/box-model/">Spacing, borders, etc.</a></li>
+  <li><a  aria-current="page"  href="/stylelab/images-and-overlays/">Images and overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/forms/">Forms</a></li>
+  <li><a  href="/stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+  <li><a  href="/stylelab/panels/">Panels</a></li>
+  <li><a  href="/stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/examples/">Examples</a></li>
+  
+  <li><a  href="/stylelab/playground/">Playground</a></li>
+  <li><a  href="/stylelab/cheatsheet/">Cheatsheet</a></li>
+</ul>        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+
+  <script>
+    function generateTOC(options = {}) {
+      const {
+        contentSelector = '#page-content',
+        tocSelector = '#page-toc',
+        headingSelector = 'h2, h3',
+        listType = 'ul',
+        activeClass = 'active',          // class added to the active TOC link
+        rootMargin = '-20% 0px -60% 0px' // when a heading is considered "active"
+      } = options;
+
+      const content = document.querySelector(contentSelector);
+      const tocContainer = document.querySelector(tocSelector);
+      if (!content || !tocContainer) return;
+
+      const headings = Array.from(content.querySelectorAll(headingSelector));
+      if (headings.length === 0) {
+        tocContainer.innerHTML = '';
+        return;
+      }
+
+      // --- Helpers ---
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      // Ensure unique IDs
+      const usedIds = new Set();
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          let id = slugify(heading.textContent) || `heading-${index}`;
+          let uniqueId = id;
+          let counter = 1;
+          while (usedIds.has(uniqueId) || document.getElementById(uniqueId)) {
+            uniqueId = `${id}-${counter++}`;
+          }
+          heading.id = uniqueId;
+        }
+        usedIds.add(heading.id);
+      });
+
+      // --- Build TOC ---
+      const rootList = document.createElement(listType);
+      let currentH2List = null;
+
+      headings.forEach(heading => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent.trim();
+        a.dataset.target = heading.id; // for easy lookup later
+        li.appendChild(a);
+
+        if (heading.tagName === 'H2') {
+          rootList.appendChild(li);
+          currentH2List = document.createElement(listType);
+          li.appendChild(currentH2List);
+        } else {
+          (currentH2List || rootList).appendChild(li);
+        }
+      });
+
+      tocContainer.innerHTML = '';
+      tocContainer.appendChild(rootList);
+
+      // --- Scroll Spy (Intersection Observer) ---
+      const links = tocContainer.querySelectorAll('a');
+      let activeLink = null;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          // Find the most relevant intersecting heading
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const targetId = visible[0].target.id;
+            const newActive = tocContainer.querySelector(`a[data-target="${targetId}"]`);
+
+            if (newActive && newActive !== activeLink) {
+              if (activeLink) activeLink.classList.remove(activeClass);
+              newActive.classList.add(activeClass);
+              activeLink = newActive;
+            }
+          }
+        },
+        {
+          root: null,               // viewport
+          rootMargin: rootMargin,   // adjust this to change when a section becomes active
+          threshold: 0
+        }
+      );
+
+      // Observe all headings
+      headings.forEach(heading => observer.observe(heading));
+
+      // Optional: smooth scroll when clicking a TOC link
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById(link.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      generateTOC();
+    });
+
+  </script>
+
+</body>
+
+</html>

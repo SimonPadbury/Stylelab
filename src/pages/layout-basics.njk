@@ -1,0 +1,113 @@
+---
+title: "Layout basics"
+description: "Stylelab provides a few layout primitives that are intrinsically responsive."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Layouts"
+lede: "Stylelab provides a few layout primitives that are intrinsically responsive."
+---
+
+<h2>Wrappers and widths</h2>
+
+<p>Wrappers are used to set up specific sections of your layout, where you want a max-width, x-axis centering and side spacing (where the viewport width is narrower than the wrap max-width).</p>
+
+<p>The <code>wrap</code> class has a max-width of 100rem (1440px). Side spacing is only applied when the viewport width is narrower than this, by <code>--s-2</code> (default 1rem) right and left.</p>
+
+<p>If you want these widths but without the centering and spacing, use <code>w-*</code>. The <code>w-*</code> gives you 100% or max-width as specified, whichever can fit in the available container width.</p>
+
+<p>Both <code>wrap-*</code> and <code>w-*</code> give you the same max widths when space allows. However, when the available width is narrower than the <code>wrap-*</code> max-width, the wrap gives you a smaller max-width, because it adjusts to help text reading at the edges of a phone screen. <code>wrap-*</code> also includes inline (x-axis) margin centering. </p>
+
+<div class="demo-stage">
+  <div class="mb-2" style="border: 1px dashed color-mix(in oklab, var(--ink) 50%, transparent);">
+    <div class="wrap-sm p-1 bg-accent bg-200 dark:bg-800">wrap-sm</div>
+  </div>
+  <div class=" w-sm p-1 bg-accent bg-200 dark:bg-800">w-sm</div>
+</div>
+
+<table class="my-6 table-lined">
+  <thead>
+    <th>Stylelab code<br>(teeshirt sizes)</th>
+    <th>Set max-width in rem</th>
+    <th>Equivalent in px<br>(where 1rem = 16px)</th>
+    <th>Wrapper</th>
+    <th>Width</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td>xs</td>
+      <td>14rem</td>
+      <td>224px</td>
+      <td>wrap-xs</td>
+      <td>w-xs</td>
+    </tr>
+    <tr>
+      <td>sm</td>
+      <td>28rem</td>
+      <td>448px</td>
+      <td>wrap-sm</td>
+      <td>w-sm</td>
+    </tr>
+    <tr>
+      <td>md</td>
+      <td>45rem</td>
+      <td>720px</td>
+      <td>wrap-md</td>
+      <td>w-md</td>
+    </tr>
+    <tr>
+      <td>lg</td>
+      <td>64rem</td>
+      <td>1024px</td>
+      <td>wrap-lg</td>
+      <td>w-lg</td>
+    </tr>
+    <tr>
+      <td>xl</td>
+      <td>90rem</td>
+      <td>1440px</td>
+      <td>wrap | wrap-xl</td>
+      <td>w-xl</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Heights</h2>
+
+<ul>
+  <li><code>h-100%</code></li>
+  <li><code>h-50dvh</code>, <code>h-100dvh</code></li>
+  <li><code>h-min-100dvh</code> — often used in the “sticky footer” flex layout pattern</li>
+  <li><code>h-max-100dvh</code> — often paired with <code>overflow-y-auto</code></li>
+</ul>
+
+<p>Stylelab uses <code>100dvh</code> (<a href="https://www.bram.us/2021/07/08/the-large-small-and-dynamic-viewports/">dynamic viewport height</a>) that gives a different viewport height for some devices — i.e. it compensates for the retracting interface toolbars on iOS Safari.</p>
+
+<h2>Squares</h2>
+
+<ul>
+  <li><code>square-1</code> (alias <code>square-icon</code>) — 1.5rem² (24px² on default sized text)</li>
+  <li><code>square-2</code> — 3rem² (48px²)</li>
+  <li><code>square-3</code> — 4.5rem² (72px²)</li>
+</ul>
+
+<p>Useful for icons, author photos, etc.</p>
+
+<p><code>square-*</code> dimensions are set in ems, so they can be paired with font sizes for even more square sizes than you see here.</p>
+
+<h2>Aspect ratios</h2>
+
+<p>Common aspect ratios, using prefix <code>ratio-*</code>.</p>
+
+<div class="mb-2 grid equal-3-cols md:equal-5-cols gap-4">
+  <div class="b-thin p-2 bg-surface-raised ratio-1x1">ratio-1x1</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-2x1">ratio-2x1</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-1x2">ratio-1x2</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-3x4">ratio-3x4</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-4x3">ratio-4x3</div>
+</div>
+
+<div class="grid equal-3-cols md:equal-5-cols gap-4">
+  <div class="b-thin p-2 bg-surface-raised ratio-9x16">ratio-9x16</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-16x9">ratio-16x9</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-21x9">ratio-21x9</div>
+  <div class="b-thin p-2 bg-surface-raised ratio-24x9">ratio-24x9</div>
+</div>

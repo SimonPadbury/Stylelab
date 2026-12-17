@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Bento grid | Stylelab  </title>
+  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    .t-serif {
+      font-feature-settings: normal;
+      font-variation-settings: normal;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-3);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-2);
+      background-image:
+        linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-1);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-block-size: unset;
+      padding: 0.325rem 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top" class="h-min-100dvh flex flex-column">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+<header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
+  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/stylelab/">
+        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+          <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+          <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+        </svg>
+        Stylelab
+      </a>
+    </div>
+
+    <nav class="grow flex gap-6" aria-label="Main">
+      <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/start/">Docs</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/examples/">Examples</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/playground/">Playground</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="https://github.com/SimonPadbury/stylelab">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn" href="/stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>CSS</a>
+      <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="true" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+    <main id="site-main" class="grow">
+      
+      
+<div class="wrap-lg mt-8 prose">
+
+  <h1>Bento grid using <code>grid-template-area</code></h1>
+
+  <p>If you want to create a large infographic with a complex bento grid, that can be done with Stylelab — it has up to 6 columns and up to 6 rows, with positioning and spanning, and 3 container query threshold tiers. And with the <code>col-span-*</code> and <code>row-span-*</code> class not being. It’s complex but doable.</p>
+
+  <p>There is another way that you may find more understandble: Using <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-areas">grid-template-area</a> to draw a grid.</p>
+
+  <p>There are no Stylelab classes for specifying grid-template-areas — you construct them. In the example below, I have put a grid-template-area (actually two tiers) on a CSS class named <code>infographic</code>.</p>
+
+  <p>The grid iterms can be positioned in any location within the infographic. But in the HTML, place them in the order that you want them to appear on a phone, or in the smallest container width (i.e. the DOM order).</p>
+
+</div>
+<div class="wrap-xl mt-6 prose">
+
+  <style>
+    @container (width > 28rem) {
+      .infographic {
+        grid-template-areas:
+          "ig-ma ig-ma ig-ma"
+          "ig-v1 ig-v2 ig-s1"
+          "ig-v1 ig-v2 ig-s2"
+          "ig-h1 ig-h1 ig-h1"
+          "ig-s3 ig-v3 ig-v4"
+          "ig-s4 ig-v3 ig-v4"
+          "ig-h2 ig-h2 ig-h2"
+          "ig-h3 ig-h3 ig-s5"
+          "ig-h4 ig-h4 ig-h4"
+      }
+
+      .ig-ma {
+        grid-area: ig-ma;
+      }
+
+      .ig-v1 {
+        grid-area: ig-v1;
+      }
+
+      .ig-v2 {
+        grid-area: ig-v2;
+      }
+
+      .ig-v3 {
+        grid-area: ig-v3;
+      }
+
+      .ig-v4 {
+        grid-area: ig-v4;
+      }
+
+      .ig-h1 {
+        grid-area: ig-h1;
+      }
+
+      .ig-h2 {
+        grid-area: ig-h2;
+      }
+
+      .ig-h3 {
+        grid-area: ig-h3;
+      }
+
+      .ig-h4 {
+        grid-area: ig-h4;
+      }
+
+      .ig-s1 {
+        grid-area: ig-s1;
+      }
+
+      .ig-s3 {
+        grid-area: ig-s3;
+      }
+
+      .ig-s4 {
+        grid-area: ig-s4;
+      }
+
+      .ig-s5 {
+        grid-area: ig-s5;
+      }
+    }
+
+    @container (width > 45rem) {
+      .infographic {
+        grid-template-areas:
+          "ig-v1 ig-v2 ig-h1 ig-h1 ig-s1 ig-s2"
+          "ig-v1 ig-v2 ig-ma ig-ma ig-ma ig-v3"
+          "ig-h2 ig-h2 ig-ma ig-ma ig-ma ig-v3"
+          "ig-h3 ig-h3 ig-ma ig-ma ig-ma ig-v4"
+          "ig-s3 ig-s4 ig-s5 ig-h4 ig-h4 ig-v4"
+      }
+    }
+  </style>
+
+  <div class="demo-stage">
+    <div class="infographic grid sm:equal-3-cols md:equal-6-cols gap-4">
+      <div class="ig-ma card">Main infographic content area // Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repellendus ducimus praesentium temporibus optio! Et fugit ut officia nostrum voluptatum voluptatem quo quibusdam corporis, iure ullam earum quae, eveniet eligendi! Assumenda?</div>
+      <div class="ig-v1 card">Vertical area 1 // Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
+      <div class="ig-v2 card">Vertical area 2</div>
+      <div class="ig-h1 card">Horizontal area 1</div>
+      <div class="ig-s1 card">Single 1</div>
+      <div class="ig-s2 card">Single 2</div>
+      <div class="ig-h2 card">Horizontal area 2</div>
+      <div class="ig-h3 card">Horizontal area 3</div>
+      <div class="ig-v3 card">Vertical area 3</div>
+      <div class="ig-v4 card">Vertical area 4</div>
+      <div class="ig-h4 card">Horizontal area 4</div>
+      <div class="ig-s3 card">Single 3</div>
+      <div class="ig-s4 card">Single 4</div>
+      <div class="ig-s5 card">Single 5</div>
+    </div>
+  </div>
+
+</div>
+<div class="wrap-lg mt-6 mb-8 prose">
+
+  <div class="code-block">
+    <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+    <pre><code id="code-bento-2"></code></pre>
+  </div>
+
+  <script>
+    document.getElementById('code-bento-2').textContent = `
+<style>
+  /*
+  ig = infographic; ma = main area;
+  v = verical; h = horizontal; s = single
+  */
+  @container (width > 28rem) {
+    .infographic {
+      grid-template-areas:
+        "ig-ma ig-ma ig-ma"
+        "ig-v1 ig-v2 ig-s1"
+        "ig-v1 ig-v2 ig-s2"
+        "ig-h1 ig-h1 ig-h1"
+        "ig-s3 ig-v3 ig-v4"
+        "ig-s4 ig-v3 ig-v4"
+        "ig-h2 ig-h2 ig-h2"
+        "ig-h3 ig-h3 ig-s5"
+        "ig-h4 ig-h4 ig-h4"
+    }
+    .ig-ma { grid-area: ig-ma; }
+    .ig-v1 { grid-area: ig-v1; }
+    .ig-v2 { grid-area: ig-v2; }
+    .ig-v3 { grid-area: ig-v3; }
+    .ig-v4 { grid-area: ig-v4; }
+    .ig-h1 { grid-area: ig-h1; }
+    .ig-h2 { grid-area: ig-h2; }
+    .ig-h3 { grid-area: ig-h3; }
+    .ig-h4 { grid-area: ig-h4; }
+    .ig-s1 { grid-area: ig-s1; }
+    .ig-s3 { grid-area: ig-s3; }
+    .ig-s4 { grid-area: ig-s4; }
+    .ig-s5 { grid-area: ig-s5; }
+  }
+
+  @container (width > 45rem) {
+    .infographic {
+      grid-template-areas:
+        "ig-v1 ig-v2 ig-h1 ig-h1 ig-s1 ig-s2"
+        "ig-v1 ig-v2 ig-ma ig-ma ig-ma ig-v3"
+        "ig-h2 ig-h2 ig-ma ig-ma ig-ma ig-v3"
+        "ig-h3 ig-h3 ig-ma ig-ma ig-ma ig-v4"
+        "ig-s3 ig-s4 ig-s5 ig-h4 ig-h4 ig-v4"
+    }
+  }
+</style>
+
+<div class="infographic grid sm:equal-3-cols md:equal-6-cols gap-2">
+  <div class="ig-ma card">Main infographic content area</div>
+    <div class="ig-v1">Vertical area 1</div>
+    <div class="ig-v2">Vertical area 2</div>
+    <div class="ig-h1">Horizontal area 1</div>
+    <div class="ig-s1">Single 1</div>
+    <div class="ig-s2">Single 2</div>
+    <div class="ig-h2">Horizontal area 2</div>
+    <div class="ig-h3">Horizontal area 3</div>
+    <div class="ig-v3">Vertical area 3</div>
+    <div class="ig-v4">Vertical area 4</div>
+    <div class="ig-h4">Horizontal area 4</div>
+    <div class="ig-s3">Single 3</div>
+    <div class="ig-s4">Single 4</div>
+    <div class="ig-s5">Single 5</div>
+</div>
+`;
+  </script>
+
+  <p><strong>Note:</strong> The assigning classes (in this example, <code>ig-ma</code>, <code>ig-v1</code>, etc.) need to be within the smaller container query.</p>
+
+</div>
+    </main>
+
+    <footer id="site-footer" class="py-4">
+      <div class="wrap-xl bt-thin pt-2">
+<div class="flex flex-wrap justify-between gap-2">
+  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div><a href="/stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
+</div>
+<p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>      </div>
+    </footer>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+</body>
+
+</html>

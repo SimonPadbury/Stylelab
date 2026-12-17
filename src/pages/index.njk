@@ -1,0 +1,109 @@
+---
+title: "Stylelab"
+description: "Stylelab is a single CSS file that does most things most people want: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, and a few components."
+layout: "_includes/layout-basic.njk"
+---
+
+<section id="hero" class="wrap-xl py-8 grid">
+  <div class="col-1 row-1 self-center justify-self-end lg:hidden-below">
+    <div class="t-brand t-200 dark:t-800 animate-scale-in delay-4">
+      <svg width="45rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                        fill-rule: evenodd;
+                        clip-rule: evenodd;
+                        stroke-linejoin: round;
+                        stroke-miterlimit: 10;
+                      " viewBox="0 0 362 190">
+        <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+        <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+      </svg>
+    </div>
+  </div>
+  <div class="col-1 row-1 self-center relative">
+    <div>
+      <p class="mb-4 eyebrow">CSS Framework · version {{ site.version }}</p>
+      <div class="promo">
+        <h1 class="mb-4 t-serif animate-fade-up">Most of what you need.<br> All of it ships.</h1>
+      </div>
+      <p class="w-lg t-pretty lede animate-fade-up delay-1">
+        Stylelab is a single CSS file that does most of what you need: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, scroll-driven animations, and a few components. Modern CSS, small enough to drop in whole — no purge, no preprocessor, no build step.</p>
+      <p class="my-6 cluster gap-4 animate-fade-up delay-2">
+        <a class="btn ui-brand px-6" href="{{ baseUrl }}start/">Get Started <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg></a>
+        <a class="btn ui-accent px-6" href="{{ baseUrl}}css/stylelab.min.css" download>Download CSS</a>
+        <a class="ml-1" href="https://github.com/stylelab/stylelab" rel="noopener noreferrer">GitHub
+          repository</a>
+      </p>
+      <div class="cluster gap-3 animate-fade-up delay-3"><span><strong>{{ site.cssmin_filesize }}</strong>
+          minified</span><span><strong>{{ site.cssgzip_filesize }}</strong> gzip</span><span><strong>0</strong> dependencies</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap-xl mb-8">
+  <div class="auto-grid">
+    <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers" aria-hidden="true">
+        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z">
+        </path>
+        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path>
+        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
+      </svg>
+      <h2 class="h4 t-serif">Cascade layers</h2>
+      <p class="t-muted">Reset, tokens, base, layout, utilities, components, colors — in that order. Your own CSS, unlayered, always wins.</p>
+    </div>
+    <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true">
+        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
+        </path>
+        <path d="m3.3 7 8.7 5 8.7-5"></path>
+        <path d="M12 22V12"></path>
+      </svg>
+      <h2 class="h4 t-serif">Container queries</h2>
+      <p class="t-muted">Layouts respond to their parent, not the viewport. Resize a card; the grid inside it
+        reflows.</p>
+    </div>
+    <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-contrast" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 18a6 6 0 0 0 0-12v12z"></path>
+      </svg>
+      <h2 class="h4 t-serif">light-dark() + OKLCH</h2>
+      <p class="t-muted">One token file, two themes. Semantic color, relative chroma, no dark: explosion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap-xl mb-6">
+  <div class="sm:grid equal-2-cols gap-6">
+    <div class="prose">
+      <p class="eyebrow">Unclassed</p>
+      <h2>With Stylelab your HTML already looks good</h2>
+      <p>Headings, lists, tables, forms, code, and blockquotes are styled without classes. Add utility classes when you need layout and decoration.</p>
+    </div>
+    <div class="card prose">
+      <h3 class="t-serif">A short note</h3>
+      <p>Stylelab ships as <code>stylelab.min.css</code>. Link it and keep writing HTML.</p>
+      <blockquote>Stylelab does most of what you need,. Or maybe all that you need.</blockquote>
+      <p><a class="btn" href="{{ baseUrl}}css/stylelab.min.css" download>Get Stylelab <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap-xl pb-7 stack scroll-clip-up">
+  <p class="eyebrow">Install</p>
+  <div class="display">
+    <h2 class="t-serif t-balance">One file. Drop it in.</h2>
+  </div>
+  <p class="lede t-muted">No build step. No tree-shaking. Deploy the whole library.</p>
+  <div class="code-block">
+    <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+    <pre><code id="code">&lt;link rel="stylesheet" href="stylelab.min.css" /&gt;</code></pre>
+  </div>
+  <p class="mt-4"><a class="btn ui-brand px-6" href="/start">Read the docs<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </svg></a></p>
+</section>

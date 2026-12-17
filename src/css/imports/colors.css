@@ -1,0 +1,442 @@
+/*
+--tc    — text color
+--bc    — border color
+--bgc   — background color
+--tt    — text tone
+--bt    — border tone
+--bgt   — background tone
+--tdt   — text dark tone
+--bdt   — border dark tone
+--bgdt  — background dark tone
+*/
+
+/* Semantic colour setters */
+
+.t-brand {
+  --tc: var(--brand);
+}
+.t-accent {
+  --tc: var(--accent);
+}
+.t-info {
+  --tc: var(--info);
+}
+.t-success {
+  --tc: var(--success);
+}
+.t-warning {
+  --tc: var(--warning);
+}
+.t-danger,
+.required {
+  --tc: var(--danger);
+}
+.t-ink {
+  --tc: var(--ink);
+}
+.t-ink-heading {
+  --tc: var(--ink-heading);
+}
+.t-surface {
+  --tc: var(--surface);
+}
+.b-brand {
+  --bc: var(--brand);
+}
+.b-accent {
+  --bc: var(--accent);
+}
+.b-info {
+  --bc: var(--info);
+}
+.b-success {
+  --bc: var(--success);
+}
+.b-warning {
+  --bc: var(--warning);
+}
+.b-danger {
+  --bc: var(--danger);
+}
+.b-ink {
+  --bc: var(--ink);
+}
+.b-ink-soft {
+  --bc: var(--ink-soft);
+}
+.b-surface {
+  --bc: var(--surface);
+}
+.bg-brand {
+  --bgc: var(--brand);
+}
+.bg-accent {
+  --bgc: var(--accent);
+}
+.bg-info {
+  --bgc: var(--info);
+}
+.bg-success {
+  --bgc: var(--success);
+}
+.bg-warning {
+  --bgc: var(--warning);
+}
+.bg-danger {
+  --bgc: var(--danger);
+}
+.bg-ink {
+  --bgc: var(--ink);
+}
+.bg-surface {
+  --bgc: var(--surface);
+}
+.t-brand,
+.t-accent,
+.t-info,
+.t-success,
+.t-warning,
+.t-danger,
+.required,
+.t-surface,
+.t-ink,
+.t-ink-heading {
+  color: var(--tc);
+}
+.b-brand,
+.b-accent,
+.b-info,
+.b-success,
+.b-warning,
+.b-danger,
+.b-surface,
+.b-ink,
+.b-ink-soft {
+  border-color: var(--bc);
+}
+.bg-brand,
+.bg-accent,
+.bg-info,
+.bg-success,
+.bg-warning,
+.bg-danger,
+.bg-surface,
+.bg-ink {
+  background-color: var(--bgc);
+}
+
+/* Tone modifiers */
+
+.t-100,
+.t-200,
+.t-300,
+.t-400,
+.t-500,
+.t-600,
+.t-700,
+.t-800,
+.t-900 {
+  color: oklch(from var(--tc) var(--tt));
+}
+.b-100,
+.b-200,
+.b-300,
+.b-400,
+.b-500,
+.b-600,
+.b-700,
+.b-800,
+.b-900 {
+  border-color: oklch(from var(--bc) var(--bt));
+}
+.bg-100,
+.bg-200,
+.bg-300,
+.bg-400,
+.bg-500,
+.bg-600,
+.bg-700,
+.bg-800,
+.bg-900 {
+  background-color: oklch(from var(--bgc) var(--bgt));
+}
+
+.t-100 {
+  --tt: var(--t100);
+}
+.t-200 {
+  --tt: var(--t200);
+}
+.t-300 {
+  --tt: var(--t300);
+}
+.t-400 {
+  --tt: var(--t400);
+}
+.t-500 {
+  --tt: var(--t500);
+}
+.t-600 {
+  --tt: var(--t600);
+}
+.t-700 {
+  --tt: var(--t700);
+}
+.t-800 {
+  --tt: var(--t800);
+}
+.t-900 {
+  --tt: var(--t900);
+}
+.b-100 {
+  --bt: var(--t100);
+}
+.b-200 {
+  --bt: var(--t200);
+}
+.b-300 {
+  --bt: var(--t300);
+}
+.b-400 {
+  --bt: var(--t400);
+}
+.b-500 {
+  --bt: var(--t500);
+}
+.b-600 {
+  --bt: var(--t600);
+}
+.b-700 {
+  --bt: var(--t700);
+}
+.b-800 {
+  --bt: var(--t800);
+}
+.b-900 {
+  --bt: var(--t900);
+}
+.bg-100 {
+  --bgt: var(--t100);
+}
+.bg-200 {
+  --bgt: var(--t200);
+}
+.bg-300 {
+  --bgt: var(--t300);
+}
+.bg-400 {
+  --bgt: var(--t400);
+}
+.bg-500 {
+  --bgt: var(--t500);
+}
+.bg-600 {
+  --bgt: var(--t600);
+}
+.bg-700 {
+  --bgt: var(--t700);
+}
+.bg-800 {
+  --bgt: var(--t800);
+}
+.bg-900 {
+  --bgt: var(--t900);
+}
+
+/* Dark mode variants */
+
+.dark\:t-100,
+.dark\:t-200,
+.dark\:t-300,
+.dark\:t-400,
+.dark\:t-500,
+.dark\:t-600,
+.dark\:t-700,
+.dark\:t-800,
+.dark\:t-900 {
+  color: light-dark(
+    oklch(from var(--tc) var(--tt)),
+    oklch(from var(--tc) var(--tdt))
+  );
+}
+.dark\:b-100,
+.dark\:b-200,
+.dark\:b-300,
+.dark\:b-400,
+.dark\:b-500,
+.dark\:b-600,
+.dark\:b-700,
+.dark\:b-800,
+.dark\:b-900 {
+  border-color: light-dark(
+    oklch(from var(--bc) var(--bt)),
+    oklch(from var(--bc) var(--bdt))
+  );
+}
+.dark\:bg-100,
+.dark\:bg-200,
+.dark\:bg-300,
+.dark\:bg-400,
+.dark\:bg-500,
+.dark\:bg-600,
+.dark\:bg-700,
+.dark\:bg-800,
+.dark\:bg-900 {
+  background-color: light-dark(
+    oklch(from var(--bgc) var(--bgt)),
+    oklch(from var(--bgc) var(--bgdt))
+  );
+}
+
+.dark\:t-100 {
+  --tdt: var(--t100);
+}
+.dark\:t-200 {
+  --tdt: var(--t200);
+}
+.dark\:t-300 {
+  --tdt: var(--t300);
+}
+.dark\:t-400 {
+  --tdt: var(--t400);
+}
+.dark\:t-500 {
+  --tdt: var(--t500);
+}
+.dark\:t-600 {
+  --tdt: var(--t600);
+}
+.dark\:t-700 {
+  --tdt: var(--t700);
+}
+.dark\:t-800 {
+  --tdt: var(--t800);
+}
+.dark\:t-900 {
+  --tdt: var(--t900);
+}
+.dark\:b-100 {
+  --bdt: var(--t100);
+}
+.dark\:b-200 {
+  --bdt: var(--t200);
+}
+.dark\:b-300 {
+  --bdt: var(--t300);
+}
+.dark\:b-400 {
+  --bdt: var(--t400);
+}
+.dark\:b-500 {
+  --bdt: var(--t500);
+}
+.dark\:b-600 {
+  --bdt: var(--t600);
+}
+.dark\:b-700 {
+  --bdt: var(--t700);
+}
+.dark\:b-800 {
+  --bdt: var(--t800);
+}
+.dark\:b-900 {
+  --bdt: var(--t900);
+}
+.dark\:bg-100 {
+  --bgdt: var(--t100);
+}
+.dark\:bg-200 {
+  --bgdt: var(--t200);
+}
+.dark\:bg-300 {
+  --bgdt: var(--t300);
+}
+.dark\:bg-400 {
+  --bgdt: var(--t400);
+}
+.dark\:bg-500 {
+  --bgdt: var(--t500);
+}
+.dark\:bg-600 {
+  --bgdt: var(--t600);
+}
+.dark\:bg-700 {
+  --bgdt: var(--t700);
+}
+.dark\:bg-800 {
+  --bgdt: var(--t800);
+}
+.dark\:bg-900 {
+  --bgdt: var(--t900);
+}
+
+/* Extra surfaces */
+
+.bg-surface-inset {
+  --bgc: var(--surface-inset);
+  background-color: var(--bgc);
+}
+
+.bg-surface-raised {
+  --bgc: var(--surface-raised);
+  background-color: var(--bgc);
+}
+
+/* .bg-ink-soft {
+  --bgc: var(--ink-soft);
+  background-color: var(--bgc);
+} */
+
+/* Black and white */
+
+.b-white {
+  --bc: #fff;
+  --bt: unset;
+  border-color: var(--bc);
+}
+
+.t-white {
+  --tc: #fff;
+  --tt: unset;
+  color: var(--tc);
+}
+
+.bg-white {
+  --bgc: #fff;
+  --bgt: unset;
+  background-color: var(--bgc);
+}
+
+.b-black {
+  --bc: #000;
+  --bt: unset;
+  border-color: var(--bc);
+}
+
+.t-black {
+  --tc: #000;
+  --tt: unset;
+  color: var(--tc);
+}
+
+.bg-black {
+  --bgc: #000;
+  --bgt: unset;
+  background-color: var(--bgc);
+}
+
+/* Other color utilities */
+
+.b-currentcolor {
+  border-color: currentColor;
+}
+
+.b-transparent {
+  --bc: transparent;
+  border-color: var(--bc);
+}
+
+.bg-transparent {
+  --bgc: transparent;
+  background-color: var(--bgc);
+}

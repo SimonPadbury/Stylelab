@@ -1,0 +1,185 @@
+---
+title: "Text basics"
+description: "Stylelab’s HTML typographic elements look good out-of-the-box."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Typography"
+lede: "HTML typographic elements look good out-of-the-box."
+---
+
+<h2>Font stacks</h2>
+
+<p>Three tiny modern font stacks — just enough to get you started. Stylelab doesn’t load you down with fallbacks.</p>
+
+<div class="code-block">
+  <pre><code id="code-font-stacks"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-font-stacks').textContent = `:root {
+  --t-sans: ui-sans-serif, sans-serif;
+  --t-serif: ui-serif, serif;
+  --t-mono: ui-monospace, monospace;
+}
+`;
+</script>
+
+<h2>Classless HTML tags</h2>
+
+<p>Stylelab makes HTML typographic elements look good out-of-the-box. Text is a default system sans-serif. Base font size is 100% (usually defaults to 16px). Line height is 1.5. Body copy has <code>text-wrap: pretty</code> so orphans are rare. <a href="#/">Links</a> have a muted underline, not a harsh full stroke.
+
+<p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="{{ baseUrl}}decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
+
+<p>Text flow whitesace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
+
+<p>Headings are set on typographic scale 1.2 (minor third) for phones and narrow containers, that ramps up to 1.25 (major third) when there’s enough width available.</p>
+
+<div class="demo-stage">
+  <article>
+    <h1>Stylelab Typography</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+    <p class="h2 t-bold">A list, a quote, a highlight</p>
+    <ul>
+      <li>This is an unordered list</li>
+      <li>This list has two list items</li>
+    </ul>
+    <blockquote>Most of what you need. All of it ships.</blockquote>
+    <p>Highlight with <mark>mark</mark> when you must.</p>
+  </article>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-classless"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-classless').textContent = `
+<article>
+  <h1>Stylelab Typography</h1>
+  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+  <h2>A list, a quote, a highlight</h2>
+  <ul>
+    <li>This is an unordered list</li>
+    <li>This list has two list items</li>
+  </ul>
+  <blockquote>Most of what you need. All of it ships.</blockquote>
+  <p>Highlight with <mark>mark</mark> when you must.</p>
+</article>
+`;
+</script>
+
+<h2>Prose flow whitespace</h2>
+
+<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
+
+<p>Here’s the same example again, with <code>prose</code> on the wrap:</p>
+
+<div class="demo-stage">
+  <article class="prose">
+    <h1>Stylelab Typography</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
+    <p class="h2 t-bold">A list, a quote, a highlight</p>
+    <ul>
+      <li>This is an unordered list</li>
+      <li>This list has two list items</li>
+    </ul>
+    <blockquote>Most of what you need. All of it ships.</blockquote>
+    <p>Highlight with <mark>mark</mark> when you must.</p>
+  </article>
+</div>
+
+<div class="code-block">
+  <pre><code id="code-prose"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-prose').textContent = `.prose > *:not(.eyebrow) + *:not(hr) {
+  margin-top: var(--s-prose, 1em);
+}
+
+/* Sets whitespace as 1rem between grouped headings */
+.prose > :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
+  --s-prose: var(--s-2);
+}
+`;
+</script>
+
+<h2>Typographic utility classes</h2>
+
+<p>Besides the classless styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
+
+<p>The <code>t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
+
+<h3>Text sizes</h3>
+
+<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. For narrow viewports below 30rem, the headings typographic scale is 1.2. Stylelab then uses a <code>clamp()</code> to ramp this up to 1.25 for 64rem (1024px) and up. Font sizes are set in <code>em</code>.</p>
+
+<div class="my-6 stack">
+  <p>Token <code>--fs-6</code></p>
+  <p class="h1 px-4"><code>&lt;h1&gt;</code> tag and utility <code>h1</code></p>
+  <p>Token <code>--fs-5</code></p>
+  <p class="h2 px-4"><code>&lt;h2&gt;</code> tag and utility <code>h2</code></p>
+  <p>Token <code>--fs-4</code></p>
+  <p class="h3 px-4"><code>&lt;h3&gt;</code> tag and utility <code>h3</code></p>
+  <p>Token <code>--fs-3</code></p>
+  <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
+  <p>Token <code>--fs-2</code></p>
+  <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
+  <p>Token <code>--fs-1</code></p>
+  <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
+  <p>Token <code>--fs-0</code></p>
+  <p class="px-4">Classless, normal text</p>
+  <p>Token <code>--fs-n1</code></p>
+  <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
+  <p>Token <code>--fs-n2</code></p>
+  <p class="t-xs px-4">Utility only <code>t-xs</code></p>
+</div>
+
+<p>The normal text font-size is 1rem (16px).</p>
+
+<p>See also Stylelab’s responsive components for <a href="{{ baseUrl }}components/#making-text-bigger">making text bigger</a>.
+
+<h3>Font weights</h3>
+
+<ul>
+  <li><code>t-thin</code> — <span class="t-thin">thin</span></li>
+  <li><code>t-normal</code> — <span class="t-normal">normal</span></li>
+  <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
+  <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
+  <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+</ul>
+
+<h3>Text alignment</h3>
+
+<ul>
+  <li><code>t-right</code>, <code>t-center</code>, and <code>t-left</code></li>
+</ul>
+
+<p class="t-left">Text with <code>t-left</code></p>
+
+<p class="t-center">Text with <code>t-center</code></p>
+
+<p class="t-right">Text with <code>t-right</code></p>
+
+<div class="notice ui-info-soft">
+  If you require text to align differently depending on its container width, use flexbox <a href="{{ baseUrl }}layout/#positioning-flex-items">flex item positioning</a>.
+</div>
+
+<h2>Links</h2>
+
+<p>Links have been set with a 1px underline, that has a semi-transparent (muted) version of the link color – the conventional default color is “info blue”. On hover, the underline’s opacity is raised to 1. Also on hover, the text color slightly darkens (or slightly lightens in dark mode).</p>
+
+<p>Within the main prose content, it is good practice to have underlines on links. For other contexts, Stylelab has options:</p>
+
+<ul>
+  <li><a href="">This is a link to nowhere</a> as a demonstration</li>
+  <li><a class="t-underline-none" href="">This link has no underline</a> — <code>t-underline-none</code></li>
+  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>t-underline-hover-only</code></li>
+  <li>Menu wraps:</li>
+  <ul>
+    <li><code>links-underline-none</code></li>
+    <li><code>links-underline-hover-only</code></li>
+  </ul>
+</ul>
+
+<p>See also Stylelab’s <a href="{{ baseUrl }}components/#panel-links">panel link</a> component.</p>

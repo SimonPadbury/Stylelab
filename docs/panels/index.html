@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+Panel components | Stylelab  </title>
+  <meta name="description" content="A few common decorative and layout patterns.">
+  <link rel="stylesheet" href="/stylelab/css/stylelab.min.css?v=0.0.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    :root {
+      --h-header: 62px;
+      --w-content: var(--w-lg);
+      --w-sidebar: var(--w-xs);
+      --t-sans: "Inter", ui-sans-serif, sans-serif;
+      --t-serif: "DM Serif Display", ui-serif, serif;
+    }
+
+    /* * {
+      outline: 3px dashed #f003;
+    } */
+
+    .main-frame {
+      width: min(var(--w-content), 100%);
+      margin-inline: auto;
+      padding-inline: 1rem;
+      background-color: var(--surface);
+
+      &>* {
+        width: min(100%, var(--w-content));
+        min-width: 0;
+        margin-inline: auto;
+      }
+    }
+
+    #page-content>div> :is(h2, h3, h4) {
+      font-family: var(--t-serif);
+    }
+
+    .left-sidebar {
+      position: relative;
+      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+
+      .link-list {
+        gap: var(--s-1);
+      }
+
+      a {
+        position: relative;
+        display: block;
+        margin-inline: calc(var(--s-2) * -1);
+        padding: var(--s-1) var(--s-2);
+        border-radius: var(--s-2);
+        font-weight: var(--t-semibold);
+        color: var(--ink);
+        opacity: 0.75;
+
+        &:hover {
+          color light-dark(black, white);
+          opacity: 1;
+        }
+
+        &[aria-current="page"] {
+          color light-dark(black, white);
+          background-color: light-dark(oklch(from var(--surface) var(--t200)), oklch(from var(--surface) var(--t900)));
+          opacity: 1;
+        }
+      }
+    }
+
+    @media (width >=64rem) {
+      .page-container {
+        display: grid;
+        grid-template-columns: var(--w-sidebar) 1fr;
+      }
+
+      .main-frame {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: calc(100dvh - var(--h-header));
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+      }
+
+      .left-sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        border-right: var(--b-thin);
+        width: var(--w-sidebar);
+
+        &>* {
+          position: sticky;
+          top: 62px;
+          height: calc(100vh - 62px);
+          overflow-y: auto;
+        }
+      }
+    }
+
+    @media (width >=90rem) {
+      .main-frame {
+        width: 100%;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr var(--w-sidebar);
+        grid-template-areas: "header right-sidebar"
+          "article right-sidebar"
+          "footer empty";
+        gap: 2rem;
+      }
+
+      #page-header {
+        grid-area: header;
+      }
+
+      .right-sidebar {
+        grid-area: right-sidebar;
+
+        .sticky {
+          top: 61px;
+          max-height: calc(100dvh - 61px);
+          overflow-y: auto;
+          padding-block: var(--s-6);
+        }
+      }
+
+      #page-content {
+        min-width: 0;
+        /* Prevents the PRE CODE blocks breaking the layout */
+        grid-area: article;
+        display: flex;
+        flex-direction: column;
+
+        &>*:first-child {
+          flex: 1;
+        }
+      }
+
+      #page-footer {
+        grid-area: footer;
+      }
+    }
+
+    #page-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #page-toc li {
+      padding-top: var(--s-3);
+    }
+
+    #page-toc a {
+      font-size: var(--fs-n1);
+    }
+
+    #page-toc ul ul {
+      padding-left: var(--s-4);
+    }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
+    #page-toc a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 65%;
+      display: block;
+      transition: color 0.15s ease;
+
+      &:hover {
+        text-decoration: underline;
+        opacity: 1;
+      }
+    }
+
+    #page-toc a.active {
+      color: var(--info);
+      font-weight: var(--t-semibold);
+      opacity: 1;
+    }
+
+    .demo-stage {
+      container-type: inline-size;
+      resize: horizontal;
+      overflow: auto;
+      margin-block: var(--s-5);
+      min-inline-size: 320px;
+      max-inline-size: 100%;
+      padding: var(--s-4);
+      background-image: linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      background-size: 1.5rem 1.5rem;
+      border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
+      border-radius: var(--s-2);
+
+      &::after {
+        content: 'RESIZE ME';
+        display: flex;
+        justify-content: end;
+        margin: 0.5rem -0.25rem -0.5rem 0;
+        font-size: 0.8em;
+        font-weight: 600;
+        letter-spacing: 0.06ch;
+        opacity: 0.6;
+
+      }
+    }
+
+    .code-block {
+      position: relative;
+      margin-block: var(--s-5);
+    }
+
+    .btn-copyCode {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      min-height: unset;
+      padding: var(--s-1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="top">
+    <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
+
+<header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
+  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/stylelab/">
+        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                          stroke-linejoin: round;
+                          stroke-miterlimit: 10;
+                        " viewBox="0 0 362 190">
+          <path d="M47.418 25.601a6.354 6.354 0 0 1 8.981 0 6.353 6.353 0 0 1 0 8.98c-11.845 11.845-30.827 11.6-42.671-.244L1 21.609 22.213.396c-6.888 6.888-6.644 18.317.244 25.205 6.889 6.888 18.073 6.888 24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 4.689)scale(4.16667)"></path>
+          <path d="M39.434 19.868a6.353 6.353 0 0 1-8.98 0 6.354 6.354 0 0 1 0-8.981c11.845-11.844 30.826-11.6 42.671.245L85.853 23.86 64.64 45.073c6.888-6.888 6.644-18.317-.245-25.205-6.888-6.889-18.072-6.889-24.961 0Z" style="fill: currentColor; stroke: currentColor; stroke-width: 2px" transform="translate(0 -4.688)scale(4.16667)"></path>
+        </svg>
+        Stylelab
+      </a>
+    </div>
+
+    <nav class="grow flex gap-6" aria-label="Main">
+      <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/start/">Docs</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/examples/">Examples</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="/stylelab/playground/">Playground</a></li>
+        <li><a class="t-semibold t-ink t-muted" href="https://github.com/SimonPadbury/stylelab">GitHub</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a class="btn" href="/stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>CSS</a>
+      <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
+        <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button>
+
+        <button id="darkSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Dark" title="Dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg></button>
+
+        <button id="autoSwitch" type="button" class="p-0" aria-pressed="true" aria-label="System" title="System"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+    <main id="site-main" class="grow page-container">
+      <div class="main-frame">
+        <header id="page-header" class="pt-7 pb-6">
+          <p class="eyebrow">Components</p>
+          <div class="mb-3 t-serif display">
+            <h1>Panel components</h1>
+          </div>
+          <p class="lede t-muted">A few common decorative and layout patterns.</p>
+        </header>
+
+        <nav class="right-sidebar mb-6">
+          <div class="sticky">
+            <p class="eyebrow t-sm">On this page</p>
+            <nav id="page-toc"></nav>
+          </div>
+        </nav>
+
+        <article id="page-content">
+          <div class="prose pb-7">
+            
+            
+<h2>Card</h2>
+
+<p>In web design, a card is a simple decorative container used to display a discrete item.</p>
+
+<div class="card">This is a card.</div>
+
+<p>The Stylelab <code>card</code> adds a subtle border, rounded corners, some padding, and a raised <code>surface-raised</code> background color. Modify it to suit your needs.</p>
+
+<p>Color can simply be added using <a href="/stylelab/ui-colors/">UI color</a> utilities.</p>
+
+<div class="auto-grid">
+  <div class="card">This is a default card.</div>
+  <div class="card ui-brand">This is card with <code>card ui-brand</code>.</div>
+  <div class="card ui-accent-soft">This is a card with <code>card ui-accent-soft</code>.</div>
+</div>
+
+<h2>Notice</h2>
+
+<p>A <code>notice</code> can be used for callouts, alerts, toasts, notifications, etc.</p>
+
+<div class="notice">This is a notice.</div>
+
+<p><code>notice</code> by itself adds a thick ink border on the left side, smaller rounded corners, some padding, and an inset <code>surface-n1</code> background color.</p>
+
+<p>Add one of the <code>ui-{color}-soft</code> classes to change its appearance. See <a href="#user-interface-colors">user interface colors</a> above.</p>
+
+<div class="notice ui-info-soft">This is an information notice.</div>
+<div class="notice ui-success-soft">This is a success notice.</div>
+<div class="notice ui-warning-soft">This is a warning notice.</div>
+<div class="notice ui-danger-soft">This is a danger notice.</div>
+
+<h2>Panel links</h2>
+
+<p>The underline style can’t be inherited in CSS. Therefore, Stylelab has the utility <code>panel-link</code> that “throws” the underline onto its child <code>panel-name</code>. For panel links, use the <code>&lt;a&gt;</code> element as the wrap for the whole panel (surface-raised, or whatever).</p>
+</p>
+
+<div class="my-3 auto-grid gap-2" style="--min: 15rem;">
+  <a class="card panel-link" href="#/">
+    <h4 class="mb-1 panel-name">Title of this card</h4>
+    <p class="t-ink">Some text in this card</p>
+  </a>
+  <a class="card t-underline-none" href="#/">
+    <h4 class="mb-1 panel-name">Title of this card</h4>
+    <p class="t-ink">This card has <code>panel-link t-underline-none</code></p>
+  </a>
+  <a class="card panel-link t-underline-hover-only" href="#/">
+    <h4 class="mb-1 t-ink">Title of this card</h4>
+    <p class="mb-1 t-ink">This card has <code>panel-link t-underline-hover-only</code></p>
+    <p class="pt-2 panel-name">Read more...</p>
+  </a>
+</div>
+
+<p>You can put <code>panel-name</code> on a panel title or on a “read more” pseudo-link (since the whole card is the link).</p>
+
+<p>Text color does get inherited; there you will want to color whatever is not the <code>panel-name</code>.</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-panel-link"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-panel-link').textContent = `
+  <a class="block b-thin r-2 p-2 panel-link t-underline-hover-only" href="#/">
+    <h4 class="mb-1 t-ink">Title of this card</h4>
+    <p class="mb-1 t-ink">Some text in this card</p>
+    <p class="pt-2 panel-name">Read more...</p>
+  </a>
+`;
+</script>
+
+<h2>Link lists</h2>
+
+<p>Some panels have link-lists. The Stylelab <code>link-list</code> pattern can be used on e.g. unordered lists, and it does all the usual stuff people want in a link-list: it simplifies the list (removes the bulletpoint and padding), sets the link color to ink (not prose hyperlink blue), hides the underline until hover to improve readability in the list, down-sizes the text slightly, so that more of a long list fits in the viewport, and adds whitespace between items so that a finger on a touch screen doesn’t tap the wrong link.</p>
+
+<div class="grid sm:equal-2-cols gap-4">
+  <div class="stack gap-4">
+    <p>Without <code>link-list</code>:</p>
+    <ul>
+      <li><a href="">Home</a></li>
+      <li><a href="">Products</a></li>
+      <li><a href="">Services</a></li>
+      <li><a href="">About</a></li>
+      <li><a href="">Blog</a></li>
+      <li><a href="">Contact</a></li>
+    </ul>
+  </div>
+  <div class="stack gap-4">
+    <p>With <code>link-list</code>:</p>
+    <ul class="link-list">
+      <li><a href="">Home</a></li>
+      <li><a href="">Products</a></li>
+      <li><a href="">Services</a></li>
+      <li><a href="">About</a></li>
+      <li><a href="">Blog</a></li>
+      <li><a href="">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<h2>Media object</h2>
+
+<p>The <a href="https://www.stubbornella.org/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/">media object</a> is a common pattern for displaying content with a prominent image or media element. They have been around since the early days of web design, and their structure has been rebuilt and improved in various ways. Here’s an implementation using Stylelab’s flexbox utilities.</p>
+
+<p>At minimum, put a <code>flex</code> on the wrap and a <code>grow</code> on the content container.</p>
+
+<div class="w-sm mx-auto my-6">
+  <!-- Media object -->
+  <div class="flex gap-2">
+    <div><img class="b-thin square-3 r-pill bg-white" src="https://picsum.photos/id/64/200/200" alt="Image"></div>
+    <div class="grow stack">
+      <div class="h4">Media object title</div>
+      <p>This is some text that goes along with the media object. It could say anything.</p>
+      <p><span class="t-muted">Yesterday</span> · <a href="#/">Learn more</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-media-object"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-media-object').textContent = `
+<!-- Minimum -->
+
+<div class="flex">
+  <img src="" alt="">
+
+  <div class="grow stack"> ... </div>
+</div>
+
+<!-- Embellished -->
+
+<div class="flex gap-2">
+  <div><img class="b-thin square-3 r-pill bg-white" src="" alt=""></div>
+  <div class="grow">
+    <div class="h4">Media object title</div>
+    <p>This is some text that goes along with the media object.</p>
+    <p><span class="t-muted">Yesterday</span> · <a href="#/">Learn more</a></p>
+  </div>
+</div>
+`;
+</script>
+
+<h2>Hero</h2>
+
+<p>If a hero image’s focal point is <em>not</em> centered, or if the entire image is attractive (like e.g. countryside scenery), then the text and call-to-action can be arranged in the center. The Stylelab grid <code>pile</code> does this automatically.</p>
+
+<p>Example centered hero:</p>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+
+  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+
+  <div class="z-1 p-4">
+    <div class="w-sm mx-auto t-white">
+      <p class="h1 t-semibold">Title of this hero demo</p>
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="my-3 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn ui-accent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-hero-centered"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-hero-centered').textContent = `
+<div class="ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+
+  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+
+  <div class="z-1 p-4">
+    <div class="w-sm mx-auto t-white">
+      <p class="h1 t-semibold">Title of this hero demo</p>
+      <p class="t-lg">Some compelling text that makes you really want to do something, 
+        like click one of these links (preferably the first one).</p>
+      <p class="my-3 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn ui-accent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+`;
+</script>
+
+<p>Its’s better to optimize the image and its lightness in an image editor first, but that's not always possible. Stylelab includes filter, glass, and gradient overlay utilities that can help make text readable. You can also use the flex and/or grid item positioning utilities to move the text to where you want it in the over the hero image — it doesn’t have to be in the center.</p>
+
+<p>Don’t forget to test your hero section on different screen sizes to ensure it looks good across all devices.</p>
+
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+
+  <div class="overlay-slope"></div>
+
+  <div class="z-1 area-fill p-4 flex flex-column justify-between gap-4">
+    <div class="container">
+      <div class="reader t-black">
+        <p class="h1 t-semibold">Title of this hero demo</p>
+      </div>
+    </div>
+    <div class="w-sm t-white">
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="mt-2 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-hero-spread"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-hero-spread').textContent = `
+<div class="my-4 ratio-16x9 pile">
+  <img class="absolute area-fill img-cover" src="" alt="">
+
+  <div class="overlay-slope-strong"></div>
+
+  <div class="z-1 area-fill p-2 flex flex-column flex-space-between gap-4 ">
+    <div class="container">
+      <div class="reader t-black">
+        <p class="h1 t-semibold">Title of this hero demo</p>
+      </div>
+    </div>
+    <div class="w-sm t-white">
+      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="mt-2 cluster">
+        <a href="#/" class="btn ui-brand">Call to action</a>
+        <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
+      </p>
+    </div>
+  </div>
+</div>`;
+</script>
+
+<h2>Split section</h2>
+
+<p>The split section or “two-up” layout is a common approach for structuring hero and/or later sections on a landing page, where the image or video is placed on one side and the text and call-to-action are on the other.</p>
+
+<div class="demo-stage">
+  <div class="grid sm:equal-2-cols gap-4">
+    <div class="h-100% midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h1 t-semibold">Two-up title</p>
+        <p class="t-pretty t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1040/800/500" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<p>In the above example, the text is before the image in the DOM; therefore the text appears on the left for left-to-right languages, when there is sufficient width for the two-column layout.</p>
+
+<p>When there is a series of split sections, a alternating or zig-zag layout is often preferred, where there is content + image, image + content, and so on. However, you will not want the phones single column layout to be text – image – image – text – text etc. So for the zig-zag, start with the DOM order the way you want it to appear on smaller screens; then use grid column positioning to achieve the desired layout. Here is where the <code>grid-dense</code> helper class comes in handy.</p>
+
+<div class="my-3">
+  <div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
+    <div class="col-1 h-100% p-3 midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h2 t-semibold t-white">Our primary service</p>
+        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a class="t-200" href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="col-2 ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1040/800/500" alt=""></div>
+    </div>
+  </div>
+  <div class="grid grid-dense sm:equal-2-cols t-white bg-accent bg-600">
+    <div class="col-2 h-100% p-3 midfield">
+      <div class="w-sm stack gap-2">
+        <p class="h2 t-semibold t-white">Our secondary service</p>
+        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p><a class="t-200" href="#/">Read more...</a></p>
+      </div>
+    </div>
+    <div>
+      <div class="col-1 ratio-4x3 "><img class="img-cover img-cover-left" src="https://picsum.photos/id/1036/800/500" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-two-up"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-two-up').textContent = `
+<!-- Grid columns follow the DOM order -->
+<div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
+  <div class="col-1 h-100% p-3 midfield">
+    <div class="w-sm stack gap-2">
+      <p class="h2 t-semibold">Our primary service</p>
+      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p><a class="t-200" href="#/">Read more...</a></p>
+    </div>
+  </div>
+  <div>
+    <div class="col-2 ratio-4x3 "><img class="img-cover img-cover-left" src="" alt=""></div>
+  </div>
+</div>
+
+<!-- Grid columns swapped -->
+<div class="grid grid-dense sm:equal-2-cols t-white bg-accent bg-600">
+  <div class="col-2 h-100% p-3 midfield">
+    <div class="w-sm stack gap-2">
+      <p class="h2 t-semibold">Our secondary service</p>
+      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p><a class="t-200" href="#/">Read more...</a></p>
+    </div>
+  </div>
+  <div>
+    <div class="col-1 ratio-4x3 "><img class="img-cover img-cover-left" src="" alt=""></div>
+  </div>
+</div>
+`;
+</script>
+          </div>
+        </article>
+
+        <footer class="bt-thin pt-4 pb-6">
+<div class="flex flex-wrap justify-between gap-2">
+  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div><a href="/stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
+</div>
+<p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
+
+      </div>
+
+      <div class="left-sidebar">
+        <div class="p-4">
+<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/start/">Get started</a></li>
+  <li><a  href="/stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/stylelab/text-components/">Text components</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/stylelab/grid/">Grid</a></li>
+  <li><a  href="/stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/color/">Color</a></li>
+  <li><a  href="/stylelab/box-model/">Spacing, borders, etc.</a></li>
+  <li><a  href="/stylelab/images-and-overlays/">Images and overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/forms/">Forms</a></li>
+  <li><a  href="/stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
+  <li><a  href="/stylelab/tables/">Tables</a></li>
+  <li><a  aria-current="page"  href="/stylelab/panels/">Panels</a></li>
+  <li><a  href="/stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/stylelab/examples/">Examples</a></li>
+  
+  <li><a  href="/stylelab/playground/">Playground</a></li>
+  <li><a  href="/stylelab/cheatsheet/">Cheatsheet</a></li>
+</ul>        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/stylelab/js/scripts.js?v=0.0.0" defer></script>
+
+  <script>
+    function generateTOC(options = {}) {
+      const {
+        contentSelector = '#page-content',
+        tocSelector = '#page-toc',
+        headingSelector = 'h2, h3',
+        listType = 'ul',
+        activeClass = 'active',          // class added to the active TOC link
+        rootMargin = '-20% 0px -60% 0px' // when a heading is considered "active"
+      } = options;
+
+      const content = document.querySelector(contentSelector);
+      const tocContainer = document.querySelector(tocSelector);
+      if (!content || !tocContainer) return;
+
+      const headings = Array.from(content.querySelectorAll(headingSelector));
+      if (headings.length === 0) {
+        tocContainer.innerHTML = '';
+        return;
+      }
+
+      // --- Helpers ---
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      // Ensure unique IDs
+      const usedIds = new Set();
+      headings.forEach((heading, index) => {
+        if (!heading.id) {
+          let id = slugify(heading.textContent) || `heading-${index}`;
+          let uniqueId = id;
+          let counter = 1;
+          while (usedIds.has(uniqueId) || document.getElementById(uniqueId)) {
+            uniqueId = `${id}-${counter++}`;
+          }
+          heading.id = uniqueId;
+        }
+        usedIds.add(heading.id);
+      });
+
+      // --- Build TOC ---
+      const rootList = document.createElement(listType);
+      let currentH2List = null;
+
+      headings.forEach(heading => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${heading.id}`;
+        a.textContent = heading.textContent.trim();
+        a.dataset.target = heading.id; // for easy lookup later
+        li.appendChild(a);
+
+        if (heading.tagName === 'H2') {
+          rootList.appendChild(li);
+          currentH2List = document.createElement(listType);
+          li.appendChild(currentH2List);
+        } else {
+          (currentH2List || rootList).appendChild(li);
+        }
+      });
+
+      tocContainer.innerHTML = '';
+      tocContainer.appendChild(rootList);
+
+      // --- Scroll Spy (Intersection Observer) ---
+      const links = tocContainer.querySelectorAll('a');
+      let activeLink = null;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          // Find the most relevant intersecting heading
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+          if (visible.length > 0) {
+            const targetId = visible[0].target.id;
+            const newActive = tocContainer.querySelector(`a[data-target="${targetId}"]`);
+
+            if (newActive && newActive !== activeLink) {
+              if (activeLink) activeLink.classList.remove(activeClass);
+              newActive.classList.add(activeClass);
+              activeLink = newActive;
+            }
+          }
+        },
+        {
+          root: null,               // viewport
+          rootMargin: rootMargin,   // adjust this to change when a section becomes active
+          threshold: 0
+        }
+      );
+
+      // Observe all headings
+      headings.forEach(heading => observer.observe(heading));
+
+      // Optional: smooth scroll when clicking a TOC link
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.getElementById(link.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      generateTOC();
+    });
+
+  </script>
+
+</body>
+
+</html>

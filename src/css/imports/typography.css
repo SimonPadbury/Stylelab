@@ -1,0 +1,443 @@
+/* Classless base and typography utilities */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--h-ff);
+  font-weight: var(--h-fw);
+  text-wrap: balance;
+  color: var(--ink-heading);
+}
+
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--h-lh);
+}
+
+h1,
+.h1 {
+  font-size: var(--fs-6);
+}
+h2,
+.h2 {
+  font-size: var(--fs-5);
+}
+h3,
+.h3 {
+  font-size: var(--fs-4);
+}
+h4,
+.h4 {
+  font-size: var(--fs-3);
+}
+h5,
+.h5 {
+  font-size: var(--fs-2);
+}
+h6,
+.h6 {
+  font-size: var(--fs-1);
+}
+
+@media (width < 45rem) {
+  h1,
+  .h1 {
+    font-size: var(--fs-5);
+  }
+  h2,
+  .h2 {
+    font-size: var(--fs-4);
+  }
+  h3,
+  .h3 {
+    font-size: var(--fs-3);
+  }
+  h4,
+  .h4 {
+    font-size: var(--fs-2);
+  }
+  h5,
+  .h5 {
+    font-size: var(--fs-1);
+  }
+  h6,
+  .h6 {
+    font-size: var(--fs-0);
+  }
+}
+
+.t-sans {
+  font-family: var(--t-sans);
+}
+
+.t-serif {
+  font-family: var(--t-serif);
+}
+
+.t-mono {
+  font-family: var(--t-mono);
+}
+
+.panel-name,
+a {
+  --tc: var(--info);
+  color: var(--tc);
+  text-decoration-color: oklch(from currentColor l c h / 0.5);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    color: light-dark(
+      color-mix(in srgb, var(--tc) 75%, black),
+      color-mix(in srgb, var(--tc) 75%, white)
+    );
+    text-decoration-color: currentColor;
+  }
+}
+
+.panel-link {
+  display: block;
+}
+
+.panel-link:hover .panel-name {
+  text-decoration-color: currentColor;
+}
+
+.links-underline-hover-only a:not(:hover),
+.links-underline-none a,
+.panel-link,
+.t-underline-hover-only:not(:hover),
+.t-underline-hover-only:not(:hover) .panel-name,
+.t-underline-none,
+.t-underline-none .panel-name {
+  text-decoration-line: none;
+}
+
+.list-style-none {
+  list-style-type: none;
+  padding-inline-start: 0;
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--b-thin);
+  margin-block: var(--s-4);
+}
+
+menu,
+ol,
+ul {
+  padding-left: var(--s-list-start);
+}
+
+ol ol {
+  list-style-type: lower-alpha;
+  ol {
+    list-style-type: lower-roman;
+  }
+}
+
+ul ul {
+  list-style-type: circle;
+  ul {
+    list-style-type: square;
+  }
+}
+
+dt {
+  font-weight: var(--t-bold);
+}
+
+dd {
+  padding-left: var(--s-2);
+}
+
+blockquote {
+  border-inline-start: var(--b-thick);
+  padding: var(--s-cell);
+  cite {
+    display: block;
+    margin-top: var(--s-2);
+    font-style: normal;
+    color: var(--muted);
+    &::before {
+      content: "— ";
+    }
+  }
+}
+
+.pullquote {
+  font-size: var(--fs-2);
+  font-weight: var(--t-heavy);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--t-mono);
+  font-size: 0.9em;
+}
+
+code:not(pre code) {
+  background-color: var(--surface-raised);
+  border: var(--b-thin);
+  border-radius: var(--s-1);
+  color: light-dark(#000, oklch(from var(--success) var(--t200)));
+  font-weight: 450;
+  max-width: 100%;
+  padding: 0.15em 0.3em;
+  text-wrap: nowrap;
+}
+
+pre:has(code) {
+  background-color: #000;
+  border-radius: var(--s-2);
+  color: oklch(from var(--success) var(--t200));
+  max-width: 100%;
+  overflow: auto;
+  padding: var(--s-3);
+}
+
+mark {
+  background-color: color-mix(in oklch, var(--warning) 35%, transparent);
+  color: inherit;
+  padding: 0.1em 0.2em;
+}
+
+figcaption {
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+time,
+table {
+  font-variant-numeric: tabular-nums lining-nums slashed-zero;
+}
+
+caption {
+  margin-block-end: var(--s-1);
+}
+
+[class*="table"] {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  &:not(.table-borderless, .table-lined) {
+    border-right: var(--b-thin);
+    border-top: var(--b-thin);
+    td,
+    th {
+      border-bottom: var(--b-thin);
+      border-left: var(--b-thin);
+    }
+  }
+  th,
+  td {
+    padding: var(--s-cell);
+    text-align: unset;
+    vertical-align: top;
+  }
+  th {
+    font-weight: var(--t-bold);
+    color: var(--ink-heading);
+  }
+}
+.table-lined {
+  border-top: var(--b-thin);
+  tr > * {
+    border-bottom: var(--b-thin);
+  }
+}
+.table-compact {
+  td,
+  th {
+    padding: 0.25rem 0.5rem;
+  }
+}
+.table-fixed {
+  table-layout: fixed;
+}
+.table-striped {
+  tbody tr:nth-child(odd) {
+    background-color: light-dark(
+      color-mix(in oklch, black 5%, transparent),
+      color-mix(in oklch, white 5%, transparent)
+    );
+  }
+}
+
+.table-hover-rows tbody tr:hover > * {
+  box-shadow: var(--hover-state);
+}
+
+sub,
+sup {
+  font-size: 85%;
+  line-height: 0;
+}
+
+.t-balance {
+  text-wrap: balance;
+}
+
+.t-pretty {
+  text-wrap: pretty;
+}
+
+.t-nowrap {
+  white-space: nowrap;
+}
+
+[class*="t-columns"] {
+  column-gap: var(--column-gap, var(--s-4));
+  column-width: var(--column-width, 16rem);
+}
+
+.t-columns-lined {
+  column-gap: var(--column-gap, var(--s-6));
+  column-rule: var(--b-thin);
+}
+
+.t-muted,
+.hint {
+  color: var(--muted);
+}
+
+.t-sm,
+small {
+  font-size: var(--fs-n1);
+}
+
+.t-xs {
+  font-size: var(--fs-n2);
+}
+
+.t-lg {
+  font-size: var(--fs-1);
+}
+
+.t-thin {
+  font-weight: var(--t-thin);
+}
+
+.t-normal {
+  font-weight: var(--t-normal);
+}
+
+.t-semibold {
+  font-weight: var(--t-semibold);
+}
+
+strong,
+b,
+.t-bold {
+  font-weight: var(--t-bold);
+}
+
+.t-heavy {
+  font-weight: var(--t-heavy);
+}
+
+.t-italic,
+em,
+i {
+  font-style: italic;
+}
+
+.t-right {
+  text-align: right;
+}
+
+.t-center {
+  text-align: center;
+}
+
+.t-left {
+  text-align: left;
+}
+
+.t-tight {
+  letter-spacing: var(--t-tight);
+}
+
+.t-loose-1 {
+  letter-spacing: var(--t-loose-1);
+}
+
+.t-loose-2 {
+  letter-spacing: var(--t-loose-2);
+}
+
+.t-loose-3 {
+  letter-spacing: var(--t-loose-3);
+}
+
+.t-uppercase {
+  text-transform: uppercase;
+}
+
+blockquote > * + *,
+.prose > *:not(.eyebrow) + *:not(hr) {
+  margin-top: var(--s-prose);
+}
+
+.prose > :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) {
+  --s-prose: var(--s-2);
+}
+
+.eyebrow {
+  letter-spacing: var(--t-loose-3);
+  text-transform: uppercase;
+}
+.eyebrow,
+.lede {
+  color: var(--muted);
+}
+.lede {
+  font-size: var(--fs-3);
+}
+
+.reader {
+  font-size: calc(1em + var(--fluid) * 0.25em);
+}
+
+.display {
+  font-size: calc(1.2em + var(--fluid) * 0.4em);
+}
+
+.promo {
+  font-size: calc(1.2em + var(--fluid) * 0.8em);
+}
+
+progress {
+  accent-color: var(--accent);
+  inline-size: 100%;
+  vertical-align: middle;
+}
+
+details summary:focus-visible {
+  outline-offset: 2px;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+  text-underline-offset: 0.2em;
+}
+
+[hidden] {
+  display: none !important;
+}

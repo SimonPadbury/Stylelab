@@ -1,0 +1,311 @@
+---
+title: "Images and overlays"
+description: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for the grid system and hiding elements."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Decoration"
+lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Override root variables as you like. If you need a one-off class, write CSS — unlayered rules beat anything here."
+---
+
+<h2>Image contain and cover</h2>
+
+<p><code>img-contain</code> and <code>img-cover</code> are designed for use on an <code>&lt;img src=&quot;&quot;&gt;</code> tag. For both, the image is made to grow or shrink (from the center middle) relative to the dimensions required in the HTML or CSS, until the image is contained within, or covers, the rectangular area.</p>
+
+<p>In the examples below, the image is twice as tall as it is wide. But they are each set into a square.</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="ratio-1x1 relative bg-ink bg-500">
+    <img class="area-fill img-contain" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-contain</code></div>
+  </div>
+  <div class="ratio-1x1 relative">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-cover</code></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-cover"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cover').textContent = `
+<div class="ratio-1x1 relative">
+  <img class="area-fill img-cover" src="" alt="">
+</div>
+`;
+</script>
+
+<p>Suppose the focal point of your image is not center-middle? Or, what if you’re creating a full background covered hero where you want your title to the left and image focal point to the right? Then for <code>img-cover</code>, there are a set of alternatives: </p>
+
+<div class="w-sm mx-auto grid equal-3-cols gap-4">
+  <div class="p-cell"><code>img-cover-tl</code></div>
+  <div class="p-cell"><code>img-cover-t</code></div>
+  <div class="p-cell"><code>img-cover-tr</code></div>
+  <div class="p-cell"><code>img-cover-ml</code></div>
+  <div class="p-cell"><code>img-cover</code></div>
+  <div class="p-cell"><code>img-cover-mr</code></div>
+  <div class="p-cell"><code>img-cover-bl</code></div>
+  <div class="p-cell"><code>img-cover-bm</code></div>
+  <div class="p-cell"><code>img-cover-br</code></div>
+</div>
+
+<h2>Overlays</h2>
+
+<p>Stylelab overlays have numerous uses, such as on fixed or sticky menubars, and hero sections or feature panels on a layer over (i.e. in front of) a background image or pattern. The main purpose is to improve the legibility of text and icons on the panel layer. The vignette oval gradients may be used to add interesting frames to photos.</p>
+
+<p>Any Stylelab background color and lightness (opacity) classes can be combined with the <code>bg-filter</code> or <code>bg-glass-*</code> modifiers to create custom overlay effects. However, the <code>overlay-*</code> gradients supply their own black or white.</p>
+
+<p>The <a href="#filters">filter</a> and <a href="#glass-blurs">glass</a> utility modifiers are intended for use on overlays (e.g. hero panels, sticky menubars) in conjunction with a background color and a lightness <code>bg-100</code> though <code>bg-900</code> (<strong>note:</strong> the lightness level is repurposed as an <em>opacity</em> level).</p>
+
+<p>The <a href="#overlay-gradients">overlays</a> are are not used in combination with background colors or lightness levels. They have their own set of CSS vaiables.</p>
+
+<h3>Filters</h3>
+
+<p>The <code>bg-filter-{1|2|3}</code> does not itself include a color, and it will have no effect unless you also supply a color. The three levels are in increasing <em>background alpha channel</em> — not block opacity.</p>
+
+<div class="my-6 p-4 prose relative">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+  <div class="relative z-1">
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Black filter</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-black ratio-1x1">bg-filter-1</div>
+      <div class="p-2 t-white bg-filter-2 bg-black ratio-1x1">bg-filter-2</div>
+      <div class="p-2 t-white bg-filter-3 bg-black ratio-1x1">bg-filter-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">White filter</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-white ratio-1x1">bg-filter-1</div>
+      <div class="p-2 t-white bg-filter-2 bg-white ratio-1x1">bg-filter-2</div>
+      <div class="p-2 t-white bg-filter-3 bg-white ratio-1x1">bg-filter-3</div>
+    </div>
+    <div class="grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">bg-filter-1 tints</label>
+      </div>
+      <div class="p-2 t-white bg-filter-1 bg-danger ratio-1x1">danger</div>
+      <div class="p-2 t-white bg-filter-1 bg-warning ratio-1x1">warning</div>
+      <div class="p-2 t-white bg-filter-1 bg-success ratio-1x1">success</div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-filter"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cover').textContent = `
+<div class="bg-black bg-filter-1"></div>
+`;
+</script>
+
+<h3>Glass blurs</h3>
+
+<p>The three levels of glass blue <code>bg-glass-{1, 2, 3}</code> do not include a color. But the blur effect is still present, so sometimes the glass blur by itself may be all you need.</p>
+
+<p class="my-5 notice ui-warning-soft">If you add a glass blur to a background color, then you must also add a filter.</p>
+
+<p>Some examples:</p>
+
+<div class="my-6 p-4 prose relative">
+  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+  <div class="relative z-1">
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Black filter glass</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">White filter glass</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-3</div>
+    </div>
+    <div class="mb-2 grid equal-4-cols gap-2">
+      <div>
+        <label class="inline-block p-cell t-white bg-black">Glass only</label>
+      </div>
+      <div class="p-2 t-white bg-glass-1 ratio-1x1">bg-glass-1</div>
+      <div class="p-2 t-white bg-glass-2 ratio-1x1">bg-glass-2</div>
+      <div class="p-2 t-white bg-glass-3 ratio-1x1">bg-glass-3</div>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-glass"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-glass').textContent = `
+<div class="bg-black bg-filter-1 bg-glass-1"></div>
+`;
+</script>
+
+<h3>Gradients</h3>
+
+<p>Stylelab’s overlay gradients add a black-to-transparent gradient from various directions. These overlays are set up using tokens that you can change, thereby changing the direction, slope, and tint color.</p>
+
+<p>Being overlays, they need to be on their own layer. And, since they involve opacities, they don’t respect the DOM order — so you must control the staking order using <strong>z-index</strong> <a href="{{ baseUrl }}positioning/#block-positioning">block positioning utilities</a>.</p>
+
+<p>Using gradient overlays over a photo:</p>
+
+<div class="my-6 grid sm:equal-2-cols md:equal-3-cols gap-2">
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+    </div>
+    (No overlay)
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-slope"></div>
+    </div>
+    <code>.overlay-slope</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-slope-strong"></div>
+    </div>
+    <code>.overlay-slope-strong</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-clear-middle"></div>
+    </div>
+    <code>.overlay-clear-middle</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
+      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <div class="z-1 overlay-vignette"></div>
+    </div>
+    <code>.overlay-vignette</code>
+  </div>
+</div>
+
+<p>The purpose of Stylelab’s overlay gradients can be used to create various visual effects on images (and other elements). But they can also be used to improve the readability of text that’s places in front of an image.</p>
+
+<div class="w-md mx-auto">
+  <div class="r-1 ratio-4x3 pile overflow-clip">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+    <div class="z-1 overlay-slope"></div>
+    <div class="z-2 self-end p-4 t-white w-100%">
+      <p class="h3 t-bold">Title of this piece</p>
+      <p>Use overlay-slope and then position your text on a layer in front of where the overlay is most intense; in this case at the bottom. And set the text color to white.</p>
+    </div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-overlay-1"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-overlay-1').textContent = `
+<div class="ratio-4x3 pile overflow-clip">
+  <img class="area-fill img-cover" src="" alt="">
+  <div class="z-1 overlay-slope"></div>
+  <div class="z-2 self-end p-4 t-white w-100%">
+    <p class="h4 t-bold">Title of this piece</p>
+    <p>Some kind of description</p>
+  </div>
+</div>
+`;
+</script>
+
+<p>The same overlay gradients over a solid color:</p>
+
+<div class="grid sm:equal-2-cols md:equal-3-cols gap-2">
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+    </div>
+    (No overlay)
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-slope"></div>
+    </div>
+    <code>.overlay-slope</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-slope-strong"></div>
+    </div>
+    <code>.overlay-slope-strong</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-clear-middle"></div>
+    </div>
+    <code>.overlay-clear-middle</code>
+  </div>
+  <div>
+    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
+      &nbsp;
+      <div class="z-1 overlay-vignette"></div>
+    </div>
+    <code>.overlay-vignette</code>
+  </div>
+</div>
+
+<p>There are several overlay tokens that you can change the values of. This makes Stylelab’s overlay gradients highly versatile:</p>
+
+<ul>
+  <li><code>--overlay-color</code> — sets the color of the overlay (default: black)</li>
+  <li><code>--overlay-to-direction</code> — sets the direction of the overlay gradient (default: bottom; i.e. from top transparent to bottom black)</li>
+  <li><code>--overlay-end</code> — sets the end position of the overlay gradient (default: 85%; i.e. 85% from the top, meaning the bottom 15% is black)</li>
+  <li><code>--overlay-end-strong</code> — sets the end position of the overlay gradient (default: 45%; i.e. 45% from the top, meaning the bottom 55% is dark)</li>
+  <li><code>--overlay-opacity</code> — sets the opacity of the overlay (default is 30%; higher % means more opaque)</li>
+</ul>
+
+<p>Example: <code>.overlay-slope</code> uses all four tokens to create its effect. The overlay starts at the top as transparent, then gradually becomes the overlay color (black) at 85% of the height, and is black for the last 85% (at the bottom). But then the slope overlay’soverall opacity is 50%, so we’re not talking about solid black but black tint.</p>
+
+<p><code>.overlay-slope-strong</code> is similar but with the black tint having more coverage. <code>.overlay-slope-strong</code> is good for when you have a gallery of featured images (e.g. for news items) that require readable text in front.</p>
+
+<p>The other two overlays, <code>.overlay-clear-middle</code> and <code>.overlay-vignette</code>, only require tokens <code>--overlay-color</code> and <code>--overlay-opacity</code>.</p>
+
+<p>The slope overlay can be paired with some text or other elements on in front of the image, positioned where the overlay color is most intense. This can help improve readability and contrast.</p>
+
+<p>Here’s a snowy mountain scene with an intense white vignette:</p>
+
+<div class="w-md mx-auto">
+  <div class="r-1 ratio-4x3 pile overflow-clip">
+    <img class="area-fill img-cover" src="https://picsum.photos/id/29/800/500" alt="">
+    <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-overlay-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-overlay-2').textContent = `
+<div class="r-1 ratio-4x3 pile overflow-clip">
+  <img class="area-fill img-cover" src="" alt="">
+  <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
+</div>
+`;
+</script>

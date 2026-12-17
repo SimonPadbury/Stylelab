@@ -1,0 +1,406 @@
+---
+title: "Color"
+description: "How to get started with Stylelab"
+layout: "_includes/layout-with-sidebar.njk"
+category: "Decoration"
+lede: "Common user interface colors have semantic names (info, sucess, warning, danger). Tokens are controlled using <code>light-dark()</code> and <code>oklch()</code>. Lightness levels are separate modifier classes."
+---
+
+<h2>Light and dark themes</h2>
+
+<p>Stylelab has built-in support for light and dark themes, that responds to the user’s system preference. The theme is set on the <code>&lt;html&gt;</code> element, and the default theme is <code>light</code>.</p>
+
+<p>There are also two theme-specific selectors that use attribute selectors, <code>[data-theme="light"]</code> and <code>[data-theme="dark"]</code>. Should you wish to, you can use these on any element to override the default.</p>
+
+<div class="code-block">
+  <pre><code id="code-themes"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-themes').textContent = `/* In reset.css */
+
+html {
+  color-scheme: light dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}`;
+</script>
+
+<p>For demonstration purposes, this documentation uses these data attributes and session storage via a simple JavaScript, that you can interact with by the theme buttons in the top bar.</p>
+
+<h2>Theme colors</h2>
+
+<div class="my-6 stack">
+  <div class="flex flex-wrap gap-2">
+    <div class="ratio-4x3 b-thin bg-surface p-2" style="width: 128px;">Surface</div>
+    <div class="ratio-4x3 b-thin bg-ink p-2 t-surface" style="width: 128px;">Ink</div>
+    <div class="ratio-4x3 b-thin bg-brand p-2 t-white" style="width: 128px;">Brand</div>
+    <div class="ratio-4x3 b-thin bg-accent p-2 t-surface" style="width: 128px;">Accent</div>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <div class="ratio-4x3 b-thin bg-info p-2 t-surface" style="width: 128px;">Info</div>
+    <div class="ratio-4x3 b-thin bg-success p-2 t-surface" style="width: 128px;">Success</div>
+    <div class="ratio-4x3 b-thin bg-warning p-2 t-surface" style="width: 128px;">Warning</div>
+    <div class="ratio-4x3 b-thin bg-danger p-2 t-surface" style="width: 128px;">Danger</div>
+  </div>
+</div>
+
+<p>In the <code>:root</code> element, colors are first set as <code>--th-{color}</code> tokens. When you bring in your own colors, you can name them whatever you like (e.g. using your brand names).</p>
+
+<div class="code-block">
+  <pre><code id="code-theme-colors"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-theme-colors').textContent = `:root {
+  /* Theme colors */
+
+  --th-surface: #fafafa;  /* neutral off-white */
+  --th-ink: #201a10;      /* dark cool gray */
+  --th-brand: #32527b;    /* example */
+  --th-accent: #3ab0a2;   /* example */
+  --th-blue: #6080f0;     /* used for UI “info”, and link text */
+  --th-green: #0a9f5c;    /* used for UI “success” */
+  --th-amber: #f59e0b;    /* used for UI “warning” */
+  --th-red: #f43f5e;      /* used for UI “danger” */
+}
+`;
+</script>
+
+<p>Stylelab is designed for sites that have both light and dark themes. (For sites that are “only light mode” or “only dark mode”, the designer just specifies which one in the <code>&lt;html&gt;</code> tag.)</p>
+
+<p>Some colors may benefit from having a slightly lighter (and maybe desaturated) variant for use in dark mode; or they may need to be flipped from very light to vary dark (e.g. surfaces), or <em>vise versa</em> (e.g. inks). You may want some colors to be used as-is, with no adjustment for dark mode (e.g. your brand’s primary and secondary (accent) colors).</p>
+
+<p>Except for the flip from surfaces to dark and inks to light, none of Stylelab’s colors undergo a change. Except for the example brand color, they have been deliberately set as midtones, and so they look good in both light and dark mode.</p>
+
+<p>The <code>--th</code> prefixed theme colors are not usually referenced directly. Stylelab uses them to generate a simple UI semantic color names used thorughout. The generators for <code>--surface</code> and <code>--ink</code> have built-in light/dark mode adjustments, to flip surfaces to dark and inks to light. While other colors could receive similar treatment (adjusting lightness and/or saturation), Stylelab’s example brand, accent, and UI colors have been deliberately set at mid-range, so that this is not necessary in this case. You so what you need to do.</p>
+
+<p><strong>All these colors provided are “for demonstration purposes”.</strong> Change the colors as you need to, to suit your brand and design aesthetic. Swap in your own colors, add more, and adjust the lightness/saturation levels for light and dark mode so that you whole design plays well together. Color adjustments are made in Stylelab using <code>oklch(from ...)</code> — this means you can bring in colors in any format.</p>
+
+<p>When you want to use your own color tokens, you can call them via their token function directly, or set them up for light and dark themes through the <code>light-dark()</code> function. For these you can use % lightness values, or you can use the predefined <a href="#lightness-tokens">lightness tokens</a>.</p>
+
+<p>If you want the ability to use your added color(s) like Stylelab utility classes, simply copy the way Stylelab does it in the <code>:root {}</code>.</p>
+
+<h2>Surfaces and inks</h2>
+
+<p>Stylelab’s light-mode surface color (in the <code>--surface</code> token) is a neutral off-white, <strong>#fafafa</strong>. It’s a design best-practice to start with a easier on the eye, off-white surface color (e.g. a warm, cool, or neutral pale gray wash).</p>
+
+<p>There are 3 <em>surface layer levels</em> in Stylelab. These cover most things most people want. It’s easy to add more if your design needs it: just copy and modify. In Stylelab, surface variants are created using <code>color-mix()</code> and adding in a little black — and by switching to white for <em>raised</em> in light mode, and black for <em>inset</em> in dark mode.</p>
+
+<ul>
+  <li><code>--surface-inset</code> — can be used for wells, drawers, sidebars</li>
+  <li><code>--surface</code> — the base surface color, used on the <code>&lt;body&gt;</code> tag</li>
+  <li><code>--surface-raised</code> — can be used for cards, dropdown menu panels, dialog and popover panels, etc.</li>
+</ul>
+
+<div class="my-6 flex flex-wrap gap-2">
+  <div class="ratio-4x3 bg-surface-inset p-2" style="width: 128px;">surface-inset</div>
+  <div class="ratio-4x3 bg-surface p-2" style="width: 128px;">surface</div>
+  <div class="ratio-4x3 bg-surface-raised p-2" style="width: 128px;">surface-raised</div>
+</div>
+
+<p>The idea behind these colors is that <em>inset</em> is slightly darker because further away, and <em>raised is slightly lighter because nearer. This remains true in both light and dark mode.</em>
+</p>
+
+<p>Suppose your design aesthetic (or emplyer, or client) requires that the main surface, the webpage itself, be pure white, #ffffff. Then you raised surface can’t be lighter in light mode. Then there are several ways to differentiate layers in front. E.g. add a fineline border using <code>b-thin</code>; add a drop shadow using <code>bs-1</code> (or <code>bs-2</code> for dropdown menu panels); maybe add a subtle color wash from the brand palette.</p>
+
+<p>There are four ink colors in Stylelab:</p>
+
+<ul>
+  <li><code>--ink-heading</code> — text color used for headings</li>
+  <li><code>--ink</code> — default text color</li>
+  <li><code>--ink-soft</code> — softer ink, used for button and form borders, and switches (checkbox components)</li>
+  <li><code>--ink-detail</code> — used for fine lines such as horizontal rules, table borders, and form input borders</li>
+</ul>
+
+<p>In light mode, heading ink is slightly darker than the main text ink. The detail ink is lighter, which makes fine lines seem thinner. And ink-soft is in between. In dark mode, the inks are also shifted and tone-order switched.</p>
+
+<div class="my-6 flex flex-wrap gap-2">
+  <div class="ratio-4x3 t-surface p-2" style="width: 128px; background-color: var(--ink-heading);">ink-heading</div>
+  <div class="ratio-4x3 t-surface bg-ink p-2" style="width: 128px;">ink</div>
+  <div class="ratio-4x3 t-surface p-2" style="width: 128px; background-color: var(--ink-soft);">ink-soft</div>
+  <div class="ratio-4x3 p-2" style="width: 128px; background-color: var(--ink-detail);">ink-detail</div>
+</div>
+
+<p>The midtone ink, <code>--ink-soft</code>, also has alias <code>--muted</code>. This color is also for the <code>t-muted</code> utility class, and for <code>eyebrow</code> and <code>lede</code>, and for disabled states and other subtle UI patterns.</p>
+
+<p class="t-muted">This is an example of muted text.</p>
+
+<h2>Tone tokens combine OKLCH lightness and saturation</h2>
+
+<p>In Stylelab, color tokens are up using <code>oklch(from {chosen color} {tone});</code>, where the tone is a combination of lightness value and saturation, and the hue is derived from the chosen color. Following the lead of other design systems that have lightness levels, Stylelab starts from a light theme; therefore the higher the tone token number, the darker the color.
+</p>
+
+<p>Human vision is more sensitive to differences between lighter colors than darker ones. So, the lighter steps are closer together and the darker steps are further apart.</p>
+
+<div class="code-block">
+  <pre><code id="code-lightness-tokens"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-lightness-tokens').textContent = `:root {
+  /* Tone tokens */
+
+  --t50: 0.985 calc(c * 0.08) h;
+  --t100: 0.97 calc(c * 0.15) h;
+  --t150: 0.95 calc(c * 0.22) h;
+  --t200: 0.925 calc(c * 0.32) h;
+  --t250: 0.895 calc(c * 0.43) h;
+  --t300: 0.86 calc(c * 0.55) h;
+  --t350: 0.82 calc(c * 0.67) h;
+  --t400: 0.775 calc(c * 0.78) h;
+  --t450: 0.725 calc(c * 0.9) h;
+  --t500: 0.67 c h;
+  --t550: 0.615 c h;
+  --t600: 0.56 calc(c * 0.95) h;
+  --t650: 0.505 calc(c * 0.88) h;
+  --t700: 0.45 calc(c * 0.78) h;
+  --t750: 0.395 calc(c * 0.67) h;
+  --t800: 0.34 calc(c * 0.55) h;
+  --t850: 0.285 calc(c * 0.43) h;
+  --t900: 0.23 calc(c * 0.32) h;
+  --t950: 0.175 calc(c * 0.22) h;
+}`
+</script>
+
+<p>These <code>--t*</code> tokens are used in the classless styles. All Stylelab’s tokens are available for use in your CSS.</p>
+
+<p>Only the “hundreds” (<code>--t100</code> through <code>--t900</code>) are used for lightness <em>utility classes</em> for text, border and background colors. But when writing yor own CSS you have access to the “fifties” too.</p>
+
+<p>With the tones containing combined references for lightness and daturation, composing your own colors in CSS using the <code>oklch(from ...)</code> function is relatively easy:</p>
+
+<div class="code-block">
+  <pre><code id="code-color-writing"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-color-writing').textContent = `/* Writing your own colors */
+
+.my-component {
+  color: oklch(from var(--accent) var(--t350));
+}
+
+/* With built-in light and dark mode tones */
+
+.my-other-component {
+  color: light-dark(
+    oklch(from var(--brand) var(--t350)),
+    oklch(from var(--brand) var(--t650))
+  );
+}`
+</script>
+
+<p>You’ll notice that this way of <code>{color} {t50 ... t950}</code> pairing (though you get more tone options), corresponds to the <code>*-color *-{t100 ... t900}</code> of utility classes, below.</p>
+
+<h2>Color utility classes</h2>
+
+<p>Stylelab has utility classes for text, background, and border colors. The classes are named using the color name and the lightness level. For example, <code>t-surface</code> is text color surface, <code>bg-ink</code> is background color ink, and <code>b-brand</code> is border brand color.</p>
+
+<div class="my-4 flex flex-wrap gap-2">
+  <div><code>t-brand</code><br>
+    <div class="mt-1 ratio-4x3 b-thick h5 t-info p-2" style="width: 256px;">Info text</div>
+  </div>
+  <div><code>b-brand</code><br>
+    <div class="mt-1 ratio-4x3 b-thick h5 b-info p-2" style="width: 256px;">Info border</div>
+  </div>
+  <div><code>bg-brand</code><br>
+    <div class="mt-1 ratio-4x3 b-thick h5 t-white bg-info p-2" style="width: 256px;">Info background</div>
+  </div>
+</div>
+
+<p>Lightness levels are declared separately, as <em>modifiers</em>. For example, if you want a light brand colored background, you would use the class <code>bg-brand bg-100</code>. And if you want a brand colored background to be light in light mode and dark in dark mode, you would use <code>bg-brand bg-100 dark:bg-900</code> (see <a href="#dark-theme-lightness-utilities">dark theme lightness utilities</a> below).</p>
+
+<p>The lightness level utilities <em>control</em> the colors, so that they become what you specify them to be (100 through 900), overriding their built-in light/dark mode adjustments.</p>
+
+<div class="mt-6 w-fit-content p-3 b-thin t-white bg-brand">bg-brand</div>
+
+<p><strong>Text color:</strong> <code>t-brand</code> + lightness modifiers:</p>
+
+<div class="flex gap-1 overflow-x-auto">
+  <div class="p-2 square-3 b-thick t-brand t-100">t-100</div>
+  <div class="p-2 square-3 b-thick t-brand t-200">t-200</div>
+  <div class="p-2 square-3 b-thick t-brand t-300">t-300</div>
+  <div class="p-2 square-3 b-thick t-brand t-400">t-400</div>
+  <div class="p-2 square-3 b-thick t-brand t-500">t-500</div>
+  <div class="p-2 square-3 b-thick t-brand t-600">t-600</div>
+  <div class="p-2 square-3 b-thick t-brand t-700">t-700</div>
+  <div class="p-2 square-3 b-thick t-brand t-800">t-800</div>
+  <div class="p-2 square-3 b-thick t-brand t-900">t-900</div>
+</div>
+
+<p><strong>Border color:</strong> <code>b-brand</code> + lightness modifiers:</p>
+
+<div class="flex gap-1 overflow-x-auto">
+  <div class="p-2 square-3 b-thick b-brand b-100">b-100</div>
+  <div class="p-2 square-3 b-thick b-brand b-200">b-200</div>
+  <div class="p-2 square-3 b-thick b-brand b-300">b-300</div>
+  <div class="p-2 square-3 b-thick b-brand b-400">b-400</div>
+  <div class="p-2 square-3 b-thick b-brand b-500">b-500</div>
+  <div class="p-2 square-3 b-thick b-brand b-600">b-600</div>
+  <div class="p-2 square-3 b-thick b-brand b-700">b-700</div>
+  <div class="p-2 square-3 b-thick b-brand b-800">b-800</div>
+  <div class="p-2 square-3 b-thick b-brand b-900">b-900</div>
+</div>
+
+<p><strong>Background color:</strong> <code>bg-brand</code> + lightness modifiers:</p>
+
+<div class="flex gap-1 overflow-x-auto">
+  <div class="p-2 square-3 t-black bg-brand bg-100">bg-100</div>
+  <div class="p-2 square-3 t-black bg-brand bg-200">bg-200</div>
+  <div class="p-2 square-3 t-black bg-brand bg-300">bg-300</div>
+  <div class="p-2 square-3 t-black bg-brand bg-400">bg-400</div>
+  <div class="p-2 square-3 t-white bg-brand bg-500">bg-500</div>
+  <div class="p-2 square-3 t-white bg-brand bg-600">bg-600</div>
+  <div class="p-2 square-3 t-white bg-brand bg-700">bg-700</div>
+  <div class="p-2 square-3 t-white bg-brand bg-800">bg-800</div>
+  <div class="p-2 square-3 t-white bg-brand bg-900">bg-900</div>
+</div>
+
+<div class="mt-6 w-fit-content p-3 b-thin t-white bg-accent">bg-accent</div>
+
+<p><code>bg-accent</code> + lightness modifiers:</p>
+
+<div class="flex gap-1 overflow-x-auto">
+  <div class="p-2 square-3 t-black bg-accent bg-100">bg-100</div>
+  <div class="p-2 square-3 t-black bg-accent bg-200">bg-200</div>
+  <div class="p-2 square-3 t-black bg-accent bg-300">bg-300</div>
+  <div class="p-2 square-3 t-black bg-accent bg-400">bg-400</div>
+  <div class="p-2 square-3 t-white bg-accent bg-500">bg-500</div>
+  <div class="p-2 square-3 t-white bg-accent bg-600">bg-600</div>
+  <div class="p-2 square-3 t-white bg-accent bg-700">bg-700</div>
+  <div class="p-2 square-3 t-white bg-accent bg-800">bg-800</div>
+  <div class="p-2 square-3 t-white bg-accent bg-900">bg-900</div>
+</div>
+
+<p>All Stylelab’s semantic UI colors can be paired with tones in this way — brand, accent, surface, ink, info, success, warning, and danger — for text, border and background color.</p>
+
+<h2>Dark theme lightness utilities</h2>
+
+<p>The lightness level modifiers have a full set of dark mode variants, that have the prefix <code>dark:</code>.</p>
+
+<p>Example using <code>bg-info</code>:</p>
+
+<pre><code>&lt;div class="bg-info bg-100"&gt;&lt;/div&gt;
+
+&lt;div class="bg-info bg-100 dark:bg-900"&gt;&lt;/div&gt;
+</code></pre>
+
+<table class="mt-3 mb-4 table table-fixed">
+  <thead>
+    <tr>
+      <th>Lightness utilities</th>
+      <th>With dark mode</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bg-info bg-100"><code>bg-info bg-100</code></td>
+      <td class="bg-info bg-100 dark:bg-900"><code>bg-info bg-100 dark:bg-900</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-200"><code>bg-info bg-200</code></td>
+      <td class="bg-info bg-200 dark:bg-800"><code>bg-info bg-200 dark:bg-800</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-300"><code>bg-info bg-300</code></td>
+      <td class="bg-info bg-300 dark:bg-700"><code>bg-info bg-300 dark:bg-700</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-400"><code>bg-info bg-400</code></td>
+      <td class="bg-info bg-400 dark:bg-600"><code>bg-info bg-400 dark:bg-600</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-500"><code>bg-info bg-500</code></td>
+      <td class="bg-info bg-500 dark:bg-500"><code>bg-info bg-500 dark:bg-500</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-600"><code>bg-info bg-600</code></td>
+      <td class="bg-info bg-600 dark:bg-400"><code>bg-info bg-600 dark:bg-400</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-700"><code>bg-info bg-700</code></td>
+      <td class="bg-info bg-700 dark:bg-300"><code>bg-info bg-700 dark:bg-300</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-800"><code>bg-info bg-800</code></td>
+      <td class="bg-info bg-800 dark:bg-200"><code>bg-info bg-800 dark:bg-200</code></td>
+    </tr>
+    <tr>
+      <td class="bg-info bg-900"><code>bg-info bg-900</code></td>
+      <td class="bg-info bg-900 dark:bg-100"><code>bg-info bg-900 dark:bg-100</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Notes:</p>
+
+<ul>
+  <li>The middle dark mode <code>dark:bg-500</code> is the same lightness level as <code>bg-500</code>.</li>
+  <li>The hue and saturation (both controlled in the <strong>tone</strong>, <code>--t*</code>) don’t change when switching between light and dark mode.</li>
+  <li>Only the lightness utilities (the hundreds) have a <code>dark:</code> prefix option. In Stylelab, you can’t switch a color (hue) when switching between light and dark mode (though you can do that in your own design if you really need to).</li>
+</ul>
+
+<h2>Hover states</h2>
+
+<p>No color or lightness utilities are provided for hover states. Since these are seldom used, they would add a lot of bloat to Stylelab CSS.</p>
+
+<p>There is no color change for the link hover state. But “clickable” affordance is signified by unmuting the underline.</p>
+
+<p>Here’s a demo <a href="#/">link to nowhere</a>.</p>
+
+<p>For button (and link pseudo button) hover states two things happen: the background color appears to darken on light mode/lighten on dark mode (this visual effect is accomplished by an inset shadow), The border color also turns black of white.</p>
+
+<p>Here’s a demo default <button type="button">button</button> and a demo success <button type="button" class="t-white bg-success">button</button>.</p>
+
+<div class="hover-state p-2">
+  You can also use the <code>hover-state</code> utility class (or the <code>--hover-state</code> token) to add the same hover state to anything else when you really must. E.g. if you have a drag-and-drop component, or a large data-table where you need to “highlight” a row on hover.
+</div>
+
+<h2>Black and white</h2>
+
+<p>Black and white are explicitly named colors in Stylelab. These do not have lightness levels.</p>
+
+<ul>
+  <li><code>{t, b, bg}-black</code> — named color black</li>
+  <li><code>{t, b, bg}-white</code> — named color white</li>
+</ul>
+
+<p>Use inks with lightness modifiers for grayscale colors, and the <code>dark:</code> prefix for “reversi” flipping the color if you require it.</p>
+
+
+<h2>UI color shortcuts</h2>
+
+<p>Use a UI semantic named color as a class name, and this will give you that as a background color with white text. Works on buttons, badges, labels, or any other element.</p>
+
+<h3>Hard UI color utilities</h3>
+
+<p><code>ui-{color}</code> — gives you a UI background color with white text. Commonly used on buttons, badges, labels, but it can be used on any other element.</li>
+</p>
+
+<div class="cluster">
+  <div class="ui-brand p-cell ratio-4x3" style="width: 130px">ui-brand</div>
+  <div class="ui-accent p-cell ratio-4x3" style="width: 130px">ui-accent</div>
+  <div class="ui-info p-cell ratio-4x3" style="width: 130px">ui-info</div>
+  <div class="ui-success p-cell ratio-4x3" style="width: 130px">ui-success</div>
+  <div class="ui-warning p-cell ratio-4x3" style="width: 130px">ui-warning</div>
+  <div class="ui-danger p-cell ratio-4x3" style="width: 130px">ui-danger</div>
+</div>
+
+<h3>Soft UI color utilities</h3>
+
+<p><code>ui-{color}-soft</code> — gives you a dark UI border (where a border is set) and a pale UI background color with dark text, or a dark UI background color with light text in dark mode. Commonly used on notices and cards, but it can be used on any other element.</p>
+
+<div class="cluster">
+  <div class="ui-brand-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-brand-soft</div>
+  <div class="ui-accent-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-accent-soft</div>
+  <div class="ui-info-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-info-soft</div>
+  <div class="ui-success-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-success-soft</div>
+  <div class="ui-warning-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-warning-soft</div>
+  <div class="ui-danger-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-danger-soft</div>
+</div>

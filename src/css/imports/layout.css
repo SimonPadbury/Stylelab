@@ -1,0 +1,1650 @@
+.container {
+  container-type: inline-size;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.sticky {
+  position: sticky;
+}
+
+.top-0 {
+  top: 0;
+}
+
+.right-0 {
+  right: 0;
+}
+
+.bottom-0 {
+  bottom: 0;
+}
+
+.left-0 {
+  left: 0;
+}
+
+.place-center {
+  inset: 0;
+  place-self: center;
+}
+
+.z-0 {
+  z-index: 1;
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+.z-2 {
+  z-index: 2;
+}
+
+.z-3 {
+  z-index: 3;
+}
+
+.z-4 {
+  z-index: 4;
+}
+
+.z-1000 {
+  z-index: 1000;
+}
+
+.z-1001 {
+  z-index: 1001;
+}
+
+.z-1002 {
+  z-index: 1002;
+}
+
+.z-1003 {
+  z-index: 1003;
+}
+
+.z-1004 {
+  z-index: 1004;
+}
+
+.float-right {
+  float: right;
+}
+
+.float-left {
+  float: left;
+}
+
+/* use on immediate parent elements around float sets */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.overflow-clip {
+  overflow: clip;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-grow-equal > *,
+.grow {
+  flex: 1;
+}
+
+.flex-grow-auto > * {
+  flex: auto;
+}
+
+/* Flex specials */
+
+.cluster {
+  align-items: var(--align, center);
+  flex-wrap: wrap;
+  justify-content: var(--justify, start);
+}
+.cluster,
+.field,
+.stack {
+  display: flex;
+  gap: var(--s-2);
+}
+.field,
+/* .midfield, */
+.stack {
+  flex-direction: column;
+}
+/* 
+
+/*
+Grid system, 2,3,4,5,6 columns / 2,3,4,5,6 rows
+*/
+
+[class*="grid"] {
+  --cols: 1; /* preventing unexpected inheritance when nesting grids */
+}
+.grid {
+  display: grid;
+}
+
+.grid-rows-equal {
+  grid-auto-rows: 1fr;
+}
+
+.grid-dense {
+  grid-auto-flow: dense;
+}
+
+.subgrid {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+
+[class*="equal-"] {
+  grid-template-columns: repeat(var(--cols), minmax(1rem, 1fr));
+}
+
+[class*="col-1"],
+[class*="col-2"],
+[class*="col-3"],
+[class*="col-4"],
+[class*="col-5"],
+[class*="col-6"] {
+  grid-column: var(--col);
+}
+
+[class*="row-1"],
+[class*="row-2"],
+[class*="row-3"],
+[class*="row-4"],
+[class*="row-5"],
+[class*="row-6"] {
+  grid-row: var(--row);
+}
+
+[class*="col-span-"] {
+  --col: auto;
+  grid-column: var(--col) / span var(--cspan);
+}
+
+[class*="row-span-"] {
+  --row: auto;
+  grid-row: var(--row) / span var(--rspan);
+}
+
+.equal-2-cols {
+  --cols: 2;
+}
+
+.equal-3-cols {
+  --cols: 3;
+}
+
+.equal-4-cols {
+  --cols: 4;
+}
+
+.equal-5-cols {
+  --cols: 5;
+}
+
+.equal-6-cols {
+  --cols: 6;
+}
+
+.col-1 {
+  --col: 1;
+}
+
+.col-2 {
+  --col: 2;
+}
+
+.col-3 {
+  --col: 3;
+}
+
+.col-4 {
+  --col: 4;
+}
+
+.col-5 {
+  --col: 5;
+}
+
+.col-6 {
+  --col: 6;
+}
+
+.col-span-1 {
+  --cspan: 1;
+}
+
+.col-span-2 {
+  --cspan: 2;
+}
+
+.col-span-3 {
+  --cspan: 3;
+}
+
+.col-span-4 {
+  --cspan: 4;
+}
+
+.col-span-5 {
+  --cspan: 5;
+}
+
+.col-span-6 {
+  --cspan: 6;
+}
+
+.row-1 {
+  --row: 1;
+}
+
+.row-2 {
+  --row: 2;
+}
+
+.row-3 {
+  --row: 3;
+}
+
+.row-4 {
+  --row: 4;
+}
+
+.row-5 {
+  --row: 5;
+}
+
+.row-6 {
+  --row: 6;
+}
+
+.row-span-1 {
+  --rspan: 1;
+}
+
+.row-span-2 {
+  --rspan: 2;
+}
+
+.row-span-3 {
+  --rspan: 3;
+}
+
+.row-span-4 {
+  --rspan: 4;
+}
+
+.row-span-5 {
+  --rspan: 5;
+}
+
+.row-span-6 {
+  --rspan: 6;
+}
+
+/*
+Universal justification and alignment (for flex and grid)
+*/
+
+/* Justify Content */
+.justify-start {
+  justify-content: start;
+}
+
+.justify-end {
+  justify-content: end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-stretch {
+  justify-content: stretch;
+}
+
+/* Justify Items */
+.justify-items-start {
+  justify-items: start;
+}
+
+.justify-items-end {
+  justify-items: end;
+}
+
+.justify-items-center {
+  justify-items: center;
+}
+
+.justify-items-stretch {
+  justify-items: stretch;
+}
+
+/* Justify Self */
+.justify-self-start {
+  justify-self: start;
+}
+
+.justify-self-end {
+  justify-self: end;
+}
+
+.justify-self-center {
+  justify-self: center;
+}
+
+.justify-self-stretch {
+  justify-self: stretch;
+}
+
+/* Align Items */
+.items-start {
+  align-items: start;
+}
+
+.items-end {
+  align-items: end;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-stretch {
+  align-items: stretch;
+}
+
+.items-baseline {
+  align-items: baseline;
+}
+
+/* Align Content */
+.content-start {
+  align-content: start;
+}
+
+.content-end {
+  align-content: end;
+}
+
+.content-center {
+  align-content: center;
+}
+
+.content-around {
+  align-content: space-around;
+}
+
+.content-between {
+  align-content: space-between;
+}
+
+.content-stretch {
+  align-content: stretch;
+}
+
+/* Align Self */
+.self-start {
+  align-self: start;
+}
+
+.self-end {
+  align-self: end;
+}
+
+.self-center {
+  align-self: center;
+}
+
+.self-stretch {
+  align-self: stretch;
+}
+
+/*
+Invisibility for smaller container widths (“hidden-below”)
+*/
+
+.hidden {
+  display: none !important;
+}
+
+@container (width < 28rem) {
+  .sm\:hidden-below {
+    display: none !important;
+  }
+}
+
+@container (width < 45rem) {
+  .md\:hidden-below {
+    display: none !important;
+  }
+}
+
+@container (width < 64rem) {
+  .lg\:hidden-below {
+    display: none !important;
+  }
+}
+
+@container (width >= 28rem) {
+  .sm\:hidden {
+    display: none !important;
+  }
+
+  .sm\:fixed {
+    position: fixed;
+  }
+
+  .sm\:sticky {
+    position: sticky;
+  }
+
+  .sm\:block {
+    display: block;
+  }
+
+  .sm\:inline-block {
+    display: inline-block;
+  }
+
+  .sm\:inline-flex {
+    display: inline-flex;
+  }
+
+  .sm\:flex {
+    display: flex;
+  }
+
+  .sm\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .sm\:flex-column {
+    flex-direction: column;
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+
+  .sm\:flex-grow-equal > *,
+  .sm\:grow {
+    flex: 1;
+  }
+
+  .sm\:flex-grow-auto > * {
+    flex: auto;
+  }
+
+  .sm\:grid {
+    display: grid;
+  }
+
+  .sm\:equal-2-cols {
+    --cols: 2;
+  }
+
+  .sm\:equal-3-cols {
+    --cols: 3;
+  }
+
+  .sm\:equal-4-cols {
+    --cols: 4;
+  }
+
+  .sm\:equal-5-cols {
+    --cols: 5;
+  }
+
+  .sm\:equal-6-cols {
+    --cols: 6;
+  }
+
+  .sm\:col-1 {
+    --col: 1;
+  }
+
+  .sm\:col-2 {
+    --col: 2;
+  }
+
+  .sm\:col-3 {
+    --col: 3;
+  }
+
+  .sm\:col-4 {
+    --col: 4;
+  }
+
+  .sm\:col-5 {
+    --col: 5;
+  }
+
+  .sm\:col-6 {
+    --col: 6;
+  }
+
+  .sm\:col-span-1 {
+    --cspan: 1;
+  }
+
+  .sm\:col-span-2 {
+    --cspan: 2;
+  }
+
+  .sm\:col-span-3 {
+    --cspan: 3;
+  }
+
+  .sm\:col-span-4 {
+    --cspan: 4;
+  }
+
+  .sm\:col-span-5 {
+    --cspan: 5;
+  }
+
+  .sm\:col-span-6 {
+    --cspan: 6;
+  }
+
+  .sm\:row-1 {
+    --row: 1;
+  }
+
+  .sm\:row-2 {
+    --row: 2;
+  }
+
+  .sm\:row-3 {
+    --row: 3;
+  }
+
+  .sm\:row-4 {
+    --row: 4;
+  }
+
+  .sm\:row-5 {
+    --row: 5;
+  }
+
+  .sm\:row-6 {
+    --row: 6;
+  }
+
+  .sm\:row-span-1 {
+    --rspan: 1;
+  }
+
+  .sm\:row-span-2 {
+    --rspan: 2;
+  }
+
+  .sm\:row-span-3 {
+    --rspan: 3;
+  }
+
+  .sm\:row-span-4 {
+    --rspan: 4;
+  }
+
+  .sm\:row-span-5 {
+    --rspan: 5;
+  }
+
+  .sm\:row-span-6 {
+    --rspan: 6;
+  }
+
+  .sm\:justify-start {
+    justify-content: start;
+  }
+
+  .sm\:justify-end {
+    justify-content: end;
+  }
+
+  .sm\:justify-center {
+    justify-content: center;
+  }
+
+  .sm\:justify-around {
+    justify-content: space-around;
+  }
+
+  .sm\:justify-between {
+    justify-content: space-between;
+  }
+
+  .sm\:justify-stretch {
+    justify-content: stretch;
+  }
+
+  .sm\:justify-items-start {
+    justify-items: start;
+  }
+
+  .sm\:justify-items-end {
+    justify-items: end;
+  }
+
+  .sm\:justify-items-center {
+    justify-items: center;
+  }
+
+  .sm\:justify-items-stretch {
+    justify-items: stretch;
+  }
+
+  .sm\:justify-self-start {
+    justify-self: start;
+  }
+
+  .sm\:justify-self-end {
+    justify-self: end;
+  }
+
+  .sm\:justify-self-center {
+    justify-self: center;
+  }
+
+  .sm\:justify-self-stretch {
+    justify-self: stretch;
+  }
+
+  .sm\:items-start {
+    align-items: start;
+  }
+
+  .sm\:items-end {
+    align-items: end;
+  }
+
+  .sm\:items-center {
+    align-items: center;
+  }
+
+  .sm\:items-stretch {
+    align-items: stretch;
+  }
+
+  .sm\:items-baseline {
+    align-items: baseline;
+  }
+
+  .sm\:content-start {
+    align-content: start;
+  }
+
+  .sm\:content-end {
+    align-content: end;
+  }
+
+  .sm\:content-center {
+    align-content: center;
+  }
+
+  .sm\:content-around {
+    align-content: space-around;
+  }
+
+  .sm\:content-between {
+    align-content: space-between;
+  }
+
+  .sm\:content-stretch {
+    align-content: stretch;
+  }
+
+  .sm\:self-start {
+    align-self: start;
+  }
+
+  .sm\:self-end {
+    align-self: end;
+  }
+
+  .sm\:self-center {
+    align-self: center;
+  }
+
+  .sm\:self-stretch {
+    align-self: stretch;
+  }
+}
+
+@container (width >= 45rem) {
+  .md\:hidden {
+    display: none !important;
+  }
+
+  .md\:fixed {
+    position: fixed;
+  }
+
+  .md\:sticky {
+    position: sticky;
+  }
+
+  .md\:block {
+    display: block;
+  }
+
+  .md\:inline-block {
+    display: inline-block;
+  }
+
+  .md\:inline-flex {
+    display: inline-flex;
+  }
+
+  .md\:flex {
+    display: flex;
+  }
+
+  .md\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .md\:flex-column {
+    flex-direction: column;
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:flex-grow-equal > *,
+  .md\:grow {
+    flex: 1;
+  }
+
+  .md\:flex-grow-auto > * {
+    flex: auto;
+  }
+
+  .md\:grid {
+    display: grid;
+  }
+
+  .md\:equal-2-cols {
+    --cols: 2;
+  }
+
+  .md\:equal-3-cols {
+    --cols: 3;
+  }
+
+  .md\:equal-4-cols {
+    --cols: 4;
+  }
+
+  .md\:equal-5-cols {
+    --cols: 5;
+  }
+
+  .md\:equal-6-cols {
+    --cols: 6;
+  }
+
+  .md\:col-1 {
+    --col: 1;
+  }
+
+  .md\:col-2 {
+    --col: 2;
+  }
+
+  .md\:col-3 {
+    --col: 3;
+  }
+
+  .md\:col-4 {
+    --col: 4;
+  }
+
+  .md\:col-5 {
+    --col: 5;
+  }
+
+  .md\:col-6 {
+    --col: 6;
+  }
+
+  .md\:col-span-1 {
+    --cspan: 1;
+  }
+
+  .md\:col-span-2 {
+    --cspan: 2;
+  }
+
+  .md\:col-span-3 {
+    --cspan: 3;
+  }
+
+  .md\:col-span-4 {
+    --cspan: 4;
+  }
+
+  .md\:col-span-5 {
+    --cspan: 5;
+  }
+
+  .md\:col-span-6 {
+    --cspan: 6;
+  }
+
+  .md\:row-1 {
+    --row: 1;
+  }
+
+  .md\:row-2 {
+    --row: 2;
+  }
+
+  .md\:row-3 {
+    --row: 3;
+  }
+
+  .md\:row-4 {
+    --row: 4;
+  }
+
+  .md\:row-5 {
+    --row: 5;
+  }
+
+  .md\:row-6 {
+    --row: 6;
+  }
+
+  .md\:row-span-1 {
+    --rspan: 1;
+  }
+
+  .md\:row-span-2 {
+    --rspan: 2;
+  }
+
+  .md\:row-span-3 {
+    --rspan: 3;
+  }
+
+  .md\:row-span-4 {
+    --rspan: 4;
+  }
+
+  .md\:row-span-5 {
+    --rspan: 5;
+  }
+
+  .md\:row-span-6 {
+    --rspan: 6;
+  }
+
+  .md\:justify-start {
+    justify-content: start;
+  }
+
+  .md\:justify-end {
+    justify-content: end;
+  }
+
+  .md\:justify-center {
+    justify-content: center;
+  }
+
+  .md\:justify-around {
+    justify-content: space-around;
+  }
+
+  .md\:justify-between {
+    justify-content: space-between;
+  }
+
+  .md\:justify-stretch {
+    justify-content: stretch;
+  }
+
+  .md\:justify-items-start {
+    justify-items: start;
+  }
+
+  .md\:justify-items-end {
+    justify-items: end;
+  }
+
+  .md\:justify-items-center {
+    justify-items: center;
+  }
+
+  .md\:justify-items-stretch {
+    justify-items: stretch;
+  }
+
+  .md\:justify-self-start {
+    justify-self: start;
+  }
+
+  .md\:justify-self-end {
+    justify-self: end;
+  }
+
+  .md\:justify-self-center {
+    justify-self: center;
+  }
+
+  .md\:justify-self-stretch {
+    justify-self: stretch;
+  }
+
+  .md\:items-start {
+    align-items: start;
+  }
+
+  .md\:items-end {
+    align-items: end;
+  }
+
+  .md\:items-center {
+    align-items: center;
+  }
+
+  .md\:items-stretch {
+    align-items: stretch;
+  }
+
+  .sm\:items-baseline {
+    align-items: baseline;
+  }
+
+  .md\:content-start {
+    align-content: start;
+  }
+
+  .md\:content-end {
+    align-content: end;
+  }
+
+  .md\:content-center {
+    align-content: center;
+  }
+
+  .md\:content-around {
+    align-content: space-around;
+  }
+
+  .md\:content-between {
+    align-content: space-between;
+  }
+
+  .md\:content-stretch {
+    align-content: stretch;
+  }
+
+  .md\:self-start {
+    align-self: start;
+  }
+
+  .md\:self-end {
+    align-self: end;
+  }
+
+  .md\:self-center {
+    align-self: center;
+  }
+
+  .md\:self-stretch {
+    align-self: stretch;
+  }
+}
+
+@container (width >= 64rem) {
+  .lg\:hidden {
+    display: none !important;
+  }
+
+  .lg\:fixed {
+    position: fixed;
+  }
+
+  .lg\:sticky {
+    position: sticky;
+  }
+
+  .lg\:block {
+    display: block;
+  }
+
+  .lg\:inline-block {
+    display: inline-block;
+  }
+
+  .lg\:inline-flex {
+    display: inline-flex;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+
+  .lg\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .lg\:flex-column {
+    flex-direction: column;
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:flex-grow-equal > *,
+  .lg\:grow {
+    flex: 1;
+  }
+
+  .lg\:flex-grow-auto > * {
+    flex: auto;
+  }
+
+  .lg\:grid {
+    display: grid;
+  }
+
+  .lg\:equal-2-cols {
+    --cols: 2;
+  }
+
+  .lg\:equal-3-cols {
+    --cols: 3;
+  }
+
+  .lg\:equal-4-cols {
+    --cols: 4;
+  }
+
+  .lg\:equal-5-cols {
+    --cols: 5;
+  }
+
+  .lg\:equal-6-cols {
+    --cols: 6;
+  }
+
+  .lg\:col-1 {
+    --col: 1;
+  }
+
+  .lg\:col-2 {
+    --col: 2;
+  }
+
+  .lg\:col-3 {
+    --col: 3;
+  }
+
+  .lg\:col-4 {
+    --col: 4;
+  }
+
+  .lg\:col-5 {
+    --col: 5;
+  }
+
+  .lg\:col-6 {
+    --col: 6;
+  }
+
+  .lg\:col-span-1 {
+    --cspan: 1;
+  }
+
+  .lg\:col-span-2 {
+    --cspan: 2;
+  }
+
+  .lg\:col-span-3 {
+    --cspan: 3;
+  }
+
+  .lg\:col-span-4 {
+    --cspan: 4;
+  }
+
+  .lg\:col-span-5 {
+    --cspan: 5;
+  }
+
+  .lg\:col-span-6 {
+    --cspan: 6;
+  }
+
+  .lg\:row-1 {
+    --row: 1;
+  }
+
+  .lg\:row-2 {
+    --row: 2;
+  }
+
+  .lg\:row-3 {
+    --row: 3;
+  }
+
+  .lg\:row-4 {
+    --row: 4;
+  }
+
+  .lg\:row-5 {
+    --row: 5;
+  }
+
+  .lg\:row-6 {
+    --row: 6;
+  }
+
+  .lg\:row-span-1 {
+    --rspan: 1;
+  }
+
+  .lg\:row-span-2 {
+    --rspan: 2;
+  }
+
+  .lg\:row-span-3 {
+    --rspan: 3;
+  }
+
+  .lg\:row-span-4 {
+    --rspan: 4;
+  }
+
+  .lg\:row-span-5 {
+    --rspan: 5;
+  }
+
+  .lg\:row-span-6 {
+    --rspan: 6;
+  }
+
+  .lg\:justify-start {
+    justify-content: start;
+  }
+
+  .lg\:justify-end {
+    justify-content: end;
+  }
+
+  .lg\:justify-center {
+    justify-content: center;
+  }
+
+  .lg\:justify-around {
+    justify-content: space-around;
+  }
+
+  .lg\:justify-between {
+    justify-content: space-between;
+  }
+
+  .lg\:justify-stretch {
+    justify-content: stretch;
+  }
+
+  .lg\:justify-items-start {
+    justify-items: start;
+  }
+
+  .lg\:justify-items-end {
+    justify-items: end;
+  }
+
+  .lg\:justify-items-center {
+    justify-items: center;
+  }
+
+  .lg\:justify-items-stretch {
+    justify-items: stretch;
+  }
+
+  .lg\:justify-self-start {
+    justify-self: start;
+  }
+
+  .lg\:justify-self-end {
+    justify-self: end;
+  }
+
+  .lg\:justify-self-center {
+    justify-self: center;
+  }
+
+  .lg\:justify-self-stretch {
+    justify-self: stretch;
+  }
+
+  .lg\:items-start {
+    align-items: start;
+  }
+
+  .lg\:items-end {
+    align-items: end;
+  }
+
+  .lg\:items-center {
+    align-items: center;
+  }
+
+  .lg\:items-stretch {
+    align-items: stretch;
+  }
+
+  .lg\:items-baseline {
+    align-items: baseline;
+  }
+
+  .lg\:content-start {
+    align-content: start;
+  }
+
+  .lg\:content-end {
+    align-content: end;
+  }
+
+  .lg\:content-center {
+    align-content: center;
+  }
+
+  .lg\:content-around {
+    align-content: space-around;
+  }
+
+  .lg\:content-between {
+    align-content: space-between;
+  }
+
+  .lg\:content-stretch {
+    align-content: stretch;
+  }
+
+  .lg\:self-start {
+    align-self: start;
+  }
+
+  .lg\:self-end {
+    align-self: end;
+  }
+
+  .lg\:self-center {
+    align-self: center;
+  }
+
+  .lg\:self-stretch {
+    align-self: stretch;
+  }
+}
+
+/*
+Grid specials
+*/
+
+.auto-grid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--min, 16rem)), 1fr)
+  );
+}
+
+.midfield,
+.pile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  & > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.reel {
+  display: grid;
+  grid-auto-columns: var(--reel-size, var(--w-xs));
+  grid-auto-flow: column;
+  gap: var(--s-3);
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  padding-inline: var(--reel-gutter, 0);
+  scroll-padding-inline: var(--reel-gutter, 0);
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+  > * {
+    scroll-snap-align: var(--reel-snap, center);
+    scroll-snap-stop: var(--reel-stop, normal);
+  }
+}
+
+.reel-snap-start {
+  --reel-snap: start;
+}
+.reel-snap-end {
+  --reel-snap: end;
+}
+
+/* Force stop on each item (more “carousel-like”) */
+.reel-stop-always {
+  --reel-stop: always;
+}
+
+.content-grid {
+  --full: minmax(var(--w-content-gutter), 1fr);
+  --expand: minmax(0, var(--w-expand));
+  --pop: minmax(0, var(--w-content-gutter));
+  --content: min(var(--w-content), 100% - (var(--w-content-gutter) * 2));
+  --w-expand: calc(
+    ((var(--w-content-expand-max) - var(--w-content)) / 2) -
+      (var(--w-content-gutter))
+  );
+  display: grid;
+  grid-template-columns:
+    [full-start]
+    var(--full)
+    [expand-start]
+    var(--expand)
+    [popout-start]
+    var(--pop)
+    [content-start]
+    var(--content)
+    [content-end]
+    var(--pop)
+    [popout-end]
+    var(--expand)
+    [expand-end]
+    var(--full)
+    [full-end];
+  > * {
+    grid-column: content;
+  }
+}
+
+.popout {
+  grid-column: popout;
+}
+
+.expand {
+  grid-column: expand;
+}
+
+.full-bleed {
+  grid-column: full;
+}
+
+.content-grid > hr + * {
+  margin-top: 0;
+}
+
+/* 
+Flex and grid gaps
+(Not for use with `content-grid`)
+*/
+
+[class*="gap-"] {
+  gap: var(--gap, 1rem);
+}
+
+.gap-0 {
+  --gap: 0;
+}
+
+.gap-1 {
+  --gap: var(--s-1);
+}
+
+.gap-2 {
+  --gap: var(--s-2);
+}
+
+.gap-3 {
+  --gap: var(--s-3);
+}
+
+.gap-4 {
+  --gap: var(--s-4);
+}
+
+.gap-5 {
+  --gap: var(--s-5);
+}
+
+.gap-6 {
+  --gap: var(--s-6);
+}
+
+/*
+wraps (f.k.a. containers) and widths
+*/
+
+.w-xs,
+.w-sm,
+.w-md,
+.w-lg,
+.w-xl,
+.w-content {
+  --w-max: var(--w-xl);
+  width: min(100%, var(--w-max));
+}
+
+.wrap,
+[class*="wrap-"] {
+  --w-max: var(--w-xl);
+  width: min(100% - var(--s-6), var(--w-max));
+  margin-inline: auto;
+}
+
+.wrap-xs,
+.w-xs {
+  --w-max: var(--w-xs);
+}
+
+.wrap-sm,
+.w-sm {
+  --w-max: var(--w-sm);
+}
+
+.wrap-md,
+.w-md {
+  --w-max: var(--w-md);
+}
+
+.wrap-lg,
+.w-lg {
+  --w-max: var(--w-lg);
+}
+
+.w-xl {
+  --w-max: var(--w-xl);
+}
+
+.w-content {
+  --w-max: var(--w-content);
+}
+
+.w-auto {
+  min-width: auto;
+  width: auto;
+  max-width: auto;
+}
+
+.w-100\% {
+  width: 100%;
+}
+
+.w-100vw {
+  width: 100vw;
+}
+
+.w-max-100vw {
+  max-width: 100vw;
+}
+
+.w-fit-content {
+  width: fit-content;
+}
+
+.area-fill {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.h-100\% {
+  height: 100%;
+}
+
+.h-50dvh {
+  height: 50dvh;
+}
+
+.h-100dvh {
+  height: 100dvh;
+}
+
+.h-min-100dvh {
+  min-height: 100dvh;
+}
+
+.h-max-100dvh {
+  max-height: 100dvh;
+}
+
+[class*="square"] {
+  position: relative;
+  aspect-ratio: 1/1;
+  height: min(var(--square), var(--square));
+  width: min(var(--square), var(--square));
+}
+
+[class*="square"]:has(svg) {
+  display: inline-flex;
+  place-self: center;
+  svg {
+    height: var(--square);
+    width: var(--square);
+  }
+}
+
+.square-icon,
+.square-1 {
+  --square: var(--square-1);
+}
+
+.square-2 {
+  --square: var(--square-2);
+}
+
+.square-3 {
+  --square: var(--square-3);
+}
+
+.ratio-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-9x16 {
+  aspect-ratio: 9 / 16;
+}
+
+.ratio-21x9 {
+  aspect-ratio: 21 / 9;
+}
+
+.ratio-24x9 {
+  aspect-ratio: 24 / 9;
+}
+
+.ratio-1x1 {
+  aspect-ratio: 1 / 1;
+}
+
+.ratio-2x1 {
+  aspect-ratio: 2 / 1;
+}
+
+.ratio-1x2 {
+  aspect-ratio: 1 / 2;
+}
+
+.ratio-3x4 {
+  aspect-ratio: 3 / 4;
+}
+
+.ratio-4x3 {
+  aspect-ratio: 4 / 3;
+}

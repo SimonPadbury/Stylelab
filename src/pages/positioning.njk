@@ -1,0 +1,563 @@
+---
+title: "Positioning"
+description: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Layouts"
+lede: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes."
+---
+
+<h2>Block positioning</h2>
+
+<ul>
+  <li><code>relative</code>, <code>absolute</code>, <code>sticky</code>, <code>fixed</code> — all with <code>{sm, md, lg}:</code> width container tiers</li>
+  <li><code>top-0</code>, <code>right-0</code>, <code>bottom-0</code>, <code>left-0</code></li>
+  <li><code>place-center</code> — has <code>place-self: center</code></li>
+  <li><code>area-fill</code> — has <code>position:absolute; inset: 0; width: 100%; height:100%</code></li>
+  <li><code>z-0</code>,<code>z-1</code>,<code>z-2</code>, <code>z-3</code>, <code>z-4</code> — low z-indexes</li>
+  <li><code>z-1000</code>, <code>z-1001</code>, <code>z-1002</code>, <code>z-1003</code>, <code>z-1004</code> — high z-indexes</li>
+</ul>
+
+<p><strong>Note:</strong> <code>area-fill</code> can be used to make a image cover a whole area (“box”). Pair it with <a href="{{ baseUrl }}images-and-overlays/#image-contain-and-cover">img-cover</a> to make the image expand evenly so that it covers the whole area.</p>
+
+<p>Example:</p>
+
+<div class="w-sm mx-auto mb-4 b-thick ratio-4x3 relative">
+  <div class="absolute top-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>top-0</code></div>
+  <div class="absolute right-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>right-0</code></div>
+  <div class="absolute bottom-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>bottom-0</code></div>
+  <div class="absolute left-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>left-0</code></div>
+  <div class="absolute place-center"><code>place-center</code></div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-positioning"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-positioning').textContent = `
+<div class="w-sm mx-auto mb-4 b-thin ratio-4x3 relative">
+  <div class="absolute top-0 w-100% t-center"><code>top-0</code></div>
+  <div class="absolute right-0 h-100% flex items-center"><code>right-0</code></div>
+  <div class="absolute bottom-0 w-100% t-center"><code>bottom-0</code></div>
+  <div class="absolute left-0 h-100% flex items-center"><code>left-0</code></div>
+  <div class="absolute place-center"><code>place-center</code></div>
+</div>
+`;
+</script>
+
+<h2>Margin auto positioning</h2>
+
+<p>This is an older technique but still useful. Margins can be set using the <code>auto</code> keyword, which tells it to take up the available space within a parent element.</p>
+
+<p><em>X-axis centering</em> can be done using <code>mx-auto</code>. An <code>absolute</code> positioned emement inside of a <code>relative</code> parent, or a flexbox item or grid item, can be pushed in any dorection using an auto margin on its opposite side.</p>
+
+<h2>Universal justification and alignment</h2>
+
+<p>The <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_alignment">CSS box alignment module</a> can be used on both flexbox and grid, and so the designer only needs to learn one set of names and values. However, it is important to understand that their behavior is not exactly the same in box and grid. The following table explains the differences:</p>
+
+<div class="my-6 overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>With flexbox</th>
+        <th>With grid</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong class="t-nowrap">justify-content</strong></td>
+        <td>Distributes free space around or between <strong>flex items</strong> on the main axis</td>
+        <td>Distributes free space around or between <strong>grid tracks</strong> (columns) on the inline axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-content</strong></td>
+        <td>Distributes free space around or between <strong>flex items</strong> on the cross axis (only useful with wrapping)</td>
+        <td>Distributes free space around or between <strong>grid tracks</strong> (rows) on the block axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">justify-items</strong></td>
+        <td>Does nothing</td>
+        <td>Aligns items inside their grid areas on the inline axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-items</strong></td>
+        <td>Aligns items on the cross axis</td>
+        <td>Aligns items inside their grid areas on the block axis</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">justify-self</strong></td>
+        <td>Does nothing</td>
+        <td>Overrides <code>justify-items</code> for one item</td>
+      </tr>
+      <tr>
+        <td><strong class="t-nowrap">align-self</strong></td>
+        <td>Overrides <code>align-items</code> for one item</td>
+        <td>Overrides <code>align-items</code> for one item</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Stylelab has utilities for the most-used subset of values for these properties. It does not have classes for the <code>place-</code> shorthands except for <code>place-center</code>.</p>
+
+<p>Naming conventon:</p>
+
+<ul>
+  <li><code>justify-*</code> → justify-content</li>
+  <li><code>justify-items-*</code></li>
+  <li><code>justify-self-*</code> → Grid-focused</li>
+  <li><code>items-*</code> → align-items</li>
+  <li><code>content-*</code> → align-content</li>
+  <li><code>self-*</code> → align-self</li>
+</ul>
+
+<p>Utility classes:</p>
+
+<ul>
+  <li><strong>Justify content</strong>
+    <ul>
+      <li><code>justify-{start, center, end, around, between, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Justify items</strong> (grid focused)
+    <ul>
+      <li><code>justify-items-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Justify self</strong> (grid focused)
+    <ul>
+      <li><code>justify-self-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align items</strong>
+    <ul>
+      <li><code>items-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align content</strong>
+    <ul>
+      <li><code>content-{start, center, end, around, between, stretch}</code></li>
+    </ul>
+  </li>
+  <li><strong>Align self</strong>
+    <ul>
+      <li><code>self-{start, center, end, stretch}</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p>As with <code>flex</code> and <code>grid</code>, these justification and alignment utilities have container-query responsive width tiers for <code>sm:</code>, <code>md:</code>, and <code>lg:</code>.</p>
+
+<p>Example using <code>flex</code>, justification, alignment, and <code>sm:</code> container query:</p>
+
+<div class="demo-stage">
+  <header class="p-1 pl-2 flex flex-column sm:flex-row sm:items-center sm:justify-between bg-surface-raised">
+    <div>
+      <a class="py-1 flex items-center gap-1 t-bold t-underline-none t-brand" href="#/">
+        <span class="square-1 h4 r-pill bg-brand"></span>
+        <span class="t-lg t-nowrap">Your Brand</span>
+      </a>
+    </div>
+
+    <nav aria-label="Main">
+      <ul class="list-style-none cluster">
+        <li><a class="btn btn-simple flex-start" href="/about">About</a></li>
+        <li><a class="btn btn-simple flex-start" href="/blog">Blog</a></li>
+        <li><a class="btn btn-simple flex-start" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-menubar"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-menubar').textContent = `
+<header class="p-1 pl-2 flex flex-column sm:flex-row sm:items-center sm:justify-between bg-surface-raised">
+  <div>
+    <a class="py-1 flex items-center gap-1 t-bold t-underline-none t-brand" href="#/">
+      <span class="square-1 h4 r-pill bg-brand"></span>
+      <span class="t-lg t-nowrap">Your Brand</span>
+    </a>
+  </div>
+
+  <nav aria-label="Main">
+    <ul class="list-style-none cluster">
+      <li><a class="btn btn-simple flex-start" href="/about">About</a></li>
+      <li><a class="btn btn-simple flex-start" href="/blog">Blog</a></li>
+      <li><a class="btn btn-simple flex-start" href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+`;
+</script>
+
+<style>
+  :root {
+    --item-1: var(--brand);
+    --item-2: var(--accent);
+    --item-3: var(--info);
+    --item-4: var(--success);
+    --item-5: var(--warning);
+    --item-6: var(--danger);
+  }
+
+  .demo-label {
+    &+* {
+      border: var(--b-thin);
+      border-radius: var(--s-4);
+      padding: var(--s-2);
+      height: 5rem;
+    }
+
+    &+.tall {
+      height: 10rem !important;
+    }
+  }
+
+  .demo {
+    margin-top: var(--s-2);
+    border: var(--b-thin);
+    border-radius: var(--s-4);
+    padding: var(--s-2);
+    height: 5rem;
+
+    &.tall {
+      height: 10rem !important;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--s-2);
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: var(--s-1) var(--s-2);
+    color: light-dark(oklch(from var(--surface) var(--t100)), var(--surface) var(--t850)));
+    background-color: var(--item);
+  }
+
+  .item:nth-child(1) {
+    --item: var(--item-1);
+  }
+
+  .item:nth-child(2) {
+    --item: var(--item-2);
+  }
+
+  .item:nth-child(3) {
+    --item: var(--item-3);
+  }
+
+  .item:nth-child(4) {
+    --item: var(--item-4);
+  }
+
+  .item:nth-child(5) {
+    --item: var(--item-5);
+  }
+
+  .item:nth-child(6) {
+    --item: var(--item-6);
+  }
+
+  .flex-wrap .item {
+    width: 30%;
+  }
+</style>
+
+<h3>With flexbox</h3>
+
+<p>Flex containers use <code>flex</code>. <code>justify-*</code> controls the main axis, <code>items-*</code> controls the cross axis.</p>
+
+<h4>Justify content</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>flex justify-start</code>
+    <div class="demo flex justify-start gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-center</code>
+    <div class="demo flex justify-center gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-end</code>
+    <div class="demo flex justify-end gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex justify-between</code>
+    <div class="demo flex justify-between gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<p><strong>Note:</strong> <code>justify-stretch</code> does not work with <code>flex</code> — use <code>flex-grow-auto</code> or <code>flex-grow-equal</code> instead.</p>
+
+<h4>Align items</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>flex items-start</code>
+    <div class="demo tall flex items-start gap-1">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>flex items-center</code>
+    <div class="demo tall flex items-center gap-1 ">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.items-end</code>
+    <div class="demo tall flex items-end gap-1">
+      <div class="item">1</div>
+      <div class="item" style="height:3.5rem">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.items-stretch</code>
+    <div class="demo tall flex items-stretch gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align content <span class="t-muted">(requires wrapping)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <code>.content-start</code>
+    <div class="demo tall flex flex-wrap content-start gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-center</code>
+    <div class="demo tall flex flex-wrap content-center gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-end</code>
+    <div class="demo tall flex flex-wrap content-end gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+
+  <div>
+    <code>.content-between</code>
+    <div class="demo tall flex flex-wrap content-between gap-1">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align self <span class="t-muted">(individual override)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div>Container: <code>.items-start</code> + one <code>.self-center</code></div>
+    <div class="demo tall flex items-start gap-1">
+      <div class="item">1</div>
+      <div class="item self-center" style="height:2.8rem">2 (self-center)</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+
+  <div>
+    <div>Container: <code>.items-stretch</code> + one <code>.self-end</code></div>
+    <div class="demo tall flex items-stretch gap-1">
+      <div class="item">1</div>
+      <div class="item self-end" style="height:2.8rem">2 (self-end)</div>
+      <div class="item">3</div>
+    </div>
+  </div>
+</div>
+
+<h3>With grid</h3>
+
+<p>Grid containers use <code>display: grid</code>. <code>justify-*</code> and <code>content-*</code> distribute tracks, while <code>justify-items-*</code> and <code>items-*</code> align content inside cells.</p>
+
+<h4>Justify content <span class="t-muted">(distributes columns)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div><code>.justify-start</code></div>
+    <div class="demo tall grid justify-start gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-center</code></div>
+    <div class="demo tall grid justify-center gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-end</code></div>
+    <div class="demo tall grid justify-end gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.justify-between</code></div>
+    <div class="demo tall grid justify-between gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>
+
+<h4>Align content <span class="t-muted">(distributes rows)</span></h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div><code>.content-start</code></div>
+    <div class="demo tall grid content-start gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-center</code></div>
+    <div class="demo tall grid content-center gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-end</code></div>
+    <div class="demo tall grid content-end gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+
+  <div>
+    <div><code>.content-between</code></div>
+    <div class="demo tall grid content-between gap-1" style="grid-template-columns: repeat(3, 4.5rem); grid-auto-rows: 2.4rem;">
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>
+
+<h4>Justify self / align self</h4>
+
+<p>Examples:</p>
+
+<div class="grid sm:equal-2-cols gap-2">
+  <div>
+    <div>Mixed self overrides</div>
+    <div class="demo tall grid items-stretch justify-items-stretch gap-1" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+      <div class="item">1</div>
+      <div class="item self-center justify-self-center">2</div>
+      <div class="item">3</div>
+      <div class="item justify-self-end">4</div>
+      <div class="item">5</div>
+    </div>
+  </div>
+</div>

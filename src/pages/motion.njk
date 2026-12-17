@@ -1,0 +1,336 @@
+---
+title: "Motion"
+description: ""
+layout: "_includes/layout-with-sidebar.njk"
+category: "Components"
+lede: "CSS-only animations, lightweight and modern — no JavaScript required."
+---
+
+<style>
+  :root {
+    --t-gradient-top: light-dark(#5d5d5d, #fff) 30%;
+    --t-gradient-bottom: light-dark(#000, #a1a1a1);
+  }
+
+  .t-gradient {
+    background: linear-gradient(180deg,
+        var(--t-gradient-top),
+        var(--t-gradient-bottom));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+  }
+</style>
+
+<section id="hero" class="mb-7 ratio-21x9 midfield gap-6 t-center">
+  <div class="eyebrow animate-fade-up delay-1">A demonstration</div>
+
+  <div class="display">
+    <h1 class="t-bold t-gradient animate-clip-up delay-2">
+      Build beautiful experiences<br>that feel effortless
+    </h1>
+  </div>
+
+  <p class="w-md h5 t-balance animate-fade-up delay-3">
+    A clean, modern design system with thoughtful motion.
+    Perfect for marketing sites, product launches, and landing pages.
+  </p>
+
+  <div class="mt-3 cluster gap-3 animate-scale-in delay-4">
+    <a href="#" class="btn r-pill px-5 ui-brand">Get started free</a>
+    <a href="#" class="btn r-pill px-5">View documentation</a>
+  </div>
+</section>
+
+<p>Stylelab contains a small set of modern CSS, including the most common/popular on business and marketing websites. It may cover all you need, so that you don’t need to reach for an animation framework such as GSAP. They are performant, accessible, and respect <code>prefers-reduced-motion</code>.
+</p>
+
+<h2>Entrance reveals</h2>
+
+<p>Entrance animations are triggered on page-load — i.e. as soon as the element is rendered and the CSS is applied. We call them “entrance” animations because the visitor sees them straightaway, befor they have scrolled or done anything. Entrance animations should only be used at the top of a webpage, where it’s common for busoness and marketing websites to put a <strong>hero secton</strong>.</p>
+
+<p>Demo — you’ve already seen it above. (Scroll up and refresh the page to see it again.)</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="prose">
+    <p>Options:</p>
+    <ul>
+      <li><code>animate-fade-up</code> – moves up and fades in</li>
+      <li><code>animate-clip-up</code> — like a curtain reveal</li>
+      <li><code>animate-scale-in</code> — scales in (from smaller)</li>
+      <li><code>animate-blur-in</code> — unblurs in</li>
+    </ul>
+  </div>
+  <div class="prose">
+    <p>Delays for staggering:</p>
+    <ul>
+      <li><code>delay-1</code> — 0.3 sec</li>
+      <li><code>delay-2</code> — 0.6 sec</li>
+      <li><code>delay-3</code> — 0.9 sec</li>
+      <li><code>delay-4</code> — 1.2 sec</li>
+      <li><code>delay-5</code> — 1.5 sec</li>
+      <li><code>delay-6</code> — 1.8 sec</li>
+    </ul>
+  </div>
+</div>
+
+<p>Code below created of the demo above:</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-entrances"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-entrances').textContent = `
+<section id="hero" class="mb-7 ratio-21x9 midfield gap-6 t-center">
+
+  <div class="eyebrow animate-fade-up delay-1">A demonstration</div>
+
+  <div class="display">
+    <h1 class="t-bold t-gradient animate-clip-up delay-2">
+      Build beautiful experiences<br>that feel effortless
+    </h1>
+  </div>
+
+  <p class="w-md h5 t-balance animate-fade-up delay-3">
+    A clean, modern design system with thoughtful motion.
+    Perfect for marketing sites, product launches, and landing pages.
+  </p>
+
+  <div class="mt-3 cluster gap-3 animate-scale-in delay-4">
+    <a href="#" class="btn r-pill ui-brand">Get started free</a>
+    <a href="#" class="btn r-pill">View documentation</a>
+  </div>
+
+</section>
+`;
+</script>
+
+<p>(<code>blur-in</code> is not shown here — it works best on an image.</p>
+
+<p>Use one entrance animation utility per key HTML element. If you have more than one, add a deries of delays so that the animations are staggered. Don’t overdo it.</p>
+
+<h2>Hover effects</h2>
+
+<h3>Buttons</h3>
+
+<p>By now you’ve noticed that buttons slightly ride when your pointer hovers over them (and the button gets slightly smaller when you click it; but that’s not a hover animation).</p>
+
+<p class="my-6">
+  <button>Hover and click</button> — to see what happens
+</p>
+
+<p>Those animations are built into the button tags and <code>btn</code> class — no special utilities are required to get them.</p>
+
+<p>Stylelab has a few hover driven animations. You’ll want to pair these with e.g. <a href="{{ baseUrl }}panels/#panel-links">panel links</a> (so that the whole card is a “button”), or else they will behave like the are interactive but they aren’t — and that will be annoying. But these demos below are just do-nothing cards.</p>
+
+<h3>Hover cards</h3>
+
+<p>Hover over these cards to see them in action:</p>
+
+<div class="my-6 auto-grid gap-6">
+  <!-- Scale only -->
+  <div class="card stack hover-scale">
+    <p class="eyebrow t-sm">A demo</p>
+    <p class="h4 t-semibold">Hover-scale</p>
+    <p><code>hover-scale</code></p>
+    <p>Just increases in size.</p>
+  </div>
+
+  <!-- Scale and lift -->
+  <div class="card stack hover-scale-lift">
+    <p class="eyebrow t-sm">A demo</p>
+    <p class="h4 t-semibold">Hover-scale-lift</p>
+    <p><code>hover-scale-lift</code></p>
+    <p>Lifts up and increases in size, and adds a drop shadow.</p>
+  </div>
+</div>
+
+<h3>Image zoom</h3>
+
+<p>Sometimes you just want the image to scale up (within a clipped box) when hovered:</p>
+
+<div class="my-6 auto-grid gap-6">
+  <div class="w-md mx-auto">
+    <p class="mb-2">A <code>&lt;div&gt;</code> wrap with <code>hover-image-zoom</code>, around an image:</p>
+    <div class="hover-image-zoom">
+      <img src="https://picsum.photos/id/140/800/500" alt="">
+    </div>
+  </div>
+  <div class="w-md mx-auto">
+    <p class="mb-2">Same again, in a <a href="{{ baseUrl }}panels/#panel-links">panel-link</a> with some other stuff:</p>
+    <a class="r-4 panel-link hover-image-zoom pile" href="#/">
+      <img src="https://picsum.photos/id/140/800/500" alt="">
+      <div class="z-1 overlay-slope"></div>
+      <div class="z-2 self-end p-4 t-white w-100%">
+        <p class="h4 t-bold">Title of this piece</p>
+        <p>Some kind of description</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-image-zoom"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-image-zoom').textContent = `
+<a class="r-4 panel-link hover-image-zoom pile" href="#/">
+  <img src="" alt="">
+  <div class="z-1 overlay-slope"></div>
+  <div class="z-2 self-end p-4 t-white w-100%">
+    <p class="h4 t-bold">Title of this piece</p>
+    <p>Some kind of description</p>
+  </div>
+</a>
+`;
+</script>
+
+<h2>Scroll driven reveals</h2>
+
+<p>Scroll driven animations happen while the visitor scrolls, so that they happen when the element enter of leaves the viewport, or so that they increase while the whole page is scrolled down.</p>
+
+<p>Stylelab has several scroll-driven <strong>reveals</strong> — triggered to fade in, scale in, etc. when the user scrolls down the page (and reverse that motion if they scoll up).</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="prose">
+    <p>Options:</p>
+    <ul>
+      <li><code>scroll-fade-up</code> – moves up and fades in<br> (alias simply <code>reveal</code>)</li>
+      <li><code>scroll-fade-left</code> – moves left and fades in</li>
+      <li><code>scroll-fade-down</code> – moves down and fades in</li>
+      <li><code>scroll-fade-right</code> – moves right and fades in</li>
+      <li><code>scroll-fade-in</code> – simply fades in</li>
+      <li><code>scroll-scale-in</code> – zooms in (from smaller)</li>
+      <li><code>scroll-blur-in</code> – unblurs</li>
+      <li><code>scroll-</code> — like a curtain reveal</li>
+      <li><code>scroll-clip-up</code> — like a curtain reveal</li>
+    </ul>
+  </div>
+  <div class="prose">
+    <p>Delays for staggering:</p>
+    <ul>
+      <li><code>stagger-1</code></li>
+      <li><code>stagger-2</code></li>
+      <li><code>stagger-3</code></li>
+      <li><code>stagger-4</code></li>
+      <li><code>stagger-5</code></li>
+      <li><code>stagger-6</code></li>
+    </ul>
+  </div>
+</div>
+
+<p>The staggers stagger the animations by different amounts, making them enter the viewport later and complete their animation later (they are not on a timer, but are tied to the scroll).</p>
+
+<h3 class="reveal">Fade and rise on enter</h3>
+
+<p class="reveal stagger-1">The most useful pattern. Elements animate in as they enter the viewport. The examples below have staggered stagger-s.</p>
+
+<div class="mb-7 grid gap-3 sm:equal-2-cols md:equal-4-cols">
+  <article class="card reveal stagger-1">
+    <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+    <p class="h5">Card one</p>
+    <p class="t-sm t-muted">Uses <code>.stagger-1</code></p>
+  </article>
+  <article class="card reveal stagger-2">
+    <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+    <p class="h5">Card two</p>
+    <p class="t-sm t-muted">Staggered with <code>.stagger-2</code></p>
+  </article>
+  <article class="card reveal stagger-3">
+    <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
+    <p class="h5">Card three</p>
+    <p class="t-sm t-muted">Staggered with <code>.stagger-3</code></p>
+  </article>
+  <article class="card reveal stagger-4">
+    <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--warning), var(--danger));"></div>
+    <p class="h5">Card three</p>
+    <p class="t-sm t-muted">Staggered with <code>.stagger-4</code></p>
+  </article>
+</div>
+
+<h3 class="scroll-fade-right">Fade and slide from any side</h3>
+
+<p>Slightly less popular than the fade ups, are fades from other directions.</p>
+
+<p>You wouldn’t normally use them <em>en masse</em> like in this demo. Be more professional and use just one or two per section.</p>
+
+<div class="mb-7 grid sm:equal-2-cols md:equal-4-cols gap-3">
+  <div class="card scroll-fade-left">
+    <p class="h5">From the right</p>
+    <p class="t-sm"><code>.scroll-fade-left</code></p>
+    <p>Content slides in from the right edge as it enters the viewport.</p>
+  </div>
+  <div class="card scroll-fade-right">
+    <p class="h5">From the left</p>
+    <p class="t-sm"><code>.scroll-fade-right</code></p>
+    <p>Content slides in from the left edge as it enters the viewport.</p>
+  </div>
+  <div class="card scroll-fade-up">
+    <p class="h5">From below</p>
+    <p class="t-sm"><code>.scroll-fade-up</code></p>
+    <p>The classic rise effect — great for almost any block.</p>
+  </div>
+  <div class="card scroll-fade-down">
+    <p class="h5">From above</p>
+    <p class="t-sm"><code>.scroll-fade-down</code></p>
+    <p>Useful for elements that sit near the top of a section.</p>
+  </div>
+</div>
+
+<h3>Scale, blur, rotate &amp; clip</h3>
+
+<p>Each of these start transparent and fade in while doing their thing.</p>
+
+<p>Here. we. Go. Again.</p>
+
+<div class="mb-7 grid sm:equal-2-cols md:equal-4-cols gap-3">
+  <div class="card scroll-scale-in">
+    <p class="h5">Scale in</p>
+    <p class="t-sm mb-2"><code>.scroll-scale-in</code></p>
+    <p>Subtle scale from 92% → 100%. Excellent for feature cards and media.</p>
+  </div>
+  <div class="card scroll-blur-in">
+    <p class="h5">Blur in</p>
+    <p class="t-sm mb-2"><code>.scroll-blur-in</code></p>
+    <p>Starts blurred and becomes sharp. Beautiful for large images or quotes.</p>
+  </div>
+  <div class="card scroll-rotate-in">
+    <p class="h5">Rotate in</p>
+    <p class="t-sm mb-2"><code>.scroll-rotate-in</code></p>
+    <p>A gentle rotation + scale. Adds personality without being too flashy.</p>
+  </div>
+  <div class="card scroll-clip-up">
+    <p class="h5">Clip up</p>
+    <p class="t-sm mb-2"><code>.scroll-clip-up</code></p>
+    <p>Reveals with a wipe using <code>clip-path</code>.</p>
+  </div>
+</div>
+
+<h3>Parallax</h3>
+
+<p><em>Parallax</em> is where the foreground seems to be moving faster then the midground, which seems to be moving faster then the background. We’ve used the name for scroll driven animations that travel (slightly) faster than the scroller.</p>
+
+<div class="my-7 grid gap-3 md:equal-3-cols">
+  <div class="card stack">
+    <p class="h5">No parallax</p>
+    <p>Just normal, no scroll-driven parallax. Use this as a “background” layer.</p>
+  </div>
+  <div class="card stack parallax-slow">
+    <p class="h5">Slow parallax</p>
+    <p class="t-sm"><code>.parallax-slow</code></p>
+    <p>Use this as the “midground” layer.</p>
+  </div>
+  <div class="card stack parallax-fast">
+    <p class="h5">Fast parallax</p>
+    <p class="t-sm"><code>.parallax-fast</code></p>
+    <p>Use this as the “foreground” layer.</p>
+  </div>
+</div>
+
+<div class="h-100dvh midfield">
+  Just some extra space so you can see the parallax happen above.
+</div>

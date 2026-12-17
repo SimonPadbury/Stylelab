@@ -1,0 +1,146 @@
+.badge,
+.label,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--t-normal);
+  white-space: nowrap;
+  background-color: light-dark(
+    oklch(from var(--surface) var(--t200)),
+    oklch(from var(--surface) var(--t700))
+  );
+  color: var(--ink);
+  line-height: 1;
+}
+
+.badge {
+  padding: var(--s-1);
+  min-width: 1.5em;
+  min-height: 1.5em;
+  font-size: var(--t-sm);
+  line-height: 0.8;
+}
+
+.label {
+  padding: var(--s-1) var(--s-2);
+}
+
+.badge,
+.tag {
+  border-radius: var(--s-pill);
+  corner-shape: unset;
+  text-transform: uppercase;
+}
+
+.tag {
+  padding: var(--s-1) var(--s-3);
+  border: var(--b-thin);
+  gap: var(--s-1);
+  letter-spacing: var(--t-loose-1);
+}
+
+.card {
+  border: var(--b-thin);
+  border-radius: var(--s-4);
+  padding: var(--s-4);
+  background: var(--surface-raised);
+}
+
+.notice {
+  border-left: var(--b-thick);
+  border-left-color: var(--ink);
+  padding: var(--s-4);
+  background: light-dark(var(--surface-inset), var(--surface-raised));
+}
+
+.link-list {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  font-size: var(--fs-n1);
+  a {
+    color: var(--ink);
+    &:not(:hover) {
+      text-decoration: none;
+    }
+  }
+}
+
+/* UI colors -- colored backgrounds with #fff text */
+
+[class*="ui-"] {
+  color: #fff;
+  border-color: light-dark(
+    oklch(from var(--ui-color) var(--t550)),
+    oklch(from var(--ui-color) var(--t500))
+  );
+  background-color: light-dark(
+    oklch(from var(--ui-color) var(--t550)),
+    oklch(from var(--ui-color) var(--t500))
+  );
+}
+
+.ui-inverse {
+  color: light-dark(#fff, #000);
+  background-color: var(--ink-heading);
+}
+
+[class*="-soft"] {
+  border-color: light-dark(
+    oklch(from var(--ui-soft) var(--t400)),
+    oklch(from var(--ui-soft) var(--t650))
+  );
+  color: light-dark(
+    oklch(from var(--ui-soft) var(--t600)),
+    oklch(from var(--ui-soft) var(--t450))
+  );
+  background-color: light-dark(
+    oklch(from var(--ui-soft) var(--t150)),
+    oklch(from var(--ui-soft) var(--t900))
+  );
+}
+
+.ui-brand {
+  --ui-color: var(--brand);
+}
+.ui-brand-soft {
+  --ui-soft: var(--brand);
+}
+
+.ui-accent {
+  --ui-color: var(--accent);
+}
+.ui-accent-soft {
+  --ui-soft: var(--accent);
+}
+
+.ui-info {
+  --ui-color: var(--info);
+}
+.ui-info-soft {
+  --ui-soft: var(--info);
+}
+
+.ui-success {
+  --ui-color: var(--success);
+}
+.ui-success-soft {
+  --ui-soft: var(--success);
+}
+
+.ui-warning {
+  --ui-color: var(--warning);
+}
+.ui-warning-soft {
+  --ui-soft: var(--warning);
+}
+
+.ui-danger {
+  --ui-color: var(--danger);
+}
+.ui-danger-soft {
+  --ui-soft: var(--danger);
+}

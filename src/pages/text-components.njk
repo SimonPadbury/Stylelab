@@ -1,0 +1,140 @@
+---
+title: "Text Components"
+description: ""
+layout: "_includes/layout-with-sidebar.njk"
+category: "Typography"
+lede: "A few named pieces — plus example combinatons of utilities to create some common component patterns. Cards, badges, notices, tables, navigation, native popovers and dialogs. Restyle them the way you want."
+---
+
+<h2>Prose flow whitespace</h2>
+
+<p>The Stylelab reset removes margin and padding from block elements, so that you don’t have to fight it when creating components. But when you come to prose articles, you will your headings, paragraphs, etc. need some whitespace added back in. So, put <code>prose</code> on the artile wrap. You can also use it on any card or panel, as required.</p>
+
+<p>When you want prose spacing, wrap your artcle content in <code>.prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-prose"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-prose').textContent = `
+.prose > *:not(.eyebrow) + *:not(hr) {
+  margin-top: var(--s-prose, 1em);
+}
+
+.prose > :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) {
+  --s-prose: var(--s-2);
+}
+`;
+</script>
+
+<p>Stylelab’s <code>prose</code> does not add top margin to headings that have an <code>eyebrow</code> immediately above them. They also don’t change the top-margin that’s briot into horizontal rules, and they add a smaller amount or top margin between header pairs (e.g. an H3 that immediately follows an H2).</p>
+
+<h2>Eyebrow and lede</h2>
+
+<p>It is a common practice to put a few words of simple explanation before a heading, or to state in what topic or category is the article that follows, especially where the heading itself contains a “hook” to entice the visitor read on, or some slogan or jargon. This “above the heading” line is known as an <a href="https://vocab.design/eyebrow">eyebrow</a> (or sometimes <em>kicker</em> or <em>pretitle</em>).</p>
+
+<p>The Stylelab <code>eyebrow</code> makes some text muted, slightly looser, and uppercase. This is an example — change how you want.</p>
+
+<p>A <a href="https://en.wikipedia.org/wiki/Lead_paragraph">lede</a> (sometimes spelled <em>lead</em>) paragraph is an introductory or up-front summary that sometimes follows a heading. Its purpose can be to grab the reader’s attention, to tell them in a nut shell what this page is about, or the essential who-what-why-when-where-how of a journalistic article.</p>
+
+<p>The Stylelab <code>lede</code> makes some text muted and slightly larger than the main article text. This is an example — change how you want.</p>
+
+<article class="my-6 b-thin p-3 prose">
+  <p class="eyebrow">Eyebrow text</p>
+  <h1>This is the title</h1>
+  <p class="lede">A lede is a larger, introductory or summary opening paragraph.</p>
+  <p>This is the “body copy” or main article text ... .</p>
+</article>
+
+<h2>Blockquote and pullquote</h2>
+
+<p>HTML has a <code>&lt;blockquote&gt;</code> tag, but not a <em>pullquote</em> tag.</p>
+
+<blockquote>
+  <p>This is what a Stylelab blockquote looks like. Just a thick left border and some padding to make it stand out. You may add a paragraph tag inside if you wish.</p>
+  <cite>This is a blockquote <code>&lt;cite&gt;</code> citation.</cite>
+</blockquote>
+
+<p>Unlike a block quote, which cites an external source and is usually indented as formal quotation, a pullquote is internal — it reuses the writer’s own words as a feature. It is an important excerpt taken from the article’s own body text, repeated and enlarged, and maybe restyled.</p>
+
+<p>This is a stylelab <code>&lt;pullquote&gt;</code>:</p>
+
+<div class="pullquote">
+  <p>A pullquote is an important excerpt taken from the article’s own body text.</p>
+</div>
+
+<h2>Text columns</h2>
+
+<p>Wrap a portion of prose in an emement with utility class <code>t-columns</code> and you get a newspaper-like text column layout.</p>
+
+<div class="my-6 t-columns">
+  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis esse non, porro commodi fugiat molestias deserunt nisi sequi nulla voluptates ducimus tempora architecto placeat totam rerum ex consectetur illum eum vero! Officia in repudiandae pariatur nihil blanditiis ab quam, quibusdam sit, asperiores beatae laudantium porro adipisci eaque, excepturi quod perferendis. Eum atque dolores itaque praesentium? Necessitatibus, aliquid blanditiis hic voluptas facilis minima magni tempora. Quos, tempore nulla! Dignissimos, ratione sint, laudantium omnis dolorum quae nobis nihil, voluptatum quas laboriosam debitis quisquam aspernatur. Explicabo assumenda ipsa voluptatibus delectus ea odio necessitatibus, debitis dolores quaerat excepturi quas culpa aspernatur commodi atque, enim perspiciatis in porro magnam quam accusamus reiciendis laudantium illo! Alias est accusamus voluptatibus quasi doloribus! Deleniti amet neque odit nisi pariatur?</p>
+</div>
+
+<p>Use <code>t-columns-line</code> instead, and you get thin dividing lines.</p>
+
+<div class="my-6 t-columns-lined">
+  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis esse non, porro commodi fugiat molestias deserunt nisi sequi nulla voluptates ducimus tempora architecto placeat totam rerum ex consectetur illum eum vero! Officia in repudiandae pariatur nihil blanditiis ab quam, quibusdam sit, asperiores beatae laudantium porro adipisci eaque, excepturi quod perferendis. Eum atque dolores itaque praesentium? Necessitatibus, aliquid blanditiis hic voluptas facilis minima magni tempora. Quos, tempore nulla! Dignissimos, ratione sint, laudantium omnis dolorum quae nobis nihil, voluptatum quas laboriosam debitis quisquam aspernatur. Explicabo assumenda ipsa voluptatibus delectus ea odio necessitatibus, debitis dolores quaerat excepturi quas culpa aspernatur commodi atque, enim perspiciatis in porro magnam quam accusamus reiciendis laudantium illo! Alias est accusamus voluptatibus quasi doloribus! Deleniti amet neque odit nisi pariatur?</p>
+</div>
+
+<p>In both, <code>--column-gap</code> sets the gap, and <code>--column-width</code> sets the column ideal width (default is 16rem).</p>
+
+<h2>Reader, display, and promo text</h2>
+
+<p>Besides <code>t-lg</code>, <code>lede</code>, and matching heading size utilities <code>h1</code> though <code>h6</code>, Stylelab also has three responsive text wraps.</p>
+
+<p>Text wrapped in <code>reader</code>, <code>display</code>, or <code>promo</code>, starts as whatever its normal size is (so that it fits in a small container or on a phone screen) until <code>--fluid-min</code> and <code>progress()</code> ramps up to is larger value at <code>--fluid-max</code>.</p>
+
+<p>The fluid <code>clamp()</code> ramp uses a <code>cqi</code> unit. This means that the amount of available <em>width in the container</em> affects how large the text maxes out at. That container may be the <code>&lt;body&gt;</code> tag, or you can set another container-query context on an inner element using Stylelab’s <code>container</code> class.</p>
+
+<p>Some of the approx. max font-sizes (i.e. when there is enough width available) are as follows:</p>
+
+<table class="my-6 table">
+  <thead>
+    <th>Element</th>
+    <th>Phones font-size (in px)</th>
+    <th>Base font-size (in px)</th>
+    <th><code>reader</code><br> fluid font-size (in px)</th>
+    <th><code>display</code><br> fluid font-size (in px)</th>
+    <th><code>promo</code><br> fluid font-size (in px)</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Body, paragraph, list item, etc.</td>
+      <td>16px</td>
+      <td>16px</td>
+      <td>16px → 20px</td>
+      <td>19.2px → 25px</td>
+      <td>19.2px → 32px</td>
+    </tr>
+    <tr>
+      <td>Heading H1</td>
+      <td>32px</td>
+      <td>40px</td>
+      <td>(phones 32px)<br>40px → 50px</td>
+      <td>(phones 38.4px)<br>48px → 64px</td>
+      <td>(phones 38.4px)<br>48px → 80px</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="demo-stage">
+  <div>
+    <p class="h1 t-ink-heading">Normal h1 size</p>
+    <p>Normal paragraph text</p>
+  </div>
+  <div class="my-3 reader">
+    <p class="h1 t-ink-heading">Reader h1 size</p>
+    <p>Reader paragraph text</p>
+  </div>
+  <div class="display">
+    <p class="h1 t-ink-heading">Display h1 size</p>
+    <p>Display paragraph text</p>
+  </div>
+  <div class="promo">
+    <p class="h1 t-ink-heading">Promo h1 size</p>
+    <p>Promo paragraph text</p>
+  </div>
+</div>
