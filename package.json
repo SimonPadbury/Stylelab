@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.js",
-    "build:gh": "BASE_URL=/stylelab/ node build.js",
+    "build:gh": "BASE_URL=/Stylelab/ node build.js",
     "dev": "node dev.js",
     "clean": "rm -rf docs && mkdir -p docs"
   },
