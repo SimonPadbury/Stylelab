@@ -10,7 +10,7 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
 
 <p>Wrappers are used to set up specific sections of your layout, where you want a max-width, x-axis centering and side spacing (where the viewport width is narrower than the wrap max-width).</p>
 
-<p>The <code>wrap</code> class has a max-width of 100rem (1440px). Side spacing is only applied when the viewport width is narrower than this, by <code>--s-2</code> (default 1rem) right and left.</p>
+<p>The <code>wrap</code> class has a max-width of 90rem (1440px). Side spacing is only applied when the viewport width is narrower than this, by <code>--s-4</code> (default 1rem) right and left.</p>
 
 <p>If you want these widths but without the centering and spacing, use <code>w-*</code>. The <code>w-*</code> gives you 100% or max-width as specified, whichever can fit in the available container width.</p>
 
@@ -88,6 +88,12 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
   <li><code>square-2</code> — 3rem² (48px²)</li>
   <li><code>square-3</code> — 4.5rem² (72px²)</li>
 </ul>
+
+<div class="my-6 cluster">
+  <div class="b-thin square-1 bg-surface-raised"></div>
+  <div class="b-thin square-2 bg-surface-raised"></div>
+  <div class="b-thin square-3 bg-surface-raised"></div>
+</div>
 
 <p>Useful for icons, author photos, etc.</p>
 

@@ -10,13 +10,14 @@ input:not(
 ),
 select,
 textarea {
-  border: var(--b-thin);
-  border-radius: var(--s-1);
-  color: var(--ink);
   display: block;
   inline-size: 100%;
-  min-block-size: 3.25em;
+  min-block-size: 2.75em;
+  border: var(--b-thin);
+  border-radius: var(--s-1);
   padding: var(--s-cell);
+  color: var(--ink);
+  line-height: 1;
   background: var(--surface);
 }
 select {
@@ -29,8 +30,9 @@ select {
   background-size: 1em auto;
 }
 textarea {
-  min-block-size: 5lh;
+  min-block-size: 4.5lh;
   field-sizing: content;
+  line-height: 1.5;
 }
 
 [type="checkbox"],
@@ -46,11 +48,11 @@ textarea {
   inline-size: 100%;
 }
 [type="color"] {
-  block-size: 3.325rem;
+  block-size: 2.75rem;
   border: var(--b-thin);
-  border-radius: var(--s-2);
-  inline-size: 3.325rem;
-  padding: 0.325rem;
+  border-radius: var(--s-1);
+  inline-size: 2.75rem;
+  padding: 0.25rem;
 }
 
 label {

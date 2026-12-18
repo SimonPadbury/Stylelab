@@ -42,7 +42,7 @@ Motion | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Motion | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Motion | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Motion | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Motion | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Motion | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Motion | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Motion | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -318,7 +343,7 @@ Motion | Stylelab  </title>
             
 <style>
   :root {
-    --t-gradient-top: light-dark(#5d5d5d, #fff) 30%;
+    --t-gradient-top: light-dark(#626262, #fff) 30%;
     --t-gradient-bottom: light-dark(#000, #a1a1a1);
   }
 
@@ -332,7 +357,7 @@ Motion | Stylelab  </title>
   }
 </style>
 
-<section id="hero" class="mb-7 ratio-21x9 midfield gap-6 t-center">
+<section id="hero" class="mb-7 ratio-21x9 flex flex-column justify-center items-center gap-6 t-center">
   <div class="eyebrow animate-fade-up delay-1">A demonstration</div>
 
   <div class="display">
@@ -347,8 +372,8 @@ Motion | Stylelab  </title>
   </p>
 
   <div class="mt-3 cluster gap-3 animate-scale-in delay-4">
-    <a href="#" class="btn r-pill px-5 ui-brand">Get started free</a>
-    <a href="#" class="btn r-pill px-5">View documentation</a>
+    <a href="#/" class="btn r-pill px-5 ui-brand">Get started free</a>
+    <a href="#/" class="btn r-pill px-5">View documentation</a>
   </div>
 </section>
 
@@ -393,8 +418,7 @@ Motion | Stylelab  </title>
 
 <script>
   document.getElementById('code-entrances').textContent = `
-<section id="hero" class="mb-7 ratio-21x9 midfield gap-6 t-center">
-
+<section id="hero" class="mb-7 ratio-21x9 flex flex-column justify-center items-center gap-6 t-center">
   <div class="eyebrow animate-fade-up delay-1">A demonstration</div>
 
   <div class="display">
@@ -409,10 +433,9 @@ Motion | Stylelab  </title>
   </p>
 
   <div class="mt-3 cluster gap-3 animate-scale-in delay-4">
-    <a href="#" class="btn r-pill ui-brand">Get started free</a>
-    <a href="#" class="btn r-pill">View documentation</a>
+    <a href="#/" class="btn r-pill px-5 ui-brand">Get started free</a>
+    <a href="#/" class="btn r-pill px-5">View documentation</a>
   </div>
-
 </section>
 `;
 </script>
@@ -535,27 +558,27 @@ Motion | Stylelab  </title>
 
 <p>The staggers stagger the animations by different amounts, making them enter the viewport later and complete their animation later (they are not on a timer, but are tied to the scroll).</p>
 
-<h3 class="reveal">Fade and rise on enter</h3>
+<h3 class="scroll-fade-up">Fade and rise on enter</h3>
 
-<p class="reveal stagger-1">The most useful pattern. Elements animate in as they enter the viewport. The examples below have staggered stagger-s.</p>
+<p class="scroll-fade-up stagger-1">The most useful “reveal” pattern. Elements animate in as they enter the viewport. The examples below have staggered stagger-s.</p>
 
-<div class="mb-7 grid gap-3 sm:equal-2-cols md:equal-4-cols">
-  <article class="card reveal stagger-1">
+<div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
+  <article class="card scroll-fade-up stagger-1">
     <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
     <p class="h5">Card one</p>
     <p class="t-sm t-muted">Uses <code>.stagger-1</code></p>
   </article>
-  <article class="card reveal stagger-2">
+  <article class="card scroll-fade-up stagger-2">
     <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
     <p class="h5">Card two</p>
     <p class="t-sm t-muted">Staggered with <code>.stagger-2</code></p>
   </article>
-  <article class="card reveal stagger-3">
+  <article class="card scroll-fade-up stagger-3">
     <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
     <p class="h5">Card three</p>
     <p class="t-sm t-muted">Staggered with <code>.stagger-3</code></p>
   </article>
-  <article class="card reveal stagger-4">
+  <article class="card scroll-fade-up stagger-4">
     <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--warning), var(--danger));"></div>
     <p class="h5">Card three</p>
     <p class="t-sm t-muted">Staggered with <code>.stagger-4</code></p>
@@ -568,7 +591,7 @@ Motion | Stylelab  </title>
 
 <p>You wouldn’t normally use them <em>en masse</em> like in this demo. Be more professional and use just one or two per section.</p>
 
-<div class="mb-7 grid sm:equal-2-cols md:equal-4-cols gap-3">
+<div class="my-6 grid sm:equal-2-cols md:equal-4-cols gap-3">
   <div class="card scroll-fade-left">
     <p class="h5">From the right</p>
     <p class="t-sm"><code>.scroll-fade-left</code></p>
@@ -591,13 +614,13 @@ Motion | Stylelab  </title>
   </div>
 </div>
 
-<h3>Scale, blur, rotate &amp; clip</h3>
+<h3 class="scroll-scale-in">Scale, blur, rotate &amp; clip</h3>
 
 <p>Each of these start transparent and fade in while doing their thing.</p>
 
 <p>Here. we. Go. Again.</p>
 
-<div class="mb-7 grid sm:equal-2-cols md:equal-4-cols gap-3">
+<div class="my-6 grid sm:equal-2-cols md:equal-4-cols gap-3">
   <div class="card scroll-scale-in">
     <p class="h5">Scale in</p>
     <p class="t-sm mb-2"><code>.scroll-scale-in</code></p>
@@ -641,7 +664,7 @@ Motion | Stylelab  </title>
   </div>
 </div>
 
-<div class="h-100dvh midfield">
+<div class="h-50dvh midfield">
   Just some extra space so you can see the parallax happen above.
 </div>
           </div>
@@ -699,7 +722,6 @@ Motion | Stylelab  </title>
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  aria-current="page"  href="/stylelab/motion/">Motion</a></li>
@@ -837,6 +859,11 @@ Motion | Stylelab  </title>
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

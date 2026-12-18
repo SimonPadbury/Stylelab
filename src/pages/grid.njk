@@ -34,7 +34,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
       </div>
       <div class="col-2">
         <div class="ratio-4x3 relative">
-          <div class="area-fill" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="area-fill" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
         </div>
       </div>
     </div>
@@ -47,7 +47,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
       </div>
       <div class="col-1">
         <div class="ratio-4x3 relative">
-          <div class="area-fill" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="area-fill" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
         </div>
       </div>
     </div>
@@ -60,42 +60,42 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
     <div class="grid equal-2-cols sm:equal-3-cols gap-4">
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title</p>
           <p>Minima quis numquam veritatis quas consectetur officia culpa accusantium repellendus similique.</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Lorem ipsum</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title</p>
           <p>Lorem ipsum</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Assumenda expedita quos neque saepe tempore?</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Voluptatibus, vel laboriosam tempora obcaecati numquam fuga excepturi consequuntur.</p>
         </div>
@@ -121,7 +121,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <p>Grid wrap options:</p>
 
 <ul>
-  <li><code>grid</code>, <code>{sm, md, lg}:grid</code> — grid context (takes effect above one of the container tiers; below which there is only one column, and no gap).</li>
+  <li><code>grid</code>, <code>{sm|md|lg}:grid</code> — grid context (takes effect above one of the container tiers; below which there is only one column, and no gap).</li>
   <li><code>equal-{2|3|4|5|6}-cols</code>, <code>{sm, md, lg}:equal-{2|3|4|5|6}-cols</code> — modifier specifying up to 4 equal-width columns (above container tiers).<br><strong>Note:</strong> if you have a number of grid items more than the specified number of columns, the surplus will wrap onto a new row. This enables you to set up simple galleries.</li>
   <li><code>grid-rows-equal</code> — modifier for auto equalizing the width of columns and height of rows using <code>1fr</code>.</li>
   <li><code>grid-dense</code> — modifier for dense packing.</li>
@@ -131,10 +131,10 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <p>Grid item options:</p>
 
 <ul>
-  <li><code>col-{1,2,3,4}</code>, <code>{sm, md, lg}:col-{1,2,3,4}</code> — column positioning.<br><strong>Note:</strong> if you don’t use one of the <code>equal-*</code> classes on the wrap, then using the <code>col-*</code> classes on the grid items will give you auto-width columns.</li>
-  <li><code>col-span-{2|3|4|5|6}</code>, <code>{sm, md, lg}:col-span-{2|3|4|5|6}</code> — column spanning.</li>
-  <li><code>row-{1|2|3|4|5|6}</code>, <code>{sm, md, lg}:row-{1|2|3|4|5|6}</code> — column positioning.</li>
-  <li><code>row-span-{2|3|4|5|6}</code>, <code>{sm, md, lg}:row-span-{2|3|4|5|6}</code> — column spanning.</li>
+  <li><code>col-{1|2|3|4}</code>, <code>{sm|md|lg}:col-{1|2|3|4}</code> — column positioning.<br><strong>Note:</strong> if you don’t use one of the <code>equal-*</code> classes on the wrap, then using the <code>col-*</code> classes on the grid items will give you auto-width columns.</li>
+  <li><code>col-span-{2|3|4|5|6}</code>, <code>{sm|md|lg}:col-span-{2|3|4|5|6}</code> — column spanning.</li>
+  <li><code>row-{1|2|3|4|5|6}</code>, <code>{sm|md|lg}:row-{1|2|3|4|5|6}</code> — column positioning.</li>
+  <li><code>row-span-{2|3|4|5|6}</code>, <code>{sm|md|lg}:row-span-{2|3|4|5|6}</code> — column spanning.</li>
 </ul>
 
 <p>For grid item positioning, see <a href="{{ baseUrl}}positioning/#universal-justification-and-alignment">universal justification and alignment</a>.</p>
@@ -145,11 +145,11 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <div class="demo-stage">
   <div class="grid sm:equal-2-cols md:equal-4-cols gap-4">
-    <div class="p-2 bg-surface-raised">A</div>
-    <div class="md:col-span-3 p-2 bg-surface-raised">B</div>
-    <div class="sm:col-span-2 md:col-3 md:row-2 md:row-span-2 p-2 bg-surface-raised">C</div>
-    <div class="md:col-1 md:col-span-2 md:row-2 p-2 bg-surface-raised">D</div>
-    <div class="md:col-1 md:col-span-2 md:row-3 p-2 bg-surface-raised">E</div>
+    <div class="b-thin p-2 bg-surface-raised">A</div>
+    <div class="md:col-span-3 b-thin p-2 bg-surface-raised">B</div>
+    <div class="sm:col-span-2 md:col-3 md:row-2 md:row-span-2 b-thin p-2 bg-surface-raised">C</div>
+    <div class="md:col-1 md:col-span-2 md:row-2 b-thin p-2 bg-surface-raised">D</div>
+    <div class="md:col-1 md:col-span-2 md:row-3 b-thin p-2 bg-surface-raised">E</div>
   </div>
 </div>
 
@@ -174,22 +174,22 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <p>When you control the positioning and spanning of grid items, you can sometimes leave leave spaces of unoccupied cells. This is because CSS grid tries to place the next item in the next available cell — it does not automatically back-fill any empty cells that you have left.</p>
 
-<div class="my-4 grid gap-2 equal-4-cols">
-  <div class="card">Item 1</div>
-  <div class="col-1 col-span-2 card">2</div>
-  <div class="col-2 col-span-3 card">3</div>
-  <div class="col-4 card">4</div>
-  <div class="col-3 card">5</div>
+<div class="my-6 grid gap-2 equal-4-cols">
+  <div class="b-thin p-2 bg-surface-raised">Item 1</div>
+  <div class="col-1 col-span-2 b-thin p-2 bg-surface-raised">2</div>
+  <div class="col-2 col-span-3 b-thin p-2 bg-surface-raised">3</div>
+  <div class="col-4 b-thin p-2 bg-surface-raised">4</div>
+  <div class="col-3 b-thin p-2 bg-surface-raised">5</div>
 </div>
 
 <p>With the <code>grid-dense</code> modifier you can back-fill some or all of these unoccupied cells, by CSS grid reordering (rearranging) your grid items to fill in the spaces. Here’s the example above again, but with <code>grid grid-dense</code>:</p>
 
-<div class="my-4 grid gap-2 equal-4-cols grid-dense">
-  <div class="card">Item 1</div>
-  <div class="col-1 col-span-2 card">2</div>
-  <div class="col-2 col-span-3 card">3</div>
-  <div class="col-4 card">4</div>
-  <div class="col-3 card">5</div>
+<div class="my-6 grid gap-2 equal-4-cols grid-dense">
+  <div class="b-thin p-2 bg-surface-raised">Item 1</div>
+  <div class="col-1 col-span-2 b-thin p-2 bg-surface-raised">2</div>
+  <div class="col-2 col-span-3 b-thin p-2 bg-surface-raised">3</div>
+  <div class="col-4 b-thin p-2 bg-surface-raised">4</div>
+  <div class="col-3 b-thin p-2 bg-surface-raised">5</div>
 </div>
 
 <div class="code-block">
@@ -479,7 +479,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
   <div class="expand ratio-16x9 pile relative">
     <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1016/800/500" alt="">
     <div class="z-1 p-4 midfield">
-      <div class="w-content prose bg-black bg-filter bg-400">
+      <div class="w-content p-3 prose bg-black bg-filter-2 bg-400">
         <p class="h3 t-semibold t-white">This example text may or may not distort the 16×9 aspect ratio that has been given to this demo.</p>
         <p class="h3 t-semibold t-white">See what it does on a narrow viewport width (e.g. phone).</p>
       </div>
@@ -530,7 +530,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <div class="my-4 ratio-16x9 pile">
   <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
     <p class="t-lg t-white">Some text that tells you all about it.</p>
   </div>
@@ -545,7 +545,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
   document.getElementById('code-pile').textContent = `
 <div class="ratio-16x9 pile">
   <img class="absolute area-fill img-cover" src="" alt="">
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
     <p class="t-lg t-white">Some text that tells you all about it.</p>
   </div>
@@ -558,7 +558,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <div class="my-4 ratio-16x9 pile">
   <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
   <div class="overlay-vignette"></div>
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
     <p class="t-lg t-white">Some text that tells you all about it.</p>
   </div>
@@ -574,7 +574,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <div class="ratio-16x9 pile">
   <img class="absolute area-fill img-cover" src="" alt="">
   <div class="overlay-vignette"></div>
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter bg-300">
+  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
     <p class="t-lg t-white">Some text that tells you all about it.</p>
   </div>
@@ -590,12 +590,12 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <div class="demo-stage">
   <div class="reel">
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">1</div>
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">2</div>
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">3</div>
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">4</div>
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">5</div>
-    <div class="ratio-9x16 p-cell midfield bg-surface-raised">6</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">1</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">2</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">3</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">4</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">5</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">6</div>
   </div>
 </div>
 

@@ -78,6 +78,10 @@ lede: ""
   <div class="card ratio-4x3">4</div>
   <div class="card ratio-4x3">5</div>
   <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">7</div>
+  <div class="card ratio-4x3">8</div>
+  <div class="card ratio-4x3">9</div>
+  <div class="card ratio-4x3">10</div>
 </div>
 
 <p>Modifiers</p>
@@ -96,6 +100,11 @@ lede: ""
   <div class="card ratio-4x3">4</div>
   <div class="card ratio-4x3">5</div>
   <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">7</div>
+  <div class="card ratio-4x3">8</div>
+  <div class="card ratio-4x3">9</div>
+  <div class="card ratio-4x3">10</div>
 </div>
 
 <div class="code-block">
@@ -118,16 +127,33 @@ lede: ""
 
 <h2>Details</h2>
 
-<p>The simple HTML <code>&lt;details&gt;</code> disclosure element, with <code>&lt;summary&gt;</code> to enable setting the summary text.</p>
+<p>The native HTML <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details" target="_blank">details</a> disclosure element shows only a summary until it is clicked; then hidden content is revealed immediately below the summary. Click the summary again to hide it again.</p>
 
-<details>
-  <summary>Details summmary</summary>
+<h3>Native details</h3>
+
+<p>The native HTML <code>&lt;details&gt;</code> disclosure element, with <code>&lt;summary&gt;</code> to enable setting the summary text.</p>
+
+<details class="my-6">
+  <summary>Open details summmary</summary>
   Details content is generally hidden until opened.
 </details>
 
-<h3>Simple disclosure</h3>
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-native-details"></code></pre>
+</div>
 
-<p>Adding the Stylelab <code>details</code> component class styles it as follows:</p>
+<script>
+  document.getElementById('code-native-details').textContent = `<details>
+  <summary>Open details summmary</summary>
+  Details content is generally hidden until opened.
+</details>
+`;
+</script>
+
+<h3>Stylelab details</h3>
+
+<p>Adding the Stylelab <code>details</code> component class adds some minimal styling:</p>
 
 <details class="details">
   <summary>Details summmary</summary>
@@ -140,17 +166,18 @@ lede: ""
 </div>
 
 <script>
-  document.getElementById('code-details').textContent = `
-<details class="details">
+  document.getElementById('code-details').textContent = `<details class="details">
   <summary>Details summmary</summary>
   Details content is generally hidden until opened.
 </details>
 `;
 </script>
 
-<h3>Accordion</h3>
+<p>You can add more styling in your own design.</p>
 
-<p>If you have a series of Stylelab <code>details</code> together in the HTML, an owl selector will add a thin top border to all in the series following the first. And, by giving a series of <code>details</code> the same <code>name=*</code>, these will be grouped so that only one can be opened at a time. and adding the <code>open</code> attribute makes a details-set be open already on page load.</p>
+<h3>Chaining <code>&lt;details&gt;</code> to make an accordion</h3>
+
+<p>If you have a group of <code>&lt;details&gt;</code> elements that are next to each other in the HTML, Stylelab’s <code>details</code> class has an owl selector that adds a thin top border to all in the group except the first. Now, if you give the series of <code>details</code> the same <code>name="{name}"</code>, these will be interlinked so that only one can be opened at a time. And, you can add the <code>open</code> attribute to one details element so that it is already on page load.</p>
 
 <details class="details" name="faq" open>
   <summary>Question one</summary>
@@ -189,13 +216,13 @@ lede: ""
 
 <h2>Popovers</h2>
 
-<p>Stylelab has no specific styles for the new (since 2025) popover API.</p>
+<p>Stylelab has no specific styles for the new (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" target="_blank">popover</a> API.</p>
 
 <p>By default, the popover itself has been hidden (removed from the DOM) until it is opened. It can be dismissed by cricking the trigger button again, or clicking outside the popover, or by the ESC key.</p>
 
-<p>Some <em>user agent stylesheet</em> styles for popovers has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style popovers the way you like, e.g. using Stylelab <a href="{{ baseUrl}}decoration/">decoration</a> utility classes.</p>
+<p>Some <em>user agent stylesheet</em> styles for popovers has been <em>unset</em> in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a popover the way you like, e.g. using Stylelab decoration utility classes.</p>
 
-<h3>Dropdown menu</h3>
+<h3>Popover dropdown menu</h3>
 
 <style>
   #popover_1 {
@@ -211,7 +238,7 @@ lede: ""
   }
 </style>
 
-<button id="popover_1" popovertarget="popover_1_menu">Open popover</button>
+<button id="popover_1" popovertarget="popover_1_menu" class="mt-6 mb-4">Open dropdown menu</button>
 
 <ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover_1">
   <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 1</a></li>
@@ -270,138 +297,25 @@ lede: ""
 `;
 </script>
 
-<h3>Megamenu</h3>
-
-<p>Megamenus take a bit more work, but they follow the same principles.</p>
-
-{#<style>
-  #popover_products {
-    anchor-name: --popover_products;
-  }
-
-  #popover_products_menu {
-    position-anchor: --popover_products;
-    top: anchor(--popover_products bottom);
-  }
-
-  #popover_services {
-    anchor-name: --popover_services;
-  }
-
-  #popover_services_menu {
-    position-anchor: --popover_services;
-    top: anchor(--popover_services bottom);
-  }
-
-  .mega-panel-outer {
-    border: 0;
-    overflow: visible;
-    /* Accommodates the drop-shadow */
-    background: transparent;
-    transform:
-      translate(calc(var(--s-2) * -1), var(--s-1));
-  }
-</style>
-
-<div class="p-1 pl-2 flex flex-column sm:flex-row sm:flex-middle sm:flex-space-between gap-2 bg-surface-raised">
-  <div>
-    <a class="py-1 flex flex-middle gap-1 t-bold t-underline-none t-brand" href="#/">
-      <span class="square-1 h4 r-pill bg-brand"></span>
-      <span class="t-lg t-nowrap">Your Brand</span>
-    </a>
-  </div>
-
-  <nav class="flex flex-wrap gap-1" aria-label="Main">
-    <button id="popover_products" class="btn-simple r-0 px-1" popovertarget="popover_products_menu">Products <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon">
-        <path d="m6 9 6 6 6-6" />
-      </svg></button>
-
-    <div id="popover_products_menu" popover class="mega-panel-outer wrap-md" aria-labelledby="popover_products">
-      <div class="b-thin rounded bs-2 bg-surface-raised overflow-clip">
-        <div class="grid md:equal-4-cols">
-          <div class="p-2 bg-surface-inset">
-            <p class="h4 mb-2 t-bold t-muted">Our Products</p>
-            <ul class="stack list-style-none links-underline-hover-only">
-              <li><a href="#/">Featured products</a></li>
-              <li><a href="#/">All products</a></li>
-            </ul>
-          </div>
-          <div class="md:col-span-3 p-2 grid sm:equal-3-cols gap-2 ">
-            <a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
-              <div class="panel-name t-bold">Product category 1</div>
-            </a>
-            <a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
-              <div class="panel-name t-bold">Product category 2</div>
-            </a><a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
-              <div class="panel-name t-bold">Product category 3</div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <button id="popover_services" class="btn-simple r-0 px-1" popovertarget="popover_services_menu">Services<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon">
-        <path d="m6 9 6 6 6-6" />
-      </svg></button>
-
-    <div id="popover_services_menu" popover class="mega-panel-outer wrap-md" aria-labelledby="popover_services">
-      <div class="b-thin rounded bs-2 bg-surface-raised overflow-clip">
-        <div class="grid md:equal-4-cols">
-          <div class="p-2 bg-surface-inset">
-            <p class="h4 mb-2 t-bold t-muted">Our Services</p>
-            <ul class="stack list-style-none links-underline-hover-only">
-              <li><a href="#/">Featured services</a></li>
-              <li><a href="#/">All services</a></li>
-            </ul>
-          </div>
-          <div class="md:col-span-3 p-2 grid sm:equal-3-cols gap-2 ">
-            <a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
-              <div class="panel-name t-bold">Service category 1</div>
-            </a>
-            <a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
-              <div class="panel-name t-bold">Service sategory 2</div>
-            </a><a class="card panel-link t-underline-hover-only" href="#/">
-              <div class="mb-1 ratio-4x3" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
-              <div class="panel-name t-bold">Service category 3</div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <a class="btn btn-simple r-0 px-1" href="#/">About</a>
-    <a class="btn btn-simple r-0 px-1" href="#/">Contact</a>
-  </nav>
-</div>
-
-<div class="flex flex-wrap flex-space between gap-2">
-  <div></div>
-  <div>
-  </div>
-</div>#}
-
 <h2>Dialogs</h2>
 
-<p>Using the modern CSS (since 2025) popover API.</p>
+<p>Using the modern CSS (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank">dialog</a> API.</p>
 
-<p>Some <em>user agent stylesheet</em> styles for dialog has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style dialogs the way you like, e.g. using Stylelab <a href="{{ baseUrl}}decoration/">decoration</a> utility classes.</p>
+<p>The <code>&lt;dialog&gt;</code> is <em>modal</em>, i.e. it prevents interaction with the rest of the page until it is closed or completed. Modal dialogs are commonly used for confirmations, forms, or focused messages.</p>
+
+<h3>Native dialog</h3>
+
+<p>Some <em>user agent stylesheet</em> styles for dialog have been <em>unset</em> in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a <code>&lt;dialog&gt;</code> the way you like, e.g. using Stylelab layout and decoration classes.</p>
 
 <p>For the dialog panel itself, simply use a few utility classes to accomplish what you want.</p>
 
-<p>Clicking the backdrop does not dismiss the dialog. And the trigger button will have been covered by the backdrop, so you can’t dismiss it that way. So, unless you add a close button in the dialog, the only way it can be dismissed is by the ESC key.</p>
+<p class="notice ui-info-soft">These docs dialog examples also include a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
 
-<h3>Modal dialog</h3>
-
-<button type="button" command="show-modal" commandfor="my-dialog">
-  Open dialog
+<button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4">
+  Open native dialog
 </button>
 
-<dialog id="my-dialog" class="w-sm m-auto bs-3 card prose">
+<dialog id="my-dialog" class="w-sm m-auto bs-2 card prose">
   <p class="h3">A native dialog</p>
   <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
   <button command="close" commandfor="my-dialog">
@@ -409,16 +323,9 @@ lede: ""
   </button>
 </dialog>
 
-<script>
-  const dialog = document.querySelector('dialog');
+<p>In this example, <code>w-sm m-auto</code> sets the small width and uses margin auto centering and middling to locate the dialog box. <code>bs-2 card</code> adds a box shadow and a card’s thin border, rounded corners, padding and raised surface background. <code>prose</code> simply adds whitespace between the elements within.</p>
 
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      e.preventDefault();   // try to keep fullscreen in Safari
-      dialog.close();       // still close the dialog
-    }
-  });
-</script>
+<p>The native <code>&lt;dialog&gt;</code> itself (not Stylelab) supplies its <em>backdrop</em> — that’s the almost-transparent slightly darkened layer that appears in front of the webpage (with the dialog box in front of that).</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -428,7 +335,7 @@ lede: ""
 <script>
   document.getElementById('code-dialog').textContent = `
 <button type="button" command="show-modal" commandfor="my-dialog">
-  Open dialog
+  Open native dialog
 </button>
 
 <dialog id="my-dialog" class="m-auto bs-3 card prose">
@@ -441,7 +348,57 @@ lede: ""
 `;
 </script>
 
-<p>This example above also includes a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
+<p>With <code>&lt;dialog&gt;</code> you get all of a dialog box’s functionality without needing JavaScript to show and hide it, or enable accessability. Modal functionality is built in: i.e. users can do nothing more on the webpage (except scroll it), until they dismiss the dialog box.</p>
+
+<p>However, adding the width and positioning styles above has just overridden the native HTML dialog’s way of hiding the unopened dialog off-viewport. So, the only styling for dialogs built into Stylelab at this point is setting zero opacity for the closed dialog, and full opavity for the open dialog.</p>
+
+<h3>Stylelab dialog</h3>
+
+<p>Here’s a copy of the dialog above, but with Stylelab’s <code>dialog</code> class added</p>
+
+<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+  Stylelab dialog
+</button>
+
+<dialog id="my-dialog-2" class="dialog w-sm m-auto bs-2 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog-2">
+    Cancel
+  </button>
+</dialog>
+
+<script>
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault(); // try to keep fullscreen in Safari
+        dialog.close(); // still close the dialog
+      }
+    });
+  });
+</script>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-dialog-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-dialog-2').textContent = `
+<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+  Stylelab dialog
+</button>
+
+<dialog id="my-dialog-2" class="dialog w-sm m-auto bs-2 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog-2">
+    Cancel
+  </button>
+</dialog>
+`;
+</script>
 
 <h3>Side drawer</h3>
 

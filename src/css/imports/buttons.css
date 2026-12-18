@@ -27,6 +27,10 @@ button {
     transform: scale(0.99, 0.96);
     box-shadow: none;
   }
+  &:disabled {
+    opacity: 55%;
+    cursor: not-allowed;
+  }
 }
 
 [type="file"]::file-selector-button {
@@ -38,6 +42,10 @@ button {
   min-width: 2em;
   min-height: 2em;
   padding: var(--s-1);
+}
+
+.btn-lg {
+  padding: var(--s-4) var(--s-6);
 }
 
 .btn-simple {

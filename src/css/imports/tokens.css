@@ -19,9 +19,9 @@
   --h-lh: calc(1em + 0.5rem);
 
   --t-lh: 1.5;
-  --t-loose-1: 0.05ch;
-  --t-loose-2: 0.125ch;
-  --t-loose-3: 0.2ch;
+  --t-loose-1: 0.08ch;
+  --t-loose-2: 0.16ch;
+  --t-loose-3: 0.24ch;
   --t-tight: -0.05ch;
 
   --t-thin: 200;
@@ -90,7 +90,7 @@
   Bring in your own theme colors
   ==============================
   */
-  --th-surface: #fafafa; /* try warm #f9fafb, cool #f5f8ff, or #ffffff if required  */
+  --th-surface: #fbfbfb; /* neutral pale gray; try warm #f9fafb, cool #f5f8ff, or pure white #ffffff if required  */
   --th-ink: #201a10;
   --th-brand: #32527b;
   --th-accent: #3ab0a2;
@@ -119,7 +119,7 @@
     oklch(from var(--th-surface) var(--t950))
   );
   --surface-inset: light-dark(
-    color-mix(in srgb, var(--th-surface), black 4%),
+    color-mix(in srgb, var(--th-surface), black 2%),
     black
   );
   --surface-raised: light-dark(
@@ -140,7 +140,6 @@
     oklch(from var(--th-ink) var(--t300)),
     oklch(from var(--th-ink) var(--t700))
   );
-
   --muted: var(--ink-soft);
 
   /* Tones (combining lightness and saturation) */

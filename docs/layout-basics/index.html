@@ -42,7 +42,7 @@ Layout basics | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Layout basics | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Layout basics | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Layout basics | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Layout basics | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Layout basics | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Layout basics | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Layout basics | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -320,7 +345,7 @@ Layout basics | Stylelab  </title>
 
 <p>Wrappers are used to set up specific sections of your layout, where you want a max-width, x-axis centering and side spacing (where the viewport width is narrower than the wrap max-width).</p>
 
-<p>The <code>wrap</code> class has a max-width of 100rem (1440px). Side spacing is only applied when the viewport width is narrower than this, by <code>--s-2</code> (default 1rem) right and left.</p>
+<p>The <code>wrap</code> class has a max-width of 90rem (1440px). Side spacing is only applied when the viewport width is narrower than this, by <code>--s-4</code> (default 1rem) right and left.</p>
 
 <p>If you want these widths but without the centering and spacing, use <code>w-*</code>. The <code>w-*</code> gives you 100% or max-width as specified, whichever can fit in the available container width.</p>
 
@@ -399,6 +424,12 @@ Layout basics | Stylelab  </title>
   <li><code>square-3</code> — 4.5rem² (72px²)</li>
 </ul>
 
+<div class="my-6 cluster">
+  <div class="b-thin square-1 bg-surface-raised"></div>
+  <div class="b-thin square-2 bg-surface-raised"></div>
+  <div class="b-thin square-3 bg-surface-raised"></div>
+</div>
+
 <p>Useful for icons, author photos, etc.</p>
 
 <p><code>square-*</code> dimensions are set in ems, so they can be paired with font sizes for even more square sizes than you see here.</p>
@@ -476,7 +507,6 @@ Layout basics | Stylelab  </title>
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  href="/stylelab/motion/">Motion</a></li>
@@ -614,6 +644,11 @@ Layout basics | Stylelab  </title>
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

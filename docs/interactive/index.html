@@ -42,7 +42,7 @@ Interactive components | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Interactive components | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Interactive components | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Interactive components | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Interactive components | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Interactive components | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Interactive components | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Interactive components | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -388,6 +413,10 @@ Interactive components | Stylelab  </title>
   <div class="card ratio-4x3">4</div>
   <div class="card ratio-4x3">5</div>
   <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">7</div>
+  <div class="card ratio-4x3">8</div>
+  <div class="card ratio-4x3">9</div>
+  <div class="card ratio-4x3">10</div>
 </div>
 
 <p>Modifiers</p>
@@ -406,6 +435,11 @@ Interactive components | Stylelab  </title>
   <div class="card ratio-4x3">4</div>
   <div class="card ratio-4x3">5</div>
   <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">6</div>
+  <div class="card ratio-4x3">7</div>
+  <div class="card ratio-4x3">8</div>
+  <div class="card ratio-4x3">9</div>
+  <div class="card ratio-4x3">10</div>
 </div>
 
 <div class="code-block">
@@ -428,16 +462,33 @@ Interactive components | Stylelab  </title>
 
 <h2>Details</h2>
 
-<p>The simple HTML <code>&lt;details&gt;</code> disclosure element, with <code>&lt;summary&gt;</code> to enable setting the summary text.</p>
+<p>The native HTML <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details" target="_blank">details</a> disclosure element shows only a summary until it is clicked; then hidden content is revealed immediately below the summary. Click the summary again to hide it again.</p>
 
-<details>
-  <summary>Details summmary</summary>
+<h3>Native details</h3>
+
+<p>The native HTML <code>&lt;details&gt;</code> disclosure element, with <code>&lt;summary&gt;</code> to enable setting the summary text.</p>
+
+<details class="my-6">
+  <summary>Open details summmary</summary>
   Details content is generally hidden until opened.
 </details>
 
-<h3>Simple disclosure</h3>
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-native-details"></code></pre>
+</div>
 
-<p>Adding the Stylelab <code>details</code> component class styles it as follows:</p>
+<script>
+  document.getElementById('code-native-details').textContent = `<details>
+  <summary>Open details summmary</summary>
+  Details content is generally hidden until opened.
+</details>
+`;
+</script>
+
+<h3>Stylelab details</h3>
+
+<p>Adding the Stylelab <code>details</code> component class adds some minimal styling:</p>
 
 <details class="details">
   <summary>Details summmary</summary>
@@ -450,17 +501,18 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-details').textContent = `
-<details class="details">
+  document.getElementById('code-details').textContent = `<details class="details">
   <summary>Details summmary</summary>
   Details content is generally hidden until opened.
 </details>
 `;
 </script>
 
-<h3>Accordion</h3>
+<p>You can add more styling in your own design.</p>
 
-<p>If you have a series of Stylelab <code>details</code> together in the HTML, an owl selector will add a thin top border to all in the series following the first. And, by giving a series of <code>details</code> the same <code>name=*</code>, these will be grouped so that only one can be opened at a time. and adding the <code>open</code> attribute makes a details-set be open already on page load.</p>
+<h3>Chaining <code>&lt;details&gt;</code> to make an accordion</h3>
+
+<p>If you have a group of <code>&lt;details&gt;</code> elements that are next to each other in the HTML, Stylelab’s <code>details</code> class has an owl selector that adds a thin top border to all in the group except the first. Now, if you give the series of <code>details</code> the same <code>name="{name}"</code>, these will be interlinked so that only one can be opened at a time. And, you can add the <code>open</code> attribute to one details element so that it is already on page load.</p>
 
 <details class="details" name="faq" open>
   <summary>Question one</summary>
@@ -499,13 +551,13 @@ Interactive components | Stylelab  </title>
 
 <h2>Popovers</h2>
 
-<p>Stylelab has no specific styles for the new (since 2025) popover API.</p>
+<p>Stylelab has no specific styles for the new (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" target="_blank">popover</a> API.</p>
 
 <p>By default, the popover itself has been hidden (removed from the DOM) until it is opened. It can be dismissed by cricking the trigger button again, or clicking outside the popover, or by the ESC key.</p>
 
-<p>Some <em>user agent stylesheet</em> styles for popovers has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style popovers the way you like, e.g. using Stylelab <a href="/stylelab/decoration/">decoration</a> utility classes.</p>
+<p>Some <em>user agent stylesheet</em> styles for popovers has been <em>unset</em> in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a popover the way you like, e.g. using Stylelab decoration utility classes.</p>
 
-<h3>Dropdown menu</h3>
+<h3>Popover dropdown menu</h3>
 
 <style>
   #popover_1 {
@@ -521,7 +573,7 @@ Interactive components | Stylelab  </title>
   }
 </style>
 
-<button id="popover_1" popovertarget="popover_1_menu">Open popover</button>
+<button id="popover_1" popovertarget="popover_1_menu" class="mt-6 mb-4">Open dropdown menu</button>
 
 <ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover_1">
   <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 1</a></li>
@@ -580,29 +632,25 @@ Interactive components | Stylelab  </title>
 `;
 </script>
 
-<h3>Megamenu</h3>
-
-<p>Megamenus take a bit more work, but they follow the same principles.</p>
-
-
-
 <h2>Dialogs</h2>
 
-<p>Using the modern CSS (since 2025) popover API.</p>
+<p>Using the modern CSS (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank">dialog</a> API.</p>
 
-<p>Some <em>user agent stylesheet</em> styles for dialog has been <code>unset</code>come in Stylelab, so that they don’t get in your way. You get to style dialogs the way you like, e.g. using Stylelab <a href="/stylelab/decoration/">decoration</a> utility classes.</p>
+<p>The <code>&lt;dialog&gt;</code> is <em>modal</em>, i.e. it prevents interaction with the rest of the page until it is closed or completed. Modal dialogs are commonly used for confirmations, forms, or focused messages.</p>
+
+<h3>Native dialog</h3>
+
+<p>Some <em>user agent stylesheet</em> styles for dialog have been <em>unset</em> in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a <code>&lt;dialog&gt;</code> the way you like, e.g. using Stylelab layout and decoration classes.</p>
 
 <p>For the dialog panel itself, simply use a few utility classes to accomplish what you want.</p>
 
-<p>Clicking the backdrop does not dismiss the dialog. And the trigger button will have been covered by the backdrop, so you can’t dismiss it that way. So, unless you add a close button in the dialog, the only way it can be dismissed is by the ESC key.</p>
+<p class="notice ui-info-soft">These docs dialog examples also include a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
 
-<h3>Modal dialog</h3>
-
-<button type="button" command="show-modal" commandfor="my-dialog">
-  Open dialog
+<button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4">
+  Open native dialog
 </button>
 
-<dialog id="my-dialog" class="w-sm m-auto bs-3 card prose">
+<dialog id="my-dialog" class="w-sm m-auto bs-2 card prose">
   <p class="h3">A native dialog</p>
   <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
   <button command="close" commandfor="my-dialog">
@@ -610,16 +658,9 @@ Interactive components | Stylelab  </title>
   </button>
 </dialog>
 
-<script>
-  const dialog = document.querySelector('dialog');
+<p>In this example, <code>w-sm m-auto</code> sets the small width and uses margin auto centering and middling to locate the dialog box. <code>bs-2 card</code> adds a box shadow and a card’s thin border, rounded corners, padding and raised surface background. <code>prose</code> simply adds whitespace between the elements within.</p>
 
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      e.preventDefault();   // try to keep fullscreen in Safari
-      dialog.close();       // still close the dialog
-    }
-  });
-</script>
+<p>The native <code>&lt;dialog&gt;</code> itself (not Stylelab) supplies its <em>backdrop</em> — that’s the almost-transparent slightly darkened layer that appears in front of the webpage (with the dialog box in front of that).</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -629,7 +670,7 @@ Interactive components | Stylelab  </title>
 <script>
   document.getElementById('code-dialog').textContent = `
 <button type="button" command="show-modal" commandfor="my-dialog">
-  Open dialog
+  Open native dialog
 </button>
 
 <dialog id="my-dialog" class="m-auto bs-3 card prose">
@@ -642,7 +683,57 @@ Interactive components | Stylelab  </title>
 `;
 </script>
 
-<p>This example above also includes a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
+<p>With <code>&lt;dialog&gt;</code> you get all of a dialog box’s functionality without needing JavaScript to show and hide it, or enable accessability. Modal functionality is built in: i.e. users can do nothing more on the webpage (except scroll it), until they dismiss the dialog box.</p>
+
+<p>However, adding the width and positioning styles above has just overridden the native HTML dialog’s way of hiding the unopened dialog off-viewport. So, the only styling for dialogs built into Stylelab at this point is setting zero opacity for the closed dialog, and full opavity for the open dialog.</p>
+
+<h3>Stylelab dialog</h3>
+
+<p>Here’s a copy of the dialog above, but with Stylelab’s <code>dialog</code> class added</p>
+
+<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+  Stylelab dialog
+</button>
+
+<dialog id="my-dialog-2" class="dialog w-sm m-auto bs-2 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog-2">
+    Cancel
+  </button>
+</dialog>
+
+<script>
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault(); // try to keep fullscreen in Safari
+        dialog.close(); // still close the dialog
+      }
+    });
+  });
+</script>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-dialog-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-dialog-2').textContent = `
+<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+  Stylelab dialog
+</button>
+
+<dialog id="my-dialog-2" class="dialog w-sm m-auto bs-2 card prose">
+  <p class="h3">A native dialog</p>
+  <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
+  <button command="close" commandfor="my-dialog-2">
+    Cancel
+  </button>
+</dialog>
+`;
+</script>
 
 <h3>Side drawer</h3>
 
@@ -742,7 +833,6 @@ Interactive components | Stylelab  </title>
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  aria-current="page"  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  href="/stylelab/motion/">Motion</a></li>
@@ -880,6 +970,11 @@ Interactive components | Stylelab  </title>
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

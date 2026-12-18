@@ -43,7 +43,7 @@
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -84,6 +84,7 @@
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -101,6 +102,17 @@
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -110,6 +122,7 @@
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -121,9 +134,20 @@
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -146,7 +170,7 @@
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -160,18 +184,6 @@
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -192,6 +204,19 @@
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -399,6 +424,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

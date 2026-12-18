@@ -181,7 +181,7 @@
 }
 
 /* ----- Scroll-driven reveals ----- */
-.reveal,
+
 .scroll-fade-up {
   animation: fade-up linear both;
   animation-timeline: view();

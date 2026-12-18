@@ -42,7 +42,7 @@ Spacing, borders, etc. | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Spacing, borders, etc. | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Spacing, borders, etc. | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Spacing, borders, etc. | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Spacing, borders, etc. | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Spacing, borders, etc. | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Spacing, borders, etc. | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Spacing, borders, etc. | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -318,7 +343,7 @@ Spacing, borders, etc. | Stylelab  </title>
             
 <h2>Spacing</h2>
 
-<p>The same spacing tokens are used for margin, padding, flexbox and grid gap, and border radius. The smaller tokens follow the popular 4px (0.25rem) soft element grid pattern, while <code>--s-7</code> and <code>--s-7</code> expand (between 512px and 1024px) if their container is big enough, giving you more whitespace without it being too much on phones.</p>
+<p>The same spacing tokens are used for margin, padding, flexbox and grid gap, and border radius. The smaller tokens follow the popular 4px (0.25rem) soft element grid pattern, while <code>--s-7</code> and <code>--s-8</code> expand (between 448px and 1024px) if their container is big enough, giving you more whitespace without it being too much on phones.</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -530,7 +555,7 @@ Border radii for four all corners using stylelab spacing tokens, plus <code>r-pi
 <p>Usage ideas:</p>
 
 <ul>
-  <li><code>bs-n1</code> (negative 1)is good for use on wells and drop-zones, that require an inset shadow.</li>
+  <li><code>bs-n1</code> (negative 1) is good for use on wells and drop-zones, that require an inset shadow.</li>
   <li><code>bs-1</code> is good for use on cards.</li>
   <li><code>bs-2</code> is good for use on dropdown menu panels.</li>
   <li><code>hover:bs-1</code> is good to use on a <a href="/stylelab/components/#panel-links">panel link</a> (if you had not already used <code>bs-1</code>; in which case try <code>hover:bs-2</code>).</li>
@@ -601,7 +626,6 @@ Border radii for four all corners using stylelab spacing tokens, plus <code>r-pi
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  href="/stylelab/motion/">Motion</a></li>
@@ -739,6 +763,11 @@ Border radii for four all corners using stylelab spacing tokens, plus <code>r-pi
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

@@ -42,7 +42,7 @@ Text basics | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Text basics | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Text basics | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Text basics | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Text basics | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Text basics | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Text basics | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Text basics | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -339,9 +364,7 @@ Text basics | Stylelab  </title>
 
 <p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="/stylelab/decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
 
-<p>Text flow whitesace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
-
-<p>Headings are set on typographic scale 1.2 (minor third) for phones and narrow containers, that ramps up to 1.25 (major third) when there’s enough width available.</p>
+<p>Text flow whitespace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
 
 <div class="demo-stage">
   <article>
@@ -422,30 +445,36 @@ Text basics | Stylelab  </title>
 
 <h3>Text sizes</h3>
 
-<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. For narrow viewports below 30rem, the headings typographic scale is 1.2. Stylelab then uses a <code>clamp()</code> to ramp this up to 1.25 for 64rem (1024px) and up. Font sizes are set in <code>em</code>.</p>
+<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. Heading font sizes are set in <code>em</code>.</p>
 
 <div class="my-6 stack">
-  <p>Token <code>--fs-6</code></p>
   <p class="h1 px-4"><code>&lt;h1&gt;</code> tag and utility <code>h1</code></p>
-  <p>Token <code>--fs-5</code></p>
   <p class="h2 px-4"><code>&lt;h2&gt;</code> tag and utility <code>h2</code></p>
-  <p>Token <code>--fs-4</code></p>
   <p class="h3 px-4"><code>&lt;h3&gt;</code> tag and utility <code>h3</code></p>
-  <p>Token <code>--fs-3</code></p>
   <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
-  <p>Token <code>--fs-2</code></p>
   <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
-  <p>Token <code>--fs-1</code></p>
   <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
-  <p>Token <code>--fs-0</code></p>
   <p class="px-4">Classless, normal text</p>
-  <p>Token <code>--fs-n1</code></p>
   <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
-  <p>Token <code>--fs-n2</code></p>
   <p class="t-xs px-4">Utility only <code>t-xs</code></p>
 </div>
 
-<p>The normal text font-size is 1rem (16px).</p>
+<p>The normal text font-size is 1rem (16px), using the token <code>--fs-0</code>. The tokens are normally incremented to <code>--fs-6</code> for H1 headings. (For smaller containers and viewports, however, these heading tokens are all bumped down by one, so that H1 uses <code>--fs-5</code> at container widths below 45rem (720px), etc.</p>
+
+<pre class="my-6"><code>/* Font size tokens */
+
+* {
+  --fs-6: 2.5em; /* 40px */
+  --fs-5: 2em; /* 32px */
+  --fs-4: 1.75em; /* 28px */
+  --fs-3: 1.5em; /* 24px */
+  --fs-2: 1.3125em; /* 21px */
+  --fs-1: 1.125em; /* 18px */
+  --fs-0: 1rem; /* 16px */
+  --fs-n1: 0.875em; /* 14px */
+  --fs-n2: 0.75em; /* 12px */
+}
+</code></pre>
 
 <p>See also Stylelab’s responsive components for <a href="/stylelab/components/#making-text-bigger">making text bigger</a>.
 
@@ -457,6 +486,16 @@ Text basics | Stylelab  </title>
   <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
   <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
   <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+</ul>
+
+<h3>Tracking</h3>
+
+<ul>
+  <li><code>t-tight</code> — <span class="t-tight">tight tracking</span></li>
+  <li>This text has normal tracking</li>
+  <li><code>t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
+  <li><code>t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
+  <li><code>t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
 </ul>
 
 <h3>Text alignment</h3>
@@ -548,7 +587,6 @@ Text basics | Stylelab  </title>
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  href="/stylelab/motion/">Motion</a></li>
@@ -686,6 +724,11 @@ Text basics | Stylelab  </title>
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 

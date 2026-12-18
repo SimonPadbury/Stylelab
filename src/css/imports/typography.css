@@ -52,7 +52,7 @@ h6,
   font-size: var(--fs-1);
 }
 
-@media (width < 45rem) {
+@container (width < 45rem) {
   h1,
   .h1 {
     font-size: var(--fs-5);

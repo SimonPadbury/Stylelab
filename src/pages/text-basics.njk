@@ -29,9 +29,7 @@ lede: "HTML typographic elements look good out-of-the-box."
 
 <p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="{{ baseUrl}}decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
 
-<p>Text flow whitesace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
-
-<p>Headings are set on typographic scale 1.2 (minor third) for phones and narrow containers, that ramps up to 1.25 (major third) when there’s enough width available.</p>
+<p>Text flow whitespace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
 
 <div class="demo-stage">
   <article>
@@ -112,30 +110,36 @@ lede: "HTML typographic elements look good out-of-the-box."
 
 <h3>Text sizes</h3>
 
-<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. For narrow viewports below 30rem, the headings typographic scale is 1.2. Stylelab then uses a <code>clamp()</code> to ramp this up to 1.25 for 64rem (1024px) and up. Font sizes are set in <code>em</code>.</p>
+<p>Heading tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> have matching utility counterparts. Heading font sizes are set in <code>em</code>.</p>
 
 <div class="my-6 stack">
-  <p>Token <code>--fs-6</code></p>
   <p class="h1 px-4"><code>&lt;h1&gt;</code> tag and utility <code>h1</code></p>
-  <p>Token <code>--fs-5</code></p>
   <p class="h2 px-4"><code>&lt;h2&gt;</code> tag and utility <code>h2</code></p>
-  <p>Token <code>--fs-4</code></p>
   <p class="h3 px-4"><code>&lt;h3&gt;</code> tag and utility <code>h3</code></p>
-  <p>Token <code>--fs-3</code></p>
   <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
-  <p>Token <code>--fs-2</code></p>
   <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
-  <p>Token <code>--fs-1</code></p>
   <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
-  <p>Token <code>--fs-0</code></p>
   <p class="px-4">Classless, normal text</p>
-  <p>Token <code>--fs-n1</code></p>
   <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
-  <p>Token <code>--fs-n2</code></p>
   <p class="t-xs px-4">Utility only <code>t-xs</code></p>
 </div>
 
-<p>The normal text font-size is 1rem (16px).</p>
+<p>The normal text font-size is 1rem (16px), using the token <code>--fs-0</code>. The tokens are normally incremented to <code>--fs-6</code> for H1 headings. (For smaller containers and viewports, however, these heading tokens are all bumped down by one, so that H1 uses <code>--fs-5</code> at container widths below 45rem (720px), etc.</p>
+
+<pre class="my-6"><code>/* Font size tokens */
+
+* {
+  --fs-6: 2.5em; /* 40px */
+  --fs-5: 2em; /* 32px */
+  --fs-4: 1.75em; /* 28px */
+  --fs-3: 1.5em; /* 24px */
+  --fs-2: 1.3125em; /* 21px */
+  --fs-1: 1.125em; /* 18px */
+  --fs-0: 1rem; /* 16px */
+  --fs-n1: 0.875em; /* 14px */
+  --fs-n2: 0.75em; /* 12px */
+}
+</code></pre>
 
 <p>See also Stylelab’s responsive components for <a href="{{ baseUrl }}components/#making-text-bigger">making text bigger</a>.
 
@@ -147,6 +151,16 @@ lede: "HTML typographic elements look good out-of-the-box."
   <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
   <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
   <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+</ul>
+
+<h3>Tracking</h3>
+
+<ul>
+  <li><code>t-tight</code> — <span class="t-tight">tight tracking</span></li>
+  <li>This text has normal tracking</li>
+  <li><code>t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
+  <li><code>t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
+  <li><code>t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
 </ul>
 
 <h3>Text alignment</h3>

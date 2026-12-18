@@ -106,7 +106,7 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
 
 <ul>
   <li><code>justify-*</code> → justify-content</li>
-  <li><code>justify-items-*</code></li>
+  <li><code>justify-items-*</code>→ Grid-focused</li>
   <li><code>justify-self-*</code> → Grid-focused</li>
   <li><code>items-*</code> → align-items</li>
   <li><code>content-*</code> → align-content</li>
@@ -207,25 +207,13 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
     --item-6: var(--danger);
   }
 
-  .demo-label {
-    &+* {
-      border: var(--b-thin);
-      border-radius: var(--s-4);
-      padding: var(--s-2);
-      height: 5rem;
-    }
-
-    &+.tall {
-      height: 10rem !important;
-    }
-  }
-
   .demo {
     margin-top: var(--s-2);
     border: var(--b-thin);
     border-radius: var(--s-4);
     padding: var(--s-2);
     height: 5rem;
+    color: #fff;
 
     &.tall {
       height: 10rem !important;

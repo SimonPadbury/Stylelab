@@ -42,7 +42,7 @@ Color | Stylelab  </title>
 
     .left-sidebar {
       position: relative;
-      background-color: light-dark(oklch(from var(--surface) var(--t100)), #000);
+      background-color: var(--surface-inset);
 
       .link-list {
         gap: var(--s-1);
@@ -83,6 +83,7 @@ Color | Stylelab  </title>
         min-height: calc(100dvh - var(--h-header));
         display: grid;
         grid-template-rows: auto auto 1fr auto;
+        padding-inline: 2rem;
       }
 
       .left-sidebar {
@@ -100,6 +101,17 @@ Color | Stylelab  </title>
       }
     }
 
+    .ms-windows .left-sidebar>* {
+      overflow-y: hidden;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+
+      &:hover,
+      &:focus-within {
+        overflow-y: auto;
+      }
+    }
+
     @media (width >=90rem) {
       .main-frame {
         width: 100%;
@@ -109,6 +121,7 @@ Color | Stylelab  </title>
           "article right-sidebar"
           "footer empty";
         gap: 2rem;
+        padding-inline-end: 0;
       }
 
       #page-header {
@@ -120,9 +133,20 @@ Color | Stylelab  </title>
 
         .sticky {
           top: 61px;
-          max-height: calc(100dvh - 61px);
+          max-height: calc(100dvh - 69px);
           overflow-y: auto;
           padding-block: var(--s-6);
+        }
+      }
+
+      .ms-windows .right-sidebar .sticky {
+        overflow-y: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+
+        &:hover,
+        &:focus-within {
+          overflow-y: auto;
         }
       }
 
@@ -145,7 +169,7 @@ Color | Stylelab  </title>
 
     #page-toc ul {
       list-style: none;
-      padding: 0;
+      padding: 0 1rem 0 0;
       margin: 0;
     }
 
@@ -159,18 +183,6 @@ Color | Stylelab  </title>
 
     #page-toc ul ul {
       padding-left: var(--s-4);
-    }
-
-    @container (width < 90rem) {
-      .right-sidebar {
-        border: var(--b-thin);
-        padding: var(--s-2);
-        background: var(--surface-inset);
-      }
-
-      #page-toc ul ul {
-        display: none;
-      }
     }
 
     #page-toc a {
@@ -191,6 +203,19 @@ Color | Stylelab  </title>
       font-weight: var(--t-semibold);
       opacity: 1;
     }
+
+    @container (width < 90rem) {
+      .right-sidebar {
+        border: var(--b-thin);
+        padding: var(--s-2);
+        background: var(--surface-inset);
+      }
+
+      #page-toc ul ul {
+        display: none;
+      }
+    }
+
 
     .demo-stage {
       container-type: inline-size;
@@ -371,7 +396,7 @@ html {
   document.getElementById('code-theme-colors').textContent = `:root {
   /* Theme colors */
 
-  --th-surface: #fafafa;  /* neutral off-white */
+  --th-surface: #fbfbfb;  /* neutral off-white */
   --th-ink: #201a10;      /* dark cool gray */
   --th-brand: #32527b;    /* example */
   --th-accent: #3ab0a2;   /* example */
@@ -387,9 +412,9 @@ html {
 
 <p>Some colors may benefit from having a slightly lighter (and maybe desaturated) variant for use in dark mode; or they may need to be flipped from very light to vary dark (e.g. surfaces), or <em>vise versa</em> (e.g. inks). You may want some colors to be used as-is, with no adjustment for dark mode (e.g. your brand’s primary and secondary (accent) colors).</p>
 
-<p>Except for the flip from surfaces to dark and inks to light, none of Stylelab’s colors undergo a change. Except for the example brand color, they have been deliberately set as midtones, and so they look good in both light and dark mode.</p>
+<p>Except for the flip from surfaces to dark and inks to light, none of Stylelab’s colors undergo a change. And, except for the example brand color, they have been deliberately set as midtones, so they look good in both light and dark mode.</p>
 
-<p>The <code>--th</code> prefixed theme colors are not usually referenced directly. Stylelab uses them to generate a simple UI semantic color names used thorughout. The generators for <code>--surface</code> and <code>--ink</code> have built-in light/dark mode adjustments, to flip surfaces to dark and inks to light. While other colors could receive similar treatment (adjusting lightness and/or saturation), Stylelab’s example brand, accent, and UI colors have been deliberately set at mid-range, so that this is not necessary in this case. You so what you need to do.</p>
+<p>The <code>--th-</code> prefixed theme colors are not usually referenced directly. Stylelab uses them to generate a simple UI semantic color names used thorughout. The generators for <code>--surface</code> and <code>--ink</code> have built-in light/dark mode adjustments, to flip surfaces to dark and inks to light. While other colors could receive similar treatment (adjusting lightness and/or saturation), Stylelab’s example brand, accent, and UI colors have been deliberately set at mid-range, so that this is not necessary in this case. You so what you need to do.</p>
 
 <p><strong>All these colors provided are “for demonstration purposes”.</strong> Change the colors as you need to, to suit your brand and design aesthetic. Swap in your own colors, add more, and adjust the lightness/saturation levels for light and dark mode so that you whole design plays well together. Color adjustments are made in Stylelab using <code>oklch(from ...)</code> — this means you can bring in colors in any format.</p>
 
@@ -399,7 +424,7 @@ html {
 
 <h2>Surfaces and inks</h2>
 
-<p>Stylelab’s light-mode surface color (in the <code>--surface</code> token) is a neutral off-white, <strong>#fafafa</strong>. It’s a design best-practice to start with a easier on the eye, off-white surface color (e.g. a warm, cool, or neutral pale gray wash).</p>
+<p>Stylelab’s light-mode surface color (in the <code>--surface</code> token) is a neutral off-white, <strong>#fbfbfb</strong>. It’s a design best-practice to start with an off-white surface color that’s easier on the eye (e.g. a warm, cool, or neutral pale gray wash).</p>
 
 <p>There are 3 <em>surface layer levels</em> in Stylelab. These cover most things most people want. It’s easy to add more if your design needs it: just copy and modify. In Stylelab, surface variants are created using <code>color-mix()</code> and adding in a little black — and by switching to white for <em>raised</em> in light mode, and black for <em>inset</em> in dark mode.</p>
 
@@ -409,16 +434,18 @@ html {
   <li><code>--surface-raised</code> — can be used for cards, dropdown menu panels, dialog and popover panels, etc.</li>
 </ul>
 
+<p>Some people may not see much if any difference between these three colors. Others will appreciate the light mode glare is slightly dimmer than pure white #ffffff.</p>
+
 <div class="my-6 flex flex-wrap gap-2">
   <div class="ratio-4x3 bg-surface-inset p-2" style="width: 128px;">surface-inset</div>
   <div class="ratio-4x3 bg-surface p-2" style="width: 128px;">surface</div>
   <div class="ratio-4x3 bg-surface-raised p-2" style="width: 128px;">surface-raised</div>
 </div>
 
-<p>The idea behind these colors is that <em>inset</em> is slightly darker because further away, and <em>raised is slightly lighter because nearer. This remains true in both light and dark mode.</em>
+<p>The idea behind these colors is that <em>inset</em> is slightly darker because further away, and <em>raised</em> is slightly lighter because nearer. This remains true in both light and dark mode.
 </p>
 
-<p>Suppose your design aesthetic (or emplyer, or client) requires that the main surface, the webpage itself, be pure white, #ffffff. Then you raised surface can’t be lighter in light mode. Then there are several ways to differentiate layers in front. E.g. add a fineline border using <code>b-thin</code>; add a drop shadow using <code>bs-1</code> (or <code>bs-2</code> for dropdown menu panels); maybe add a subtle color wash from the brand palette.</p>
+<p>Suppose your design aesthetic (or emplyer, or client) requires that the main surface, the webpage itself, be pure white, #ffffff. Then your raised surface can’t be lighter that white (in light mode). There are several other ways to differentiate layers in front. E.g. add a fineline border using <code>b-thin</code>; add a drop shadow using <code>bs-1</code> (or <code>bs-2</code> for dropdown menu panels); maybe add a subtle color wash to your cards from your brand palette.</p>
 
 <p>There are four ink colors in Stylelab:</p>
 
@@ -677,8 +704,8 @@ html {
 <p>Black and white are explicitly named colors in Stylelab. These do not have lightness levels.</p>
 
 <ul>
-  <li><code>{t, b, bg}-black</code> — named color black</li>
-  <li><code>{t, b, bg}-white</code> — named color white</li>
+  <li><code>{t|b|bg}-black</code> — named color black</li>
+  <li><code>{t|b|bg}-white</code> — named color white</li>
 </ul>
 
 <p>Use inks with lightness modifiers for grayscale colors, and the <code>dark:</code> prefix for “reversi” flipping the color if you require it.</p>
@@ -769,7 +796,6 @@ html {
   <li><a  href="/stylelab/forms/">Forms</a></li>
   <li><a  href="/stylelab/buttons/">Buttons</a></li>
   <li><a  href="/stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/stylelab/tables/">Tables</a></li>
   <li><a  href="/stylelab/panels/">Panels</a></li>
   <li><a  href="/stylelab/interactive/">Interactive</a></li>
   <li><a  href="/stylelab/motion/">Motion</a></li>
@@ -907,6 +933,11 @@ html {
     document.addEventListener('DOMContentLoaded', () => {
       generateTOC();
     });
+
+    // Hiding overflow scrollbar unless hovered, for MS Windows
+    if (navigator.appVersion.indexOf('Win') != -1) {
+      document.body.classList.add('ms-windows');
+    }
 
   </script>
 
