@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Buttons | Stylelab  </title>
-  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <meta name="description" content="Buttons, link (pseudo) buttons, colors, options, and UI variations.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Buttons | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Buttons | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Buttons | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Buttons | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Buttons | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Buttons | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Buttons | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  aria-current="page"  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Buttons | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Buttons</h1>
           </div>
-          <p class="lede t-muted">Buttons, link (pseudo) buttons, colors, and UI variations.</p>
+          <p class="lede t-muted">Buttons, link (pseudo) buttons, colors, options, and UI variations.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -351,7 +429,7 @@ Buttons | Stylelab  </title>
   <a class="btn" href="#/">Link</a>
 </form>
 
-<p>The <code>btn</code> class makes a link look the same as a button (with the same focus ring).</p>
+<p>The <code>.btn</code> class makes a link look the same as a button (with the same focus ring).</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -378,14 +456,14 @@ Buttons | Stylelab  </title>
 
 <div class="cluster">
   <button type="button" name="button">Button</button>
-  <button class="px-6" type="button" name="button">With px-6</button>
+  <button class="px-6" type="button" name="button">With .px-6</button>
 </div>
 
-<p>For full-width, add <code>w-100%</code>.</p>
+<p>For full-width, add <code>.w-100%</code>.</p>
 
 <button class="w-100%" type="button" name="button">Full-width button</button>
 
-<p>Since Stylelab buttons already have <code>display: inline-flex</code>, <a href="/Stylelab/layout/#flexbox">flexbox</a> modifiers work in buttons. Buttons come with built-in gap <code>var(--s-1)</code>, but you can override that.</p>
+<p>Since Stylelab buttons already have <code>display: inline-flex</code>, <a href="/Stylelab/layout/#flexbox">flexbox</a> modifiers work in buttons. Buttons come with built-in gap <code>--s-1</code>, but you can override that.</p>
 
 <a class="btn w-100% justify-between gap-1" href="#/">
   Link
@@ -414,14 +492,15 @@ Buttons | Stylelab  </title>
 
 <p>Stylelab buttons can accommodate icons of different sizes, up to 1.5em. If text is 1rem (16px), that means 24px icon height.</p>
 
-<button class="r-pill">Search <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
-    <path d="m21 21-4.34-4.34" />
-    <circle cx="11" cy="11" r="8" />
-  </svg></button>
+<p class="my-6"><button class="r-pill">Search <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
+      <path d="m21 21-4.34-4.34" />
+      <circle cx="11" cy="11" r="8" />
+    </svg></button>
+</p>
 
 <p>Buttons come with comfortable padding that’s twice as wide as it is high, using <code>--s-cell</code> (same as for table cells). If you want a <em>square button</em> e.g. for a single claracter or icon, simply add <code>p-0</code>. The equal min-width and height will then make the button a square. Adding <code>r-pill</code> will make a circlar button.</p>
 
-<div class="cluster">
+<div class="my-6 cluster">
   <button class="p-0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round preview-icon">
       <circle cx="12" cy="8" r="5" />
       <path d="M20 21a8 8 0 0 0-16 0" />
@@ -434,27 +513,40 @@ Buttons | Stylelab  </title>
 
 <h2>Buttons and UI colors</h2>
 
-<p><a href="/Stylelab/ui-colors">User interface colors</a> can be added using the <code>ui-*</code> classes.</p>
+<p><a href="/Stylelab/ui-colors">User interface colors</a> can be added using the <code>ui-{color}</code> classes:</p>
 
-<div class="cluster">
-  <button>Default</button>
-  <button class="ui-inverse">Inverse</button>
+<div class="my-6 cluster">
   <button class="ui-brand">Primary</button>
   <button class="ui-accent">Secondary</button>
   <button class="ui-info">Info</button>
   <button class="ui-success">Success</button>
   <button class="ui-warning">Warning</button>
   <button class="ui-danger">Danger</button>
+  <button class="ui-inverse">Inverse</button>
 </div>
+
+
+<p><code>.ui-{color}-soft</code> versions:</p>
+
+<div class="my-6 cluster">
+  <button class="ui-brand-soft">Primary</button>
+  <button class="ui-accent-soft">Secondary</button>
+  <button class="ui-info-soft">Info</button>
+  <button class="ui-success-soft">Success</button>
+  <button class="ui-warning-soft">Warning</button>
+  <button class="ui-danger-soft">Danger</button>
+</div>
+
+<p>(There is no <code>.ui-inverse-soft</code>.)</p>
 
 <h2>Button sizes</h2>
 
 <p>Go small or go big, with text sizing.</p>
 
 <div class="cluster">
-  <button class="btn-sm">With btn-sm</button>
+  <button class="btn-sm">With .btn-sm</button>
   <button>Normal</button>
-  <button class="btn-lg">With btn-lg</button>
+  <button class="btn-lg">With .btn-lg</button>
 </div>
 
 <div class="code-block">
@@ -474,11 +566,11 @@ Buttons | Stylelab  </title>
 
 <h2>Simple buttons</h2>
 
-<p>Add <code>btn-simple</code> to create a simple button. This utility removes the default button border and shadows.</p>
+<p>Add <code>.btn-simple</code> to create a simple button. This utility removes the default button border and shadows.</p>
 
-<p><a href="#/" class="btn btn-simple">Simple button</a></p>
+<p class="mt-6"><a href="#/" class="btn btn-simple">Simple button</a></p>
 
-<p><a href="#/" class="btn btn-simple ui-info">Simple info button</a></p>
+<p class="mb-6"><a href="#/" class="btn btn-simple ui-info">Simple info button</a></p>
 
 <p>Use simple buttons where you want a minimal, unobtrusive appearance, e.g. in a menubar.</p>
 
@@ -492,16 +584,16 @@ Buttons | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -525,6 +617,7 @@ Buttons | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -532,8 +625,9 @@ Buttons | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -541,8 +635,7 @@ Buttons | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  aria-current="page"  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -551,9 +644,9 @@ Buttons | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

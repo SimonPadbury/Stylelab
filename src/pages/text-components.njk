@@ -1,14 +1,14 @@
 ---
 title: "Text Components"
-description: ""
+description: "Some simple text components for common typographic patterns."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Typography"
-lede: "A few named pieces — plus example combinatons of utilities to create some common component patterns. Cards, badges, notices, tables, navigation, native popovers and dialogs. Restyle them the way you want."
+lede: "Some simple text components for common typographic patterns."
 ---
 
 <h2>Prose flow whitespace</h2>
 
-<p>The Stylelab reset removes margin and padding from block elements, so that you don’t have to fight it when creating components. But when you come to prose articles, you will your headings, paragraphs, etc. need some whitespace added back in. So, put <code>prose</code> on the artile wrap. You can also use it on any card or panel, as required.</p>
+<p>The Stylelab reset removes margin and padding from block elements, so that you don’t have to fight it when creating components. But when you come to prose articles, you will your headings, paragraphs, etc. need some whitespace added back in. So, put <code>.prose</code> on the article wrap. You can also use it on any card or panel, as required — though <code>.stack</code> may be more suitable in cards.</p>
 
 <p>When you want prose spacing, wrap your artcle content in <code>.prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
 
@@ -29,17 +29,17 @@ lede: "A few named pieces — plus example combinatons of utilities to create so
 `;
 </script>
 
-<p>Stylelab’s <code>prose</code> does not add top margin to headings that have an <code>eyebrow</code> immediately above them. They also don’t change the top-margin that’s briot into horizontal rules, and they add a smaller amount or top margin between header pairs (e.g. an H3 that immediately follows an H2).</p>
+<p>Stylelab’s <code>.prose</code> does not add top margin to headings that have an <code>.eyebrow</code> immediately above them. They also don’t change the top-margin that’s briot into horizontal rules, and they add a smaller amount or top margin between header pairs (e.g. an H3 that immediately follows an H2).</p>
 
 <h2>Eyebrow and lede</h2>
 
 <p>It is a common practice to put a few words of simple explanation before a heading, or to state in what topic or category is the article that follows, especially where the heading itself contains a “hook” to entice the visitor read on, or some slogan or jargon. This “above the heading” line is known as an <a href="https://vocab.design/eyebrow">eyebrow</a> (or sometimes <em>kicker</em> or <em>pretitle</em>).</p>
 
-<p>The Stylelab <code>eyebrow</code> makes some text muted, slightly looser, and uppercase. This is an example — change how you want.</p>
+<p>The Stylelab <code>.eyebrow</code> makes some text muted, slightly looser, and uppercase. This is an example — change how you want.</p>
 
 <p>A <a href="https://en.wikipedia.org/wiki/Lead_paragraph">lede</a> (sometimes spelled <em>lead</em>) paragraph is an introductory or up-front summary that sometimes follows a heading. Its purpose can be to grab the reader’s attention, to tell them in a nut shell what this page is about, or the essential who-what-why-when-where-how of a journalistic article.</p>
 
-<p>The Stylelab <code>lede</code> makes some text muted and slightly larger than the main article text. This is an example — change how you want.</p>
+<p>The Stylelab <code>.lede</code> makes some text muted and slightly larger than the main article text. This is an example — change how you want.</p>
 
 <article class="my-6 b-thin p-3 prose">
   <p class="eyebrow">Eyebrow text</p>
@@ -59,21 +59,35 @@ lede: "A few named pieces — plus example combinatons of utilities to create so
 
 <p>Unlike a block quote, which cites an external source and is usually indented as formal quotation, a pullquote is internal — it reuses the writer’s own words as a feature. It is an important excerpt taken from the article’s own body text, repeated and enlarged, and maybe restyled.</p>
 
-<p>This is a stylelab <code>&lt;pullquote&gt;</code>:</p>
+<p>This is a stylelab <code>.pullquote</code>:</p>
 
 <div class="pullquote">
   <p>A pullquote is an important excerpt taken from the article’s own body text.</p>
 </div>
 
+<h2>Line-clamp</h2>
+
+<p>The Stylelab <code>.line-clamp</code> truncates blocks of text to 3 lines, hides what is beyond that, and adds an ellipsis (...) if required. You can override the humber of lines by changing the <code>--lines</code> token.</p>
+
+<div class="demo-stage">
+  <div class="auto-grid">
+    <div class="line-clamp"><em>A short text that might not need truncating, depending on the column width.</em> Lorem ipsum dolor sit amet.</div>
+    <div class="line-clamp"><em>This will always need truncting.</em> Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab officia dolores dicta minus doloremque repudiandae est fuga labore optio consectetur, quasi, esse neque saepe libero error illum quaerat sint amet tempore at qui? Magnam maiores, nam reiciendis numquam explicabo, accusantium dicta voluptatibus assumenda aliquid, illum laboriosam cupiditate vitae dolore quod.</div>
+    <div class="line-clamp" style="--lines: 2"><em>Set to clamp at 2 lines.</em> Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab officia dolores dicta minus doloremque repudiandae est fuga labore optio consectetur, quasi, esse neque saepe libero error illum quaerat sint amet tempore at qui? Magnam maiores, nam reiciendis numquam explicabo, accusantium dicta voluptatibus assumenda aliquid, illum laboriosam cupiditate vitae dolore quod.</div>
+  </div>
+</div>
+
+<p>Line clamps are commonly used on news feed and blog feed teaser texts.</p>
+
 <h2>Text columns</h2>
 
-<p>Wrap a portion of prose in an emement with utility class <code>t-columns</code> and you get a newspaper-like text column layout.</p>
+<p>Wrap a portion of prose in an emement with utility class <code>.t-columns</code> and you get a newspaper-like text column layout.</p>
 
 <div class="my-6 t-columns">
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis esse non, porro commodi fugiat molestias deserunt nisi sequi nulla voluptates ducimus tempora architecto placeat totam rerum ex consectetur illum eum vero! Officia in repudiandae pariatur nihil blanditiis ab quam, quibusdam sit, asperiores beatae laudantium porro adipisci eaque, excepturi quod perferendis. Eum atque dolores itaque praesentium? Necessitatibus, aliquid blanditiis hic voluptas facilis minima magni tempora. Quos, tempore nulla! Dignissimos, ratione sint, laudantium omnis dolorum quae nobis nihil, voluptatum quas laboriosam debitis quisquam aspernatur. Explicabo assumenda ipsa voluptatibus delectus ea odio necessitatibus, debitis dolores quaerat excepturi quas culpa aspernatur commodi atque, enim perspiciatis in porro magnam quam accusamus reiciendis laudantium illo! Alias est accusamus voluptatibus quasi doloribus! Deleniti amet neque odit nisi pariatur?</p>
 </div>
 
-<p>Use <code>t-columns-line</code> instead, and you get thin dividing lines.</p>
+<p>Use <code>.t-columns-line</code> instead, and you get thin dividing lines.</p>
 
 <div class="my-6 t-columns-lined">
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Corporis esse non, porro commodi fugiat molestias deserunt nisi sequi nulla voluptates ducimus tempora architecto placeat totam rerum ex consectetur illum eum vero! Officia in repudiandae pariatur nihil blanditiis ab quam, quibusdam sit, asperiores beatae laudantium porro adipisci eaque, excepturi quod perferendis. Eum atque dolores itaque praesentium? Necessitatibus, aliquid blanditiis hic voluptas facilis minima magni tempora. Quos, tempore nulla! Dignissimos, ratione sint, laudantium omnis dolorum quae nobis nihil, voluptatum quas laboriosam debitis quisquam aspernatur. Explicabo assumenda ipsa voluptatibus delectus ea odio necessitatibus, debitis dolores quaerat excepturi quas culpa aspernatur commodi atque, enim perspiciatis in porro magnam quam accusamus reiciendis laudantium illo! Alias est accusamus voluptatibus quasi doloribus! Deleniti amet neque odit nisi pariatur?</p>
@@ -83,11 +97,11 @@ lede: "A few named pieces — plus example combinatons of utilities to create so
 
 <h2>Reader, display, and promo text</h2>
 
-<p>Besides <code>t-lg</code>, <code>lede</code>, and matching heading size utilities <code>h1</code> though <code>h6</code>, Stylelab also has three responsive text wraps.</p>
+<p>Besides <code>.lede</code>, and matching heading size utilities <code>.h1</code> though <code>.h6</code>, Stylelab also has three responsive text wraps for making text bigger.</p>
 
-<p>Text wrapped in <code>reader</code>, <code>display</code>, or <code>promo</code>, starts as whatever its normal size is (so that it fits in a small container or on a phone screen) until <code>--fluid-min</code> and <code>progress()</code> ramps up to is larger value at <code>--fluid-max</code>.</p>
+<p>Text wrapped in <code>.reader</code>, <code>.display</code>, or <code>.promo</code>, starts as whatever its normal size is (so that it fits in a small container or on a phone screen) until <code>--fluid-min</code> and <code>clamp()</code> ramps up to is larger value at <code>--fluid-max</code>.</p>
 
-<p>The fluid <code>clamp()</code> ramp uses a <code>cqi</code> unit. This means that the amount of available <em>width in the container</em> affects how large the text maxes out at. That container may be the <code>&lt;body&gt;</code> tag, or you can set another container-query context on an inner element using Stylelab’s <code>container</code> class.</p>
+<p>The fluid <code>clamp()</code> ramp uses a <code>cqi</code> unit (“container query inline”). This means that the amount of available <em>width of the container</em> affects how large the text maxes out at. That container may be the <code>&lt;body&gt;</code> tag, or you can set another container-query context on an inner element using Stylelab’s <code>.container</code> class.</p>
 
 <p>Some of the approx. max font-sizes (i.e. when there is enough width available) are as follows:</p>
 

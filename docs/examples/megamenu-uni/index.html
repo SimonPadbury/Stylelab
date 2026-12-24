@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Megamenu (University) | Stylelab | Stylelab  </title>
-  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <meta name="description" content="A native HTML/modern CSS demo desktop megamenu and phones side-drawer navigation system for any large organisation of business.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
 </head>
 
@@ -34,11 +34,6 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     height: var(--megamenu-h);
   }
 
-  .megamenu-mobile-button {
-    display: none;
-    margin-left: var(--s-1);
-  }
-
   /* Desktop popover megamenus */
 
   .megamenu {
@@ -50,27 +45,9 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     box-shadow: var(--bs-3);
   }
 
-  /* Mobile modal dialog */
+  /* Mobile modal dialog side drawer */
 
-  .mobile-dialog {
-    width: var(--w-sm);
-    height: 100dvh;
-    padding: 0;
-    background: var(--surface-raised);
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-    translate: -100% 0;
-    transition:
-      translate 0.25s ease,
-      display 0.25s allow-discrete,
-      overlay 0.25s allow-discrete;
-
-    &[open] {
-      translate: 0 0;
-    }
-  }
-
-  .mobile-dialog .details summary {
+  .mobile-nav .details summary {
     padding-inline: var(--s-4);
 
     &::before,
@@ -79,100 +56,12 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     }
   }
 
-  .mobile-details-content {
-    padding-inline: var(--s-2);
-  }
-
-  @starting-style {
-    .mobile-dialog[open] {
-      translate: -100% 0;
-    }
-
-    .mobile-dialog[open]::backdrop {
-      opacity: 0;
-    }
-  }
-
-  /* Contact dialog */
-
-  .contact-dialog {
-    transform: translateY(40px) scale(0.75);
-    transition:
-      opacity var(--motion-med) ease,
-      transform var(--motion-med) var(--ease-out),
-      display var(--motion-med) allow-discrete,
-      overlay var(--motion-fast) allow-discrete;
-  }
-
-  .contact-dialog[open] {
-    transform: none;
-  }
-
-  @starting-style {
-    .contact-dialog[open] {
-      opacity: 0;
-      transform: translateY(40px) scale(0.75);
-    }
-  }
-
-  @container (width < 720px) {
-    .megamenu-desktop-nav {
-      display: none;
-    }
-
-    .megamenu-mobile-button {
-      display: block;
-    }
-
-    .hero {
-      min-height: 65svh;
-    }
-
-    .megamenu {
-      display: none;
-    }
-  }
-
-  @container (width >=720px) {
-    .mobile-dialog {
-      display: none;
-    }
-
-    .contact-mobile {
-      display: none;
-    }
-  }
-
-  .mobile-dialog {
-    transition:
-      translate var(--motion-slow) var(--ease-out),
-      display var(--motion-slow) allow-discrete,
-      overlay var(--motion-slow) allow-discrete;
-  }
-
-  .mobile-dialog::backdrop {
-    transition:
-      opacity var(--motion-med) ease,
-      display var(--motion-med) allow-discrete,
-      overlay var(--motion-med) allow-discrete;
-  }
-
-  @starting-style {
-    .contact-dialog[open]::backdrop {
-      opacity: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-
-    .mega-group,
-    .contact-dialog {
+    .mega-group {
       opacity: 1 !important;
       transform: none !important;
     }
   }
-
-  /* ======================================================= */
 
   /* Demo page */
 
@@ -181,6 +70,10 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     background:
       radial-gradient(circle at bottom left, #b3dfff 0%, transparent 65%),
       radial-gradient(circle at top right, #f2ff7d 0%, transparent 35%);
+
+    @container (width < 720px) {
+      min-height: 65svh;
+    }
   }
 
   .demo-section {
@@ -194,8 +87,8 @@ Megamenu (University) | Stylelab | Stylelab  </title>
 
 <div class="megamenu-header sticky top-0 z-1000 bs-1 bg-white bg-filter-3 bg-glass-3">
   <div class="wrap py-3 flex justify-between items-center">
-    <a id="brand" class="h5 t-bold t-underline-none" href="#">Stylelab University</a>
-    <nav class="megamenu-desktop-nav cluster" aria-label="Main navigation">
+    <a id="brand" class="h5 t-bold t-underline-none" href="#">University</a>
+    <nav class="cluster md:hidden-below" aria-label="Main navigation">
       <button class="nav-trigger btn-simple" type="button" popovertarget="academics-menu">
         For Academics
       </button>
@@ -203,15 +96,15 @@ Megamenu (University) | Stylelab | Stylelab  </title>
         Student Life
       </button>
       <a class="btn btn-simple" href="#about">About us</a>
-      <button class="megamenu-contact-button contact-open btn-simple ui-success" type="button" aria-label="Open contact form">
+      <button class="contact-open btn-simple ui-success" type="button" aria-label="Open contact form">
         Contact us
       </button>
     </nav>
 
-    <button class="megamenu-contact-button contact-open contact-mobile ml-auto mr-2 btn-simple ui-success" type="button" aria-label="Open contact form">
+    <button class="contact-open ml-auto mr-2 btn-simple ui-success md:hidden" type="button" aria-label="Open contact form">
       Contact us
     </button>
-    <button class="megamenu-mobile-button p-0" type="button" aria-label="Open mobile menu" aria-controls="megamenu-mobile" title="Mobile menu">
+    <button class="megamenu-mobile-button ml-1 p-0 md:hidden" type="button" aria-label="Open mobile menu" aria-controls="megamenu-mobile">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
         <path d="M4 5h16" />
         <path d="M4 12h16" />
@@ -221,7 +114,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
   </div>
 </div>
 
-<div class="megamenu wrap-xl" id="academics-menu" popover="auto">
+<div id="academics-menu" popover="auto" class="megamenu wrap-xl md:hidden-below">
   <div class="p-6">
     <div class="mb-5 bb-thin pb-5 flex justify-between">
       <h2 class="h5">For Academics</h2>
@@ -283,7 +176,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
   </div>
 </div>
 
-<div class="megamenu wrap-xl" id="services-menu" popover="auto">
+<div id="services-menu" popover="auto" class="megamenu wrap-xl md:hidden-below">
   <div class="p-6">
     <div class="mb-5 bb-thin pb-5 flex justify-between">
       <h2 class="h5">Student Life & Services</h2>
@@ -345,10 +238,10 @@ Megamenu (University) | Stylelab | Stylelab  </title>
   </div>
 </div>
 
-<dialog class="mobile-dialog" id="megamenu-mobile">
-  <div class="bb-thin p-cell flex justify-between items-center">
+<dialog id="megamenu-mobile" class="dialog-sidebar md:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
     <h2 class="h5">Menu</h2>
-    <button class="mobile-close btn-simple p-0 r-pill" type="button" aria-label="Close menu">
+    <button class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
         <path d="M18 6 6 18"></path>
         <path d="m6 6 12 12"></path>
@@ -362,7 +255,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </div>
     <details class="details">
       <summary>Undergraduate Programs</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Explore bachelor’s degrees, majors, and pathways designed for
@@ -379,7 +272,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Graduate & Professional</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Advance your career with master’s, doctoral, and professional
@@ -396,7 +289,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Colleges & Schools</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Discover the academic home that matches your interests and
@@ -413,7 +306,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Academic Resources</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Find the tools, calendars, and support that help you succeed in
@@ -438,7 +331,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </div>
     <details class="details">
       <summary>Admissions & Aid</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Everything you need to apply, visit, and fund your education.
@@ -454,7 +347,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Campus Life</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Get involved, live on campus, and make the most of university
@@ -471,7 +364,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Support Services</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Access advising, health, career, and specialized support when
@@ -488,7 +381,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
     </details>
     <details class="details">
       <summary>Campus Resources</summary>
-      <div class="mobile-details-content">
+      <div class="px-2">
         <div class="mobile-group py-4 stack gap-4">
           <p class="t-muted">
             Libraries, technology, safety, and everyday services that keep
@@ -512,7 +405,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
   </nav>
 </dialog>
 
-<dialog class="contact-dialog w-sm m-auto b-thin r-4 p-0 bg-surface-raised" id="contact-dialog">
+<dialog id="contact-dialog" class="dialog w-sm m-auto b-thin r-4 p-0 bg-surface-raised">
   <div class="bb-thin p-cell flex justify-between items-center">
     <h2 class="h4">Contact us</h2>
     <button class="contact-close btn-sm btn-simple p-0 r-pill" type="button" aria-label="Close contact form">
@@ -522,7 +415,7 @@ Megamenu (University) | Stylelab | Stylelab  </title>
       </svg>
     </button>
   </div>
-  <form class="px-4 py-6 stack" method="dialog">
+  <form class="p-4 stack" method="dialog">
     <div class="field">
       <label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" required />
     </div>
@@ -542,8 +435,11 @@ Megamenu (University) | Stylelab | Stylelab  </title>
 </dialog>
 
 <main>
-  <section class="hero midfield px-4 py-8">
-    <div class="w-lg stack gap-6">
+  <section class="hero midfield relative">
+    <div class="absolute top-0 z-1 w-100vw">
+      <p class="wrap-lg pt-3"><a class="t-underline-hover-only" href="/Stylelab/">&larr; Stylelab</a></p>
+    </div>
+    <div class="w-lg mx-4 my-8 stack gap-6">
       <p class="eyebrow t-center">Native responsive navigation</p>
       <div class="promo t-center">
         <h1>Modern HTML megamenu,<br />without the machinery.</h1>

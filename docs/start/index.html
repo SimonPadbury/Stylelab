@@ -12,7 +12,7 @@ Get Started | Stylelab  </title>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Get Started | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Get Started | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Get Started | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Get Started | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Get Started | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Get Started | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Get Started | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  aria-current="page"  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -351,8 +429,7 @@ Get Started | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-1').textContent = `
-<!doctype html>
+  document.getElementById('code-1').textContent = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -372,7 +449,7 @@ Get Started | Stylelab  </title>
 
 <h2>What Stylelab is for</h2>
 
-<p>Stylelab CSS may be all you need for small projects such as static websites or blogs. Or you may use it as a good place to start for your mega project. Being so small (43 KB minified; 10 KB gzipped), it can be included whole in your CMS — making it an ideal tool for designing content on-the-fly.</p>
+<p>Stylelab CSS may be all you need for small projects such as static websites or blogs. Or you may use it as a good place to start for your mega project. Being so small (50 KB minified; 11.7 KB gzipped), it can be included whole in your CMS — making it an ideal tool for designing content on-the-fly.</p>
 
 <p>Stylelab is not a Tailwind competitor. Tailwind may be good when you have a build step where its JavaScript tools include only the classes you use from its hundreds of candidate classes, removing what you didn’t use to keep its uploaded CSS small. Stylelab is good when you want the whole library in one request, with no build step or purging, and where you may need to create content on-the-fly in a web content management system.</p>
 
@@ -388,18 +465,22 @@ Get Started | Stylelab  </title>
   <li>Base typography styles unclassed HTML so that a document already looks good.</li>
   <li>Most content is intrinsically responsive.</li>
   <li>Some typography, decoration, and gap spacing utilities are enlarged for larger devices via a <code>clamp()</code> ramp.</li>
-  <li>Container-query variants exist for text alignment, flexbox, and the grid system, e.g. <code>sm:equal-3-cols</code>.</li>
+  <li>Container-query variants exist for text alignment, flexbox, and the grid system, e.g. <code>.sm:equal-3-cols</code>.</li>
   <li>Built-in colors have semantic names (<code>--surface</code>, <code>--ink</code>, <code>--success</code>, etc.).</li>
   <li>Surfaces and inks follow the user’s preferred color-scheme via <code>light-dark()</code>.</li>
   <li>Stylelab’s unclassed (HTML tags), utility, and simple component classes are built using the same set of tokens in the <code>:root{}</code>.</li>
-  <li>Stylelab uses a “utility first” approach. Several simple components have also been included. think of these as <em>shortcut</em> to commonly used combinations of utilities—e.g. <code>card</code> gets a fineline border, rounded corners, some padding, and a raised surface background.</li>
+  <li>Stylelab uses a “utility first” approach. Several simple components have also been included. think of these as <em>shortcut</em> to commonly used combinations of utilities—e.g. <code>.card</code> gets a fineline border, rounded corners, some padding, and a raised surface background.</li>
 </ul>
+
+<div class="my-6 notice ui-info-soft">
+  <p><strong>A note about this documentation:</strong> both coders and non-coders (e.g. some content creators) will read these docs, so some explanations are fuller than coders need. <code>--</code> prefixed code examples are <em>tokens</em> (CSS custom properties). <code>.</code> prefixed code examples are CSS casses — you don’t include the dot when copying these classes into your HTML.</p>
+</div>
 
 <h2>Browser support</h2>
 
 <p>Evergreen browsers such as current Safari, Firefox, Chrome, and Edge are enough to use Stylelab.</p>
 
-<p>Stylelab uses <a href="https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility">baseline-widely-available</a> CSS. Most of these have have been around for many years; some are from 2023 onward. A few features are baseline 2025-2026 (scroll-deiven animations, popover, anchor positioning).</p>
+<p>Stylelab uses <a href="https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility">baseline-widely-available</a> CSS. Most of these have have been around for many years; some are from 2023 onward. A few features are baseline-widely-available 2025-2026: scroll-driven animations, popover, anchor positioning.</p>
 
 <p>It is envisioned that when more modern CSS features reach baseline-widely-available status, they will be added to Stylelab. Or they might not need additions to Stylelab, if its base styles and utility classes already do all that’s requied.</p>
 
@@ -409,11 +490,11 @@ Get Started | Stylelab  </title>
 
 <p>Container queries have had <a href="https://caniuse.com/css-container-queries">baseline widely available status</a> since 2023 for all major browsers.</p>
 
-<p>The <code>&lt;body&gt;</code> tag has container query context applied by <code>container-type: inline-size</code>. There is also the Stylelab <code>container</code> class that adds another container query context specific to wherever you need it, e.g. for specific components.</p>
+<p>The <code>&lt;body&gt;</code> tag has container query context applied by <code>container-type: inline-size</code>. There is also the Stylelab <code>.container</code> class that adds another container query context specific to wherever you need it, e.g. for individual components.</p>
 
 <p>For x-axis centered layouts like that traditionally accomplished by the e.g. the Bootstrap container, you need what Stylelab calls <a href="#wraps">wraps</a>.</p>
 
-<p>The primitives and utilities in Stylelab that have container query variants:</p>
+<p>The primitives and utilities in Stylelab that have container query variants are:</p>
 
 <ul>
   <li><a href="/Stylelab/positioning/">Blocks</a></li>
@@ -422,7 +503,7 @@ Get Started | Stylelab  </title>
   <li><a href="/Stylelab/invisibility/">Invisibility classes</a></li>
 </ul>
 
-<p>In the the Stylelab partial CSS files, these are all in <code>layout.css</code>. No other Stylelab partial has <code>@container</code> styles.</p>
+<p>In the the Stylelab partial CSS files, these are all in <code>layout.css</code>. Besides these, only the heading size bump (makes headings slightly larger for larger contaoners/viewports) uses <code>@container</code> styles.</p>
 
 <p>Container query units are used elsewhere in setting a responsive typescale, begger text for <code>reader</code> and <code>display</code>, and for the larger y-axis margin and padding sizes <code>--s-7</code> and <code>--s-8</code>.</p>
           </div>
@@ -430,16 +511,16 @@ Get Started | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -463,6 +544,7 @@ Get Started | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -470,8 +552,9 @@ Get Started | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -479,8 +562,7 @@ Get Started | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -489,9 +571,9 @@ Get Started | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

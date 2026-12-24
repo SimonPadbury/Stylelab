@@ -12,27 +12,27 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
 <p>Flexbox wrap options in Stylelab:</p>
 
 <ul>
-  <li><code>flex</code> — flexbox context</li>
-  <li><code>flex-wrap</code> — allows wrapping of flex items (default is no wrap)</li>
-  <li><code>flex-column</code> — switches flexbox behavior to column(s) (default is row(s))</li>
-  <li><code>flex-row</code> — reverts flexbox behaior to row(s)</li>
-  <li><code>flex-grow-auto</code> – makes flex items fill a row width (or column height), with each item width (or height) depending on its content</li>
-  <code>flex-grow-equal</code> — makes flex items fill a row width (or column height), with each item width a equal fraction of the full row width (or column height)
+  <li><code>.flex</code> — flexbox context</li>
+  <li><code>.flex-wrap</code> — allows wrapping of flex items (default is no wrap)</li>
+  <li><code>.flex-column</code> — switches flexbox behavior to column(s) (default is row(s))</li>
+  <li><code>.flex-row</code> — reverts flexbox behaior to row(s)</li>
+  <li><code>.flex-grow-auto</code> – makes flex items fill a row width (or column height), with each item width (or height) depending on its content</li>
+  <li><code>.flex-grow-equal</code> — makes flex items fill a row width (or column height), with each item width a equal fraction of the full row width (or column height)</li>
 </ul>
 
 <p>Per flex item:</p>
 
 <ul>
-  <li><code>grow</code> — makes a single item width (or height) grow</li>
+  <li><code>.grow</code> — makes a single item width (or height) grow</li>
 </ul>
 
 <p>For flex item positioning, see <a href="{{ baseUrl}}positioning/#universal-justification-and-alignment">universal justification and alignment</a>.</p>
 
 <h2>Setting up a flexbox</h2>
 
-<p>Every utility class above also has container query width tier variants, <code>sm:flex</code>, <code>md:flex</code>, etc.</p>
+<p>Every utility class above also has container query width tier variants, <code>.sm:flex</code>, <code>.md:flex</code>, etc.</p>
 
-<p>The <code>flex</code> wrap sets up a flexbox (usually a row).</p>
+<p>The <code>.flex</code> wrap sets up a flexbox (usually a row).</p>
 
 <div class="my-3 flex">
   <div class="b-thin p-cell bg-surface-inset">One</div>
@@ -57,7 +57,9 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
 `;
 </script>
 
-<p>A gap can be added by including <code>gap-{0, 1, 2, 3, 4, 5, 6}</code> on the flex wrap. The gap utility works for both flex and grid, and it uses the Stylelab’s spacing variables <code>var(--s-{1, 2, 3, 4, 5, 6})</code>.</p>
+<h2>Adding a gap</h2>
+
+<p>A gap can be added by including <code>.gap-{0|1|2|3|4|5|6}</code> on the flex wrap. The gap utility works for both flex and grid, and it uses the Stylelab’s spacing variables <code>var(--s-{1|2|3|4|5|6})</code>.</p>
 
 <p>Example <code>flex gap-4</code>:</p>
 
@@ -68,13 +70,13 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
   <div class="b-thin p-cell bg-surface-inset">Four</div>
 </div>
 
-<p>Add the <code>flex-wrap</code> modifier in you want flex-items to wrap. Add <code>flex-column</code> if you want the flexbox to stack as a column instead of a row.</p>
+<p>Add the <code>.flex-wrap</code> modifier in you want flex-items to wrap. Add <code>flex-column</code> if you want the flexbox to stack as a column instead of a row.</p>
 
 <h2>Growing flex items</h2>
 
 <h3>On the wrap</h3>
 
-<p><code>flex-grow-auto</code> makes flex items expand according to their content, to fill a row (or column) 100%. <code>flex-grow-equal</code> makes the grow equally.</p>
+<p><code>.flex-grow-auto</code> makes flex items expand according to their content, to fill a row (or column) 100%. <code>.flex-grow-equal</code> makes the grow equally.</p>
 
 <p><code>flex-grow-equal</code>:</p>
 
@@ -98,11 +100,13 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
 
 <h2>Components</h2>
 
-<p>Besides the <code>flex / flex-*</code> layout utilities, that you can use the following shortcuts for common design patterns.</p>
+<p>Besides the flex layout utilities, you can use the following components for common design patterns. (Think of these as shortcuts that reduce repetition of flex classes.)</p>
+
+<p>Stylelab’s simple flexbox components have been inspired by Kim Trønnes’s <a href="https://minium.style">Minimum CSS</a>.</p>
 
 <h3>Cluster</h3>
 
-<p><code>cluster</code> aligns items along the midline, and allows them to wrap. It has a built-in gap that you can override using a <code>gap-*</code> utility. Good for clusters of tags and button links. good for use within menu lists and card components where you want even spacing.</p>
+<p><code>.cluster</code> aligns items along the midline, and allows them to wrap. It has a built-in gap that you can override using a <code>.gap-*</code> utility. Good for clusters of tags and button links. good for use within menu lists and card components where you want even spacing.</p>
 
 <div class="demo-stage">
   <div class="cluster">
@@ -135,7 +139,7 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
 
 <h3>Stack</h3>
 
-<p><code>stack</code> is a vertical flexbox with a built-in gap (that you can override). Flex items stretch to 100% of the wrap width.</p>
+<p><code>.stack</code> is a vertical flexbox with a built-in gap (that you can override). Flex items stretch to 100% of the wrap width.</p>
 
 <div class="stack">
   <span class="card">1</span>
@@ -157,3 +161,17 @@ lede: "A highly versatile <code>flex</code> system with base, <code>sm</code>, <
 </div>
 `;
 </script>
+
+<h3>Switcher</h3>
+
+<p>The <code>.switcher</code> layout arranges items horizontally until its container becomes too narrow, then stacks them vertically.</p>
+
+<p>You can adjust switcher’s local token <code>--threshold</code>. The default is <code>--threshold</code> 45rem. And you can override the gap between items using <a href="#adding-a-gap">gap</a> class, as above.</p>
+
+<div class="demo-stage">
+  <div class="switcher">
+    <div class="card">First panel</div>
+    <div class="card">Second panel</div>
+    <div class="card">Third panel</div>
+  </div>
+</div>

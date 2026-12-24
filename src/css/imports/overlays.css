@@ -1,14 +1,5 @@
 /* Background filter and glass */
 
-/* [class*="bg-glass"],
-.bg-filter {
-  background-color: color-mix(
-    in srgb,
-    var(--bgc, transparent) calc(100% - var(--bgt) * 100%),
-    transparent
-  ) !important;
-} */
-
 .bg-filter-1 {
   background-color: color-mix(
     in srgb,
@@ -47,7 +38,12 @@
 
 /* Overlay gradients */
 
-[class*="overlay"] {
+:is(
+  .overlay-slope,
+  .overlay-slope-strong,
+  .overlay-clear-middle,
+  .overlay-vignette
+) {
   position: absolute;
   inset: 0;
   pointer-events: none;

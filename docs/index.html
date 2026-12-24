@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Stylelab  </title>
-  <meta name="description" content="Stylelab is a single CSS file that does most things most people want: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, and a few components.">
+  <meta name="description" content="Stylelab is a single CSS file that does most things most people want: reset, typography, flexbox and grid layouts, forms, decoration, and a few components.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
@@ -25,15 +25,14 @@ Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-3);
+      margin-block: var(--s-5);
       min-inline-size: 320px;
       max-inline-size: 100%;
-      padding: var(--s-2);
-      background-image:
-        linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
+      padding: var(--s-4);
+      background-image: linear-gradient(to right, light-dark(#ddd, #333) 1px, transparent 1px);
       background-size: 1.5rem 1.5rem;
       border: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent);
-      border-radius: var(--s-1);
+      border-radius: var(--s-2);
 
       &::after {
         content: 'RESIZE ME';
@@ -68,9 +67,9 @@ Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -83,7 +82,7 @@ Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -92,12 +91,20 @@ Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -124,6 +131,76 @@ Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow">
       
       
@@ -143,12 +220,12 @@ Stylelab  </title>
   </div>
   <div class="col-1 row-1 self-center relative">
     <div>
-      <p class="mb-4 eyebrow">CSS Framework · version 1-alpha</p>
+      <p class="mb-4 eyebrow">CSS Framework · version 1-alpha-2</p>
       <div class="promo">
         <h1 class="mb-4 t-serif animate-fade-up">Most of what you need.<br> All of it ships.</h1>
       </div>
       <p class="w-lg t-pretty lede animate-fade-up delay-1">
-        Stylelab is a single CSS file that does most of what you need: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, scroll-driven animations, and a few components. Modern CSS, small enough to drop in whole — no purge, no preprocessor, no build step.</p>
+        Designed for website content management systems, blogs, and static sites, Stylelab is a single CSS file that does most things most people want: reset, typography, flexbox and grid layouts, forms, decoration, and a few components. Modern HTML and CSS — no JavaScript required. Small enough to drop in whole — no purge, no preprocessor, no build step.</p>
       <p class="my-6 cluster gap-4 animate-fade-up delay-2">
         <a class="btn ui-brand px-6" href="/Stylelab/start/">Get Started <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
             <path d="M5 12h14"></path>
@@ -158,8 +235,8 @@ Stylelab  </title>
         <a class="ml-1" href="https://github.com/stylelab/stylelab" rel="noopener noreferrer">GitHub
           repository</a>
       </p>
-      <div class="cluster gap-3 animate-fade-up delay-3"><span><strong>43 KB</strong>
-          minified</span><span><strong>10 KB</strong> gzip</span><span><strong>0</strong> dependencies</span></div>
+      <div class="cluster gap-3 animate-fade-up delay-3"><span><strong>50 KB</strong>
+          minified</span><span><strong>11.7 KB</strong> gzip</span><span><strong>0</strong> dependencies</span></div>
     </div>
   </div>
 </section>
@@ -173,7 +250,7 @@ Stylelab  </title>
         <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
       </svg>
       <h2 class="h4 t-serif">Cascade layers</h2>
-      <p class="t-muted">Reset, tokens, base, layout, utilities, components, colors — in that order. Your own CSS, unlayered, always wins.</p>
+      <p>Reset, tokens, base, layout, utilities, components, colors — in that order. Your own CSS, unlayered, always wins.</p>
     </div>
     <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true">
         <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
@@ -182,7 +259,7 @@ Stylelab  </title>
         <path d="M12 22V12"></path>
       </svg>
       <h2 class="h4 t-serif">Container queries</h2>
-      <p class="t-muted">Layouts respond to their parent, not the viewport. Resize a card; the grid inside it
+      <p>Layouts respond to their <code>.container</code> parent, not the viewport. Resize a card; the grid inside it
         reflows.</p>
     </div>
     <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-contrast" aria-hidden="true">
@@ -190,7 +267,7 @@ Stylelab  </title>
         <path d="M12 18a6 6 0 0 0 0-12v12z"></path>
       </svg>
       <h2 class="h4 t-serif">light-dark() + OKLCH</h2>
-      <p class="t-muted">One token file, two themes. Semantic color, relative chroma, no dark: explosion.</p>
+      <p>One token file, two themes. Semantic color, separate tone classes, no <code>dark:</code> explosion.</p>
     </div>
   </div>
 </section>
@@ -215,7 +292,7 @@ Stylelab  </title>
   </div>
 </section>
 
-<section class="wrap-xl pb-7 stack scroll-clip-up">
+<section class="wrap-xl pb-7 stack">
   <p class="eyebrow">Install</p>
   <div class="display">
     <h2 class="t-serif t-balance">One file. Drop it in.</h2>
@@ -235,7 +312,7 @@ Stylelab  </title>
     <footer id="site-footer" class="py-4">
       <div class="wrap-xl bt-thin pt-2">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>      </div>

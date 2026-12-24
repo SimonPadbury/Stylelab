@@ -1,9 +1,9 @@
 ---
 title: "Text basics"
-description: "Stylelab’s HTML typographic elements look good out-of-the-box."
+description: "In Stylelab, text looks good out-of-the-box. Add some utility classes and you’re on your way."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Typography"
-lede: "HTML typographic elements look good out-of-the-box."
+lede: "In Stylelab, text looks good out-of-the-box. Add some utility classes and you’re on your way."
 ---
 
 <h2>Font stacks</h2>
@@ -23,13 +23,13 @@ lede: "HTML typographic elements look good out-of-the-box."
 `;
 </script>
 
-<h2>Classless HTML tags</h2>
+<h2>Unclassed HTML tags</h2>
 
 <p>Stylelab makes HTML typographic elements look good out-of-the-box. Text is a default system sans-serif. Base font size is 100% (usually defaults to 16px). Line height is 1.5. Body copy has <code>text-wrap: pretty</code> so orphans are rare. <a href="#/">Links</a> have a muted underline, not a harsh full stroke.
 
 <p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="{{ baseUrl}}decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
 
-<p>Text flow whitespace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
+<p>Text flow whitespace is added back where you need it — e.g. using <code>.stack</code> utility for lists, and <code>.prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
 
 <div class="demo-stage">
   <article>
@@ -47,11 +47,11 @@ lede: "HTML typographic elements look good out-of-the-box."
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-classless"></code></pre>
+  <pre><code id="code-unclassed"></code></pre>
 </div>
 
 <script>
-  document.getElementById('code-classless').textContent = `
+  document.getElementById('code-unclassed').textContent = `
 <article>
   <h1>Stylelab Typography</h1>
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
@@ -68,7 +68,7 @@ lede: "HTML typographic elements look good out-of-the-box."
 
 <h2>Prose flow whitespace</h2>
 
-<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
+<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>.prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
 
 <p>Here’s the same example again, with <code>prose</code> on the wrap:</p>
 
@@ -104,9 +104,9 @@ lede: "HTML typographic elements look good out-of-the-box."
 
 <h2>Typographic utility classes</h2>
 
-<p>Besides the classless styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
+<p>Besides the unclassed styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>.t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
 
-<p>The <code>t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
+<p>The <code>.t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
 
 <h3>Text sizes</h3>
 
@@ -119,7 +119,7 @@ lede: "HTML typographic elements look good out-of-the-box."
   <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
   <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
   <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
-  <p class="px-4">Classless, normal text</p>
+  <p class="px-4">Unclassed, normal text</p>
   <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
   <p class="t-xs px-4">Utility only <code>t-xs</code></p>
 </div>
@@ -146,34 +146,36 @@ lede: "HTML typographic elements look good out-of-the-box."
 <h3>Font weights</h3>
 
 <ul>
-  <li><code>t-thin</code> — <span class="t-thin">thin</span></li>
-  <li><code>t-normal</code> — <span class="t-normal">normal</span></li>
-  <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
-  <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
-  <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+  <li><code>.t-thin</code> — <span class="t-thin">thin</span></li>
+  <li><code>.t-normal</code> — <span class="t-normal">normal</span></li>
+  <li><code>.t-semibold</code> — <span class="t-semibold">semibold</span></li>
+  <li><code>.t-bold</code> — <span class="t-bold">bold</span></li>
+  <li><code>.t-heavy</code> — <span class="t-heavy">heavy</span></li>
 </ul>
 
 <h3>Tracking</h3>
 
 <ul>
-  <li><code>t-tight</code> — <span class="t-tight">tight tracking</span></li>
+  <li><code>.t-tight</code> — <span class="t-tight">tight tracking</span></li>
   <li>This text has normal tracking</li>
-  <li><code>t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
-  <li><code>t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
-  <li><code>t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
+  <li><code>.t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
+  <li><code>.t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
+  <li><code>.t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
 </ul>
 
 <h3>Text alignment</h3>
 
 <ul>
-  <li><code>t-right</code>, <code>t-center</code>, and <code>t-left</code></li>
+  <li><code>.t-right</code></li>
+  <li><code>.t-center</code></li>
+  <li><code>.t-left</code></li>
 </ul>
 
-<p class="t-left">Text with <code>t-left</code></p>
+<p class="t-left">Text with <code>.t-left</code></p>
 
-<p class="t-center">Text with <code>t-center</code></p>
+<p class="t-center">Text with <code>.t-center</code></p>
 
-<p class="t-right">Text with <code>t-right</code></p>
+<p class="t-right">Text with <code>.t-right</code></p>
 
 <div class="notice ui-info-soft">
   If you require text to align differently depending on its container width, use flexbox <a href="{{ baseUrl }}layout/#positioning-flex-items">flex item positioning</a>.
@@ -188,11 +190,11 @@ lede: "HTML typographic elements look good out-of-the-box."
 <ul>
   <li><a href="">This is a link to nowhere</a> as a demonstration</li>
   <li><a class="t-underline-none" href="">This link has no underline</a> — <code>t-underline-none</code></li>
-  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>t-underline-hover-only</code></li>
+  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>.t-underline-hover-only</code></li>
   <li>Menu wraps:</li>
   <ul>
-    <li><code>links-underline-none</code></li>
-    <li><code>links-underline-hover-only</code></li>
+    <li><code>.links-underline-none</code></li>
+    <li><code>.links-underline-hover-only</code></li>
   </ul>
 </ul>
 

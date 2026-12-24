@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Text basics | Stylelab  </title>
-  <meta name="description" content="Stylelab’s HTML typographic elements look good out-of-the-box.">
+  <meta name="description" content="In Stylelab, text looks good out-of-the-box. Add some utility classes and you’re on your way.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Text basics | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Text basics | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Text basics | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Text basics | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Text basics | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Text basics | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Text basics | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  aria-current="page"  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Text basics | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Text basics</h1>
           </div>
-          <p class="lede t-muted">HTML typographic elements look good out-of-the-box.</p>
+          <p class="lede t-muted">In Stylelab, text looks good out-of-the-box. Add some utility classes and you’re on your way.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -358,13 +436,13 @@ Text basics | Stylelab  </title>
 `;
 </script>
 
-<h2>Classless HTML tags</h2>
+<h2>Unclassed HTML tags</h2>
 
 <p>Stylelab makes HTML typographic elements look good out-of-the-box. Text is a default system sans-serif. Base font size is 100% (usually defaults to 16px). Line height is 1.5. Body copy has <code>text-wrap: pretty</code> so orphans are rare. <a href="#/">Links</a> have a muted underline, not a harsh full stroke.
 
 <p>Margins and paddings have been removed by the CSS reset, so you don’t need to fight them every time you make your own components. <em>That’s why the next demo looks rather tight.</em> You can use <a href="/Stylelab/decoration/">decoration</a> margin and padding utilities to add in whatever whitespace you need, rather than always trim what you never wanted.</p>
 
-<p>Text flow whitespace is added back where you need it — e.g. using <code>stack</code> utility for lists, and <code>prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
+<p>Text flow whitespace is added back where you need it — e.g. using <code>.stack</code> utility for lists, and <code>.prose</code> for general prose — see <a href="#prose-flow-whitespace">prose flow whitespace</a> below.</p>
 
 <div class="demo-stage">
   <article>
@@ -382,11 +460,11 @@ Text basics | Stylelab  </title>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-classless"></code></pre>
+  <pre><code id="code-unclassed"></code></pre>
 </div>
 
 <script>
-  document.getElementById('code-classless').textContent = `
+  document.getElementById('code-unclassed').textContent = `
 <article>
   <h1>Stylelab Typography</h1>
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odit reprehenderit quibusdam eaque eveniet vero sapiente quam eos numquam voluptates aut voluptate dolore, aliquid quos quis dolorem sunt! Praesentium, labore rem?</p>
@@ -403,7 +481,7 @@ Text basics | Stylelab  </title>
 
 <h2>Prose flow whitespace</h2>
 
-<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
+<p>When you want prose whitespace (negative space, including extra space before headings), wrap your artcle content in <code>.prose</code>. This utility is based on <a href="https://piccalil.li/blog/my-favourite-3-lines-of-css/">Andy Bell’s typographic flow utility class</a> and Kevin Powell’s prose primitive, <a href="https://www.youtube.com/watch?v=CU8Plk-53RU">[YouTube] Three CSS patterns I use in every project</a>.</p>
 
 <p>Here’s the same example again, with <code>prose</code> on the wrap:</p>
 
@@ -439,9 +517,9 @@ Text basics | Stylelab  </title>
 
 <h2>Typographic utility classes</h2>
 
-<p>Besides the classless styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
+<p>Besides the unclassed styling, Stylelab contains literally dozens text utilities, most of which are prefixed with <code>.t-</code>. Most are inline classes (but can be used as wrap classes, because of inheritance); some can only be used as wrappes.</p>
 
-<p>The <code>t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
+<p>The <code>.t-*</code> prefixed classes each add one style — they do one thing. Most are for inline styling, but a few are for <em>wraps</em>, such as <code>display</code>.</p>
 
 <h3>Text sizes</h3>
 
@@ -454,7 +532,7 @@ Text basics | Stylelab  </title>
   <p class="h4 px-4"><code>&lt;h4&gt;</code> tag and utility <code>h4</code></p>
   <p class="h5 px-4"><code>&lt;h5&gt;</code> tag and utility <code>h5</code></p>
   <p class="h6 px-4"><code>&lt;h6&gt;</code> tag and utility <code>h6</code></p>
-  <p class="px-4">Classless, normal text</p>
+  <p class="px-4">Unclassed, normal text</p>
   <p class="t-sm px-4"><code>small</code> tag and utility <code>t-sm</code></p>
   <p class="t-xs px-4">Utility only <code>t-xs</code></p>
 </div>
@@ -481,34 +559,36 @@ Text basics | Stylelab  </title>
 <h3>Font weights</h3>
 
 <ul>
-  <li><code>t-thin</code> — <span class="t-thin">thin</span></li>
-  <li><code>t-normal</code> — <span class="t-normal">normal</span></li>
-  <li><code>t-semibold</code> — <span class="t-semibold">semibold</span></li>
-  <li><code>t-bold</code> — <span class="t-bold">bold</span></li>
-  <li><code>t-heavy</code> — <span class="t-heavy">heavy</span></li>
+  <li><code>.t-thin</code> — <span class="t-thin">thin</span></li>
+  <li><code>.t-normal</code> — <span class="t-normal">normal</span></li>
+  <li><code>.t-semibold</code> — <span class="t-semibold">semibold</span></li>
+  <li><code>.t-bold</code> — <span class="t-bold">bold</span></li>
+  <li><code>.t-heavy</code> — <span class="t-heavy">heavy</span></li>
 </ul>
 
 <h3>Tracking</h3>
 
 <ul>
-  <li><code>t-tight</code> — <span class="t-tight">tight tracking</span></li>
+  <li><code>.t-tight</code> — <span class="t-tight">tight tracking</span></li>
   <li>This text has normal tracking</li>
-  <li><code>t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
-  <li><code>t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
-  <li><code>t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
+  <li><code>.t-loose-1</code> — <span class="t-loose-1">loose tracking 1</span></li>
+  <li><code>.t-loose-2</code> — <span class="t-loose-2">loose tracking 2</span></li>
+  <li><code>.t-loose-3</code> — <span class="t-loose-3">loose tracking 3</span></li>
 </ul>
 
 <h3>Text alignment</h3>
 
 <ul>
-  <li><code>t-right</code>, <code>t-center</code>, and <code>t-left</code></li>
+  <li><code>.t-right</code></li>
+  <li><code>.t-center</code></li>
+  <li><code>.t-left</code></li>
 </ul>
 
-<p class="t-left">Text with <code>t-left</code></p>
+<p class="t-left">Text with <code>.t-left</code></p>
 
-<p class="t-center">Text with <code>t-center</code></p>
+<p class="t-center">Text with <code>.t-center</code></p>
 
-<p class="t-right">Text with <code>t-right</code></p>
+<p class="t-right">Text with <code>.t-right</code></p>
 
 <div class="notice ui-info-soft">
   If you require text to align differently depending on its container width, use flexbox <a href="/Stylelab/layout/#positioning-flex-items">flex item positioning</a>.
@@ -523,11 +603,11 @@ Text basics | Stylelab  </title>
 <ul>
   <li><a href="">This is a link to nowhere</a> as a demonstration</li>
   <li><a class="t-underline-none" href="">This link has no underline</a> — <code>t-underline-none</code></li>
-  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>t-underline-hover-only</code></li>
+  <li><a class="t-underline-hover-only" href="">This link has no underline unless hovered</a> — <code>.t-underline-hover-only</code></li>
   <li>Menu wraps:</li>
   <ul>
-    <li><code>links-underline-none</code></li>
-    <li><code>links-underline-hover-only</code></li>
+    <li><code>.links-underline-none</code></li>
+    <li><code>.links-underline-hover-only</code></li>
   </ul>
 </ul>
 
@@ -537,16 +617,16 @@ Text basics | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -570,6 +650,7 @@ Text basics | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -577,8 +658,9 @@ Text basics | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -586,8 +668,7 @@ Text basics | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -596,9 +677,9 @@ Text basics | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

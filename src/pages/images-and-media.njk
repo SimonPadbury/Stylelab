@@ -1,0 +1,149 @@
+---
+title: "Images and media"
+description: "Utilities for controlling images and other visual media."
+layout: "_includes/layout-with-sidebar.njk"
+category: "Decoration"
+lede: "Utilities for controlling images and other visual media."
+---
+
+<p>In Stylelab, all image and video tags are set as blocks with a max-inline-size of 100% and auto height, so that they are intrinsically responsive. They won’t break your layout, or cause a horizontal scroll.</p>
+
+<h2>Image contain and cover</h2>
+
+<p><code>.img-contain</code> and <code>.img-cover</code> are designed for use on an <code>&lt;img src=""&gt;</code> tag. For both, the image is made to grow or shrink (from the center middle) relative to the dimensions required in the HTML or CSS, until the image is contained within, or covers, the rectangular area.</p>
+
+<p>In the examples below, the image is twice as tall as it is wide. But they are each set into a square.</p>
+
+<div class="my-6 grid sm:equal-2-cols gap-4">
+  <div class="ratio-1x1 relative bg-ink bg-500">
+    <img class="inset-0 img-contain" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-contain</code></div>
+  </div>
+  <div class="ratio-1x1 relative">
+    <img class="inset-0 img-cover" src="https://picsum.photos/id/237/200/400" alt="">
+    <div class="absolute top-0 z-1 p-2"><code>img-cover</code></div>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-cover"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-cover').textContent = `<div class="ratio-1x1 relative">
+  <img class="inset-0 img-cover" src="" alt="">
+</div>
+`;
+</script>
+
+<p>Suppose the focal point of your image is not center-middle? Or, what if you’re creating a full background covered hero where you want your title to the left and image focal point to the right? Then for <code>.img-cover</code>, there are a full set of alternatives: </p>
+
+<div class="w-md mx-auto grid equal-3-cols gap-4">
+  <div class="p-cell"><code>img-cover-tl</code></div>
+  <div class="p-cell"><code>img-cover-t</code></div>
+  <div class="p-cell"><code>img-cover-tr</code></div>
+  <div class="p-cell"><code>img-cover-ml</code></div>
+  <div class="p-cell"><code>img-cover</code></div>
+  <div class="p-cell"><code>img-cover-mr</code></div>
+  <div class="p-cell"><code>img-cover-bl</code></div>
+  <div class="p-cell"><code>img-cover-bm</code></div>
+  <div class="p-cell"><code>img-cover-br</code></div>
+</div>
+
+<h2>Audio and video</h2>
+
+<p>The user’s browser has native audio and video controls. There’s no need to reinvent the wheel.</p>
+
+<div class="grid md:equal-2-cols gap-6">
+  <div class="stack">
+    <p>Audio controls:</p><audio controls=""></audio>
+  </div>
+  <div class="stack">
+    <p>Video controls:</p><video controls=""></video>
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-audio-and-video"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-audio-and-video').textContent = `<audio controls=""></audio>
+  
+<video controls=""></video>
+`;
+</script>
+
+<h2>Media component</h2>
+
+<p>The <code>.media</code> wrapper class imposes a 16×9 aspect ratio constraint and some other styles that make it easy to set up media tiles and galleries.</p>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-media"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-media').textContent = `<div class="media">
+  <video controls="">video</video>
+</div>
+`;
+</script>
+
+<p>You can override the <code>.media</code> content <code>--media-ratio</code> and the <code>--media-fit</code>.</p>
+
+<div class="my-6 w-sm" style="border: 1px dashed orange;">
+  <div class="media" style="--media-ratio: 4 / 3; --media-fit: contain">
+    <img src="https://picsum.photos/id/48/200/200" alt="Image">
+  </div>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-media-2"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-media-2').textContent = `<!-- Example overriding aspect ratio and image fit -->
+<div
+  class="media"
+  style="--media-ratio: 4 / 3; --media-fit: contain"
+>
+  <img src="laptop.jpg" alt="Laptop on a table">
+</div>
+`;
+</script>
+
+<h2>Avatar component</h2>
+
+<p>The <code>.avatar</code> wrapper class imposes a 1×1 aspect ratio and a circular (pill) shape, and a <code>--avatar-size</code> of <code>--square-2</code> that’s good for sitting beside 2 lines of detault text.</p>
+
+<div class="my-6 cluster">
+  <span class="avatar">
+    <img src="https://picsum.photos/id/64/200/200" alt="Image">
+  </span>
+
+  <span class="avatar" aria-label="Person’s Name">
+    PN
+  </span>
+</div>
+
+<div class="code-block">
+  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
+  <pre><code id="code-avatar"></code></pre>
+</div>
+
+<script>
+  document.getElementById('code-avatar').textContent = `<span class="avatar">
+  <img src="person.jpg" alt="">
+</span>
+
+<!--OR-->
+
+<span class="avatar" aria-label="Person’s Name">
+  PN
+</span>
+`;
+</script>

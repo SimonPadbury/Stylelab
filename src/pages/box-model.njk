@@ -1,9 +1,9 @@
 ---
-title: "Spacing, borders, etc."
-description: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for the grid system and hiding elements."
+title: "Spacing and borders"
+description: "Margins, paddings, borders, rounded corners, and box-shadows."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Decoration"
-lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Override root variables as you like. If you need a one-off class, write CSS — unlayered rules beat anything here."
+lede: "Margins, paddings, borders, rounded corners, and box-shadows."
 ---
 
 <h2>Spacing</h2>
@@ -26,8 +26,8 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
   --s-4: 1rem;
   --s-5: 1.5rem;
   --s-6: 2rem;
-  --s-7: calc(3rem + var(--fluid) * 1rem);
-  --s-8: calc(4rem + var(--fluid) * 2rem);
+  --s-7: calc(3rem + var(--fluid) * 1rem); /* 3rem → 4rem */
+  --s-8: calc(4rem + var(--fluid) * 2rem); /* 4rem → 8rem */
   --s-cell: var(--s-3) var(--s-4);
   --s-prose: 1em;
   --s-list: 0.5em;
@@ -37,7 +37,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 `;
 </script>
 
-<p>Many of these spacing tokens are used in Stylelab’s decoration classes. A few are only used in setting up classless styles. <code>--s-prose</code> is used in setting up whitespace between block elements wrapped in the <a href="{{ baseUrl }}typography/#prose-flow-whitespace">prose flow whitespace</a> component class. <code>--s-cell</code> is used in table cells, buttons, and form input fields.</p>
+<p>Many of these spacing tokens are used in Stylelab’s decoration classes. A few are only used in setting up unclassed styles. <code>--s-prose</code> is used in setting up whitespace between block elements wrapped in the <a href="{{ baseUrl }}typography/#prose-flow-whitespace">prose flow whitespace</a> component class. <code>--s-cell</code> is used in table cells, buttons, and form input fields.</p>
 
 <table class="table my-6">
   <thead>
@@ -73,7 +73,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
       <td>
         <div class="pb-3 px-2 bg-info"></div>
       </td>
-      <td>table cells, badges, form controls</td>
+      <td>tags, cards</td>
     </tr>
     <tr>
       <td><code>--s-4</code></td>
@@ -91,7 +91,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
       <td>
         <div class="pb-5 px-2 bg-info"></div>
       </td>
-      <td>card padding, normal grid gaps</td>
+      <td>normal grid gaps</td>
     </tr>
     <tr>
       <td><code>--s-6</code></td>
@@ -129,14 +129,14 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Box_Model/Introduction_to_the_CSS_box_model">Box model</a> spacing. Utility options are:</p>
 
 <ul>
-  <li>Margins: <code>m-{0|1|2|3|4}</code>, <code>m{t|r|b|l|x|y}-{0|1|2|3|4}</code>
+  <li>Margins: <code>.m-{0|1|2|3|4}</code>, <code>.m{t|r|b|l|x|y}-{0|1|2|3|4}</code>
     <ul>
-      <li>Plus <code>m{t|b|y}-{7|8)</code> for section y-axis margins</li>
+      <li>Plus <code>.m{t|b|y}-{7|8)</code> for section y-axis margins</li>
     </ul>
   </li>
-  <li>Paddings: <code>p-{0|1|2|3|4}</code>, <code>p{t|r|b|l|x|y}-{0|1|2|3|4}</code>
+  <li>Paddings: <code>.p-{0|1|2|3|4}</code>, <code>.p{t|r|b|l|x|y}-{0|1|2|3|4}</code>
     <ul>
-      <li>Plus <code>p{t|b|y}-{7|8)</code> for section y-axis padding</li>
+      <li>Plus <code>.p{t|b|y}-{7|8)</code> for section y-axis padding</li>
     </ul>
   </li>
 </ul>
@@ -146,34 +146,27 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 <p>Extras:</p>
 
 <ul>
-  <li>Margins:<code>m{t|r|b|l|x|y}-auto</code> — for pushing inside a flexbox. <code>mx-auto</code> is also good for margin auto-centering.</li>
-  <li>Paddings:
-    <ul>
-      <li><code>p-cell</code> — adds <code>padding: 0.5rem 1rem</code> e.g. for creating menus. Same as the padding for table cells and buttons.</li>
-      <li><code>{py|pt|pb}-{hero|section}</code> – extra-wide padding for layout hero or sections</li>
-    </ul>
-  </li>
+  <li>Margins:<code>.m{t|r|b|l|x|y}-auto</code> — for pushing any element that is smaller (in width or height) tha its wrapping element. <code>mx-auto</code> is also a well-known technique for centering a layout.</li>
+  <li>Paddings: <code>.p-cell</code> — adds <code>padding: 0.5rem 1rem</code> e.g. for creating menus. Same as the padding for table cells and buttons.</li>
 </ul>
 
 <h2>Borders</h2>
 
-<p>Stylelab provides three thicknesses of border (from corresponding tokens), plus a <code>b-0</code> zero border override.</p>
+<p>Stylelab provides three thicknesses of border (from corresponding tokens), plus a <code>.b-0</code> zero border override.</p>
 
 <div class="my-6 auto-grid">
-  <div class="b-thin p-1"><code>b-thin</code> (1px)</div>
-  <div class="b-thick p-1"><code>b-thick</code> (4px)</div>
-  <div class="b-heavy p-1"><code>b-heavy</code> (8px)</div>
+  <div class="b-thin p-1"><code>.b-thin</code> (1px)</div>
+  <div class="b-thick p-1"><code>.b-thick</code> (4px)</div>
+  <div class="b-heavy p-1"><code>.b-heavy</code> (8px)</div>
 </div>
 
-<p>Each side can be declared separately, as <code>b{t, r, b, l}-{thin, thick-heavy}</code>.</p>
+<p>Each side can be declared separately, as <code>.b{t, r, b, l}-{thin|thick|heavy}</code>.</p>
 
-<p><code>b-currentColor</code> (or <code>b-currentcolor</code> will set the border color same as the text color. For more colors see <a href="{{ baseUrl }}color/#color-utility-classes">color utility classes</a>.</p>
+<p><code>.b-currentcolor</code> will set the border color same as the text color. For more colors see <a href="{{ baseUrl }}color/#color-utility-classes">color utility classes</a>.</p>
 
 <h2>Rounded corners</h2>
 
 Border radii for four all corners using stylelab spacing tokens, plus <code>r-pill</code>.</p>
-
-<p>The Stylelab default <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape">corner-shape</a> is <code>squircle</code>. This has been applied using the token <code>--corner-shape</code> to the universal box-sizing border-box reset. (Older browser will simply get the circular border radius.)</p>
 
 <div class="my-6 grid sm:equal-3-cols md:equal-6-cols gap-2 t-center">
   <div class="ratio-16x9 b-thin r-1 p-4 midfield bg-surface-raised"><code>r-1</code></div>
@@ -185,7 +178,7 @@ Border radii for four all corners using stylelab spacing tokens, plus <code>r-pi
   <div class="ratio-16x9 b-thin r-pill p-4 midfield bg-surface-raised"><code>r-pill</code></div>
 </div>
 
-<p>Use <code>r-pill</code> on a square, and you get a circle.</p>
+<p>Use <code>.r-pill</code> on a square, and you get a circle.</p>
 
 <div class="my-6 cluster">
   <div class="b-thin square-1 r-pill bg-surface-raised"></div>
@@ -198,41 +191,45 @@ Border radii for four all corners using stylelab spacing tokens, plus <code>r-pi
 <p>Three levels of outset box shadow (with corresponding tokens <code>--bs-1</code>, <code>--bs-2</code>, and <code>--bs-3</code>) to indicate three layers of “lift”. The shadows are cast more darkly for the dark theme. Also, the top edge appears to catch the light by a subtle shine (light inset shadow), that will be visible in dark mode.</p>
 
 <div class="my-6 cluster gap-6">
-  <div class="square-3 bs-n1 p-1 midfield">bs-n1</div>
-  <div class="square-3 bs-1 p-1 midfield">bs-1</div>
-  <div class="square-3 bs-2 p-1 midfield">bs-2</div>
-  <div class="square-3 bs-3 p-1 midfield">bs-3</div>
+  <div class="square-3 bs-n1 p-1 midfield">.bs-n1</div>
+  <div class="square-3 bs-1 p-1 midfield">.bs-1</div>
+  <div class="square-3 bs-2 p-1 midfield">.bs-2</div>
+  <div class="square-3 bs-3 p-1 midfield">.bs-3</div>
 </div>
 
 <p>Box shadows paired with thin border <code>b-thin</code> — and <code>hover:</code> prefix variants:</p>
 
 <div class="my-6 cluster gap-6">
-  <div class="square-3 b-thin bs-n1 p-1 midfield">bs-1</div>
-  <div class="square-3 b-thin bs-1 p-1 midfield">bs-1</div>
-  <div class="square-3 b-thin bs-2 p-1 midfield">bs-2</div>
-  <div class="square-3 b-thin bs-3 p-1 midfield">bs-3</div>
-  <div class="square-3 b-thin hover:bs-n1 p-1 midfield">hover:<br>bs-n1</div>
-  <div class="square-3 b-thin hover:bs-1 p-1 midfield">hover:<br>bs-1</div>
-  <div class="square-3 b-thin hover:bs-2 p-1 midfield">hover:<br>bs-2</div>
-  <div class="square-3 b-thin hover:bs-3 p-1 midfield">hover:<br>bs-3</div>
+  <div class="square-3 b-thin bs-n1 p-1 midfield">.bs-1</div>
+  <div class="square-3 b-thin bs-1 p-1 midfield">.bs-1</div>
+  <div class="square-3 b-thin bs-2 p-1 midfield">.bs-2</div>
+  <div class="square-3 b-thin bs-3 p-1 midfield">.bs-3</div>
+  <div class="square-3 b-thin hover:bs-n1 p-1 midfield">.hover:<br>bs-n1</div>
+  <div class="square-3 b-thin hover:bs-1 p-1 midfield">.hover:<br>bs-1</div>
+  <div class="square-3 b-thin hover:bs-2 p-1 midfield">.hover:<br>bs-2</div>
+  <div class="square-3 b-thin hover:bs-3 p-1 midfield">.hover:<br>bs-3</div>
 </div>
 
 <p>Usage ideas:</p>
 
 <ul>
-  <li><code>bs-n1</code> (negative 1) is good for use on wells and drop-zones, that require an inset shadow.</li>
-  <li><code>bs-1</code> is good for use on cards.</li>
-  <li><code>bs-2</code> is good for use on dropdown menu panels.</li>
-  <li><code>hover:bs-1</code> is good to use on a <a href="{{ baseUrl }}components/#panel-links">panel link</a> (if you had not already used <code>bs-1</code>; in which case try <code>hover:bs-2</code>).</li>
-  <li>In dark mode, box shadows are darker but they are still more subtle because everything is dark. So you will want to show layering by using a lighter background color — <code>bg-surface-raised</code> (and more, if required)</li>
+  <li><code>.bs-n1</code> (negative 1) is good for use on wells and drop-zones, that require an inset shadow.</li>
+  <li><code>.bs-1</code> is good for use on cards.</li>
+  <li><code>.bs-2</code> is good for use on dropdown menu panels.</li>
+  <li><code>.hover:bs-1</code> is good to use on a <a href="{{ baseUrl }}components/#panel-links">panel link</a> (if you had not already used <code>.bs-1</code>; in which case try <code>.hover:bs-2</code>).</li>
+  <li>In dark mode, box shadows are darker but they are still more subtle because everything is dark. So you will want to show layering by using a lighter background color — <code>.bg-surface-raised</code> (and more, if required)</li>
 </ul>
 
 <h3>Hover state using inset shadow</h3>
 
-<p><code>hover-state</code> has the visual effect of <strong>darkening an element background</strong> in light mode, and <strong>lightening an element background</strong> in dark mode, on hover. This effect is already built into <a href="{{ baseUrl}}buttons/">buttons</a> and <code>table-rows-hover</code>.</p>
+<p>Stylelab uses a full-cover almost transparent inset shadow that appears on hover to provide a visual signal of <em>hover-state</em>. The <code>.hover-state</code> utility class’s inset shadow darkens an element’s background in light mode, and lightens an element background in dark mode.</p>
 
 <p><code>hover:bs-1</code>, <code>hover:bs-2</code>, and <code>hover:bs-3</code>:</p>
 
 <div class="my-6 cluster gap-2">
-  <div class="ratio-4x3 b-thin hover-state p-3 t-balance t-center midfield" style="width: 256px;">Hover over me to see the hover-state</div>
+  <div class="ratio-4x3 b-thin hover-state p-3 t-balance t-center midfield" style="width: 256px;">
+    <p>Hover over me to see the <code>.hover-state</code></p>
+  </div>
 </div>
+
+<p>This same hover-state effect is already built into <a href="{{ baseUrl}}buttons/">buttons</a> and <code>.table-rows-hover</code>.</p>

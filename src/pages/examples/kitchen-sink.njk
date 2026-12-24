@@ -22,8 +22,8 @@ layout: "_includes/layout-basic.njk"
         <a href="#layout" class="btn btn-sm btn-simple">Layout</a>
         <a href="#colors" class="btn btn-sm btn-simple">Colors</a>
         <a href="#decoration" class="btn btn-sm btn-simple">Decoration</a>
-        <a href="#motion" class="btn btn-sm btn-simple">Motion</a>
         <a href="#interactive" class="btn btn-sm btn-simple">Interactive</a>
+        <a href="#motion" class="btn btn-sm btn-simple">Motion</a>
       </nav>
     </div>
   </nav>
@@ -46,22 +46,23 @@ layout: "_includes/layout-basic.njk"
         <div class="mb-4">
           <h3>Headings</h3>
           <div class="w-md mx-auto">
-            <div class="h1">Heading 1 <code class="t-sm">.h1</code></div>
-            <div class="h2">Heading 2 <code class="t-sm">.h2</code></div>
-            <div class="h3">Heading 3 <code class="t-sm">.h3</code></div>
-            <div class="h4">Heading 4 <code class="t-sm">.h4</code></div>
-            <div class="h5">Heading 5 <code class="t-sm">.h5</code></div>
-            <div class="h6">Heading 6 <code class="t-sm">.h6</code></div>
+            <div><span class="h1 t-ink-heading">Heading 1</span> <code class="t-sm">.h1</code></div>
+            <div><span class="h2 t-ink-heading">Heading 2</span> <code class="t-sm">.h2</code></div>
+            <div><span class="h3 t-ink-heading">Heading 3</span> <code class="t-sm">.h3</code></div>
+            <div><span class="h4 t-ink-heading">Heading 4</span> <code class="t-sm">.h4</code></div>
+            <div><span class="h5 t-ink-heading">Heading 5</span> <code class="t-sm">.h5</code></div>
+            <div><span class="h6 t-ink-heading">Heading 6</span> <code class="t-sm">.h6</code></div>
           </div>
         </div>
 
         <div class="my-6 prose">
           <h3>Paragraphs &amp; flow</h3>
-          <p class="lede">Lead text with <code>lede</code>. The Stylelab reset removes default margins. Use the <code>prose</code> utility on a parent to restore readable vertical rhythm between typographic blocks.</p>
-          <p>Regular paragraph. Base font is system <code>ui-sans-serif</code>. Switch to the serif stack with <code>t-serif</code>, or the monospaced stack using <code>t-mono</code>.</p>
-          <p class="t-serif">This paragraph uses <code>t-serif</code> and therefore the serif font stack.</p>
-          <p class="t-mono">This paragraph uses <code>t-mono</code> and therefore the mono font stack.</p>
-          <p class="t-sm">Small text via <code>t-sm</code>.</p>
+          <p class="lede">Lead text with <code>.lede</code>. The Stylelab reset removes default margins. Use the <code>.prose</code> utility on a parent to restore readable vertical rhythm between typographic blocks.</p>
+          <p>Regular paragraph. Base font is system <code>ui-sans-serif</code> (this can also be set with <code>.t-sans</code>). Switch to the serif stack with <code>.t-serif</code>, or the monospaced stack with <code>.t-mono</code>.</p>
+          <p class="t-serif">This paragraph uses <code>.t-serif</code> and therefore the serif font stack.</p>
+          <p class="t-mono">This paragraph uses <code>.t-mono</code> and therefore the mono font stack.</p>
+          <p class="t-sm">Small text with <code>.t-sm</code>.</p>
+          <p class="t-xs">Extra-small text with <code>.t-xs</code>.</p>
         </div>
 
         <div class="my-6 prose">
@@ -86,7 +87,7 @@ layout: "_includes/layout-basic.njk"
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </blockquote>
 
-          <p><code>pullquote</code> utility class for featuring your own key statements:</p>
+          <p><code>.pullquote</code> utility class for featuring your own key statements:</p>
           <p class="pullquote">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </p>
@@ -151,7 +152,7 @@ layout: "_includes/layout-basic.njk"
 
         <div class="my-6 prose">
           <h3>Table</h3>
-          <p><code>table-lined</code></p>
+          <p><code>.table-lined</code></p>
           <div class="overflow-x-auto">
             <table class="table table-lined table-fixed">
               <thead>
@@ -207,9 +208,9 @@ layout: "_includes/layout-basic.njk"
 
         <div class="my-6 prose">
           <h3>Text alignment</h3>
-          <p class="t-left">Left aligned (default / <code>t-left</code>)</p>
-          <p class="t-center">Center aligned (<code>t-center</code>)</p>
-          <p class="t-right">Right aligned (<code>t-right</code>)</p>
+          <p class="t-left">Left aligned (default / <code>.t-left</code>)</p>
+          <p class="t-center">Center aligned (<code>.t-center</code>)</p>
+          <p class="t-right">Right aligned (<code>.t-right</code>)</p>
         </div>
       </div>
 
@@ -223,30 +224,34 @@ layout: "_includes/layout-basic.njk"
           <p>With some normal paragraph text below the heading.</p>
         </div>
 
-        <p><code>reader</code></p>
+        <p><code>.reader</code></p>
         <div class="b-thin p-cell reader prose">
           <h1>A Reader Heading in a Large Wrapper</h1>
           <p>With some reader paragraph text below the heading.</p>
         </div>
 
-        <p><code>display</code></p>
+        <p><code>.display</code></p>
         <div class="b-thin p-cell display prose">
           <h1>A Display Heading in a Large Wrapper</h1>
           <p>With some display paragraph text below the heading.</p>
         </div>
 
-        <p><code>promo</code></p>
+        <p><code>.promo</code></p>
         <div class="b-thin p-cell promo prose">
           <h1>A Promo Heading in a Large Wrapper</h1>
           <p>With some promo paragraph text below the heading.</p>
         </div>
 
 
-        <p class="w-md"><strong>Note:</strong> <code>reader</code> and <code>display</code> use the container-query based <code>--fluid</code> clamp ramp. This means that they are smaller in a narrower container. E.g. in the split-2-columns layout below.</p>
+        <p class="w-md"><strong>Note:</strong> <code>.reader</code> and <code>.display</code> use the container-query based <code>--fluid</code> clamp ramp. This means that they are smaller in a narrower container. E.g. The text column in the split-2-columns layout below has <code>.container</code>.</p>
 
         <div class="grid md:equal-2-cols gap-6">
           <div class="content-center container">
             <div class="stack gap-2">
+              <div class="promo prose">
+                <h1>A Promo Heading in a Large Wrapper</h1>
+                <p>With some display paragraph text below the heading.</p>
+              </div>
               <div class="display prose">
                 <h1>A Display Heading in a Large Wrapper</h1>
                 <p>With some display paragraph text below the heading.</p>
@@ -262,7 +267,7 @@ layout: "_includes/layout-basic.njk"
             </div>
           </div>
           <div>
-            <div class="ratio-1x1" style="background: linear-gradient(135deg, var(--warning), var(--info));"></div>
+            <div class="ratio-1x1" style="background: linear-gradient(45deg, var(--warning), var(--info));"></div>
           </div>
         </div>
       </div>
@@ -401,9 +406,8 @@ layout: "_includes/layout-basic.njk"
 
         <div class="cluster mb-3">
           <button type="button" class="btn-sm">btn-sm</button>
-          <button type="button" class="t-sm">t-sm</button>
           <button type="button">Default</button>
-          <button type="button" class="t-lg">t-lg</button>
+          <button type="button" class="btn-lg">btn-lg</button>
         </div>
 
         <h3>Full-width (<code>w-100%</code>)</h3>
@@ -415,13 +419,14 @@ layout: "_includes/layout-basic.njk"
         <h3>Coloured buttons</h3>
         <p>Buttons auto-darken (light theme) or lighten (dark theme) on hover — no extra hover classes required for solid buttons.</p>
         <div class="flex gap-1 flex-wrap mb-3">
+          <button type="button">Default</button>
+          <button type="button" class="ui-inverse">Inverse</button>
           <button type="button" class="ui-brand">Brand</button>
           <button type="button" class="ui-accent">Accent</button>
           <button type="button" class="ui-info">Info</button>
           <button type="button" class="ui-success">Success</button>
           <button type="button" class="ui-warning">Warning</button>
           <button type="button" class="ui-danger">Danger</button>
-          <a href="#/" class="btn btn-outline ui-success">Success outline</a>
         </div>
 
         <h3>Pill &amp; icon-style</h3>
@@ -435,35 +440,35 @@ layout: "_includes/layout-basic.njk"
             </svg>
           </button>
         </div>
-        <p>Put <code>p-0</code> on a button if you want it square, and <code>r-pill</code> if you want it circular.</p>
+        <p>Put <code>.p-0</code> on a button if you want it square, and <code>.r-pill</code> if you want it circular.</p>
       </div>
     </section>
 
     <!-- ===================== LAYOUT ===================== -->
 
     <section id="layout" class="pb-7">
-      <div class="wrap-xl prose">
+      <div class="wrap prose">
         <h2>Layout</h2>
 
         <h3>Wrappers</h3>
-        <p>This page uses <code>.wrap-xl</code> (max-width 90rem (1440px)). Variants: <code>wrap-lg</code> (max-width 64rem (1024px)); <code>wrap-md</code> (max-width: 45rem (720px)); <code>wrap-sm</code> (max-width: 28rem (448px)). Wrappers have inline-axis auto centering, and for container widths less than the max-width, a little side whitespace.</p>
+        <p>This block uses <code>.wrap</code> (max-width 90rem (1440px); a.k.a. <code>.wrap-xl</code>). Others: <code>.wrap-lg</code> (max-width 64rem (1024px)); <code>.wrap-md</code> (max-width: 45rem (720px)); <code>.wrap-sm</code> (max-width: 28rem (448px)). Wrappers have inline-axis auto centering, and for container widths less than the max-width, they have a little side whitespace.</p>
 
         <div class="stack">
-          <div class="w-xl mx-auto b-thin p-1 bg-surface-inset"><code>-xl</code></div>
-          <div class="w-lg mx-auto b-thin p-1 bg-surface-inset"><code>-lg</code></div>
-          <div class="w-md mx-auto b-thin p-1 bg-surface-inset"><code>-md</code></div>
-          <div class="w-sm mx-auto b-thin p-1 bg-surface-inset"><code>-sm</code></div>
+          <div class="w-xl mx-auto b-thin p-1 t-bold bg-surface-inset">xl</div>
+          <div class="w-lg mx-auto b-thin p-1 t-bold bg-surface-inset">lg</div>
+          <div class="w-md mx-auto b-thin p-1 t-bold bg-surface-inset">md</div>
+          <div class="w-sm mx-auto b-thin p-1 t-bold bg-surface-inset">sm</div>
         </div>
 
-        <p>The <code>container</code> class only creates a <code>container-query: inline-size</code> context.</p>
+        <p>The <code>.container</code> class only creates a <code>container-query: inline-size</code> context.</p>
 
-        <p>Simple width utilities don't have centering a s side whitespace: <code>w-{xs, sm, md, lg, xl}</code>.</p>
+        <p>Simple width utilities don’t have centering or side whitespace: <code>.w-{xs|sm|md|lg|xl}</code>.</p>
 
         <h3>Flexbox (container query powered)</h3>
         <div class="flex gap-2 mb-2">
           <div class="p-2 b-thin grow bg-surface-inset">grow</div>
-          <div class="p-2 b-thin bg-surface-inset">fixed</div>
-          <div class="p-2 b-thin bg-surface-inset">fixed</div>
+          <div class="p-2 b-thin bg-surface-inset">anything</div>
+          <div class="p-2 b-thin bg-surface-inset">whatever</div>
         </div>
         <div class="flex gap-2 justify-between mb-2">
           <div class="p-2 b-thin bg-surface-inset">space-between</div>
@@ -522,14 +527,14 @@ layout: "_includes/layout-basic.njk"
           <div class="ratio-16x9 b-thin bg-surface-raised bg-100 dark:bg-900 flex flex-center flex-middle">16×9</div>
         </div>
 
-        <h3>Positions</h3>
+        <h3>Absolute positioning</h3>
 
         <div class="w-md mx-auto mb-4 b-thick ratio-16x9 relative">
-          <div class="absolute top-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>top-0</code></div>
-          <div class="absolute right-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>right-0</code></div>
-          <div class="absolute bottom-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>bottom-0</code></div>
-          <div class="absolute left-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>left-0</code></div>
-          <div class="absolute place-center"><code>place-center</code></div>
+          <div class="absolute top-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>.top-0</code></div>
+          <div class="absolute right-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>.right-0</code></div>
+          <div class="absolute bottom-0 w-100% t-center bg-info bg-filter-1 hover-state"><code>.bottom-0</code></div>
+          <div class="absolute left-0 h-100% flex items-center bg-info bg-filter-1 hover-state"><code>.left-0</code></div>
+          <div class="absolute place-center"><code>.place-center</code></div>
         </div>
 
         <h3>Squares &amp; circles</h3>
@@ -537,7 +542,7 @@ layout: "_includes/layout-basic.njk"
           <div class="square-1 b-thin bg-info bg-200 dark:bg-800 midfield">1</div>
           <div class="square-2 b-thin bg-info bg-200 dark:bg-800 midfield">sq-2</div>
           <div class="square-3 b-thin bg-info bg-200 dark:bg-800 midfield">sq-3</div>
-          <div class="square-3 r-pill bg-success bg-500 t-white midfield">●</div>
+          <div class="square-3 r-pill bg-success bg-500 t-white midfield">circular</div>
         </div>
       </div>
     </section>
@@ -547,16 +552,16 @@ layout: "_includes/layout-basic.njk"
     <section id="colors" class="pb-7">
       <div class="wrap-lg prose">
         <h2>Colors (oklch utilities)</h2>
-        <p>Choose a hue (<code>bg-info</code>, <code>t-success</code>, <code>b-danger</code>…) then a lightness (<code>bg-100</code>…<code>bg-900</code>). Use <code>dark:</code> prefixes to flip lightness for dark mode.</p>
+        <p>Choose a background, text, or border hue (<code>.bg-info</code>, <code>.t-success</code>, <code>.b-danger</code>…) then a tone (<code>.bg-100</code>…<code>.bg-900</code>). Use <code>.dark:</code> prefixes to flip tone for dark mode.</p>
 
         <h3>Base colors</h3>
         <p>Utilities:
         <ul>
-          <li><code>b-{color}</code> / <code>hover:t-{color}</code> — border color</li>
-          <li><code>t-{color}</code> / <code>hover:t-{color}</code> — text color</li>
-          <li><code>bg-{color}</code> / <code>hover:t-{color}</code> — background color</li>
+          <li><code>.b-{color}</code> — border color</li>
+          <li><code>.t-{color}</code> — text color</li>
+          <li><code>.bg-{color}</code> — background color</li>
         </ul>
-        <p><strong>Dark mode aware colors:</strong> surface and ink switch lightness levels depending on light/dark mode. Primary, secondary, and UI colors lighten for dark mode. (Black and white do not change.)</p>
+        <p><strong>Dark mode aware colors:</strong> <code>--surface</code> and <code>--ink</code> switch tone levels depending on light/dark mode.</p>
         <div class="auto-grid gap-1 mb-3" style="--min: 12rem;">
           <div class="b-thin r-1 p-cell ratio-16x9 bg-surface">Surface</div>
           <div class="b-thin r-1 p-cell ratio-16x9 bg-ink t-surface">Ink</div>
@@ -578,15 +583,15 @@ layout: "_includes/layout-basic.njk"
           <div class="b-thin r-1 p-cell ratio-16x9 bg-surface-raised">bg-bg-surface-raised</div>
         </div>
 
-        <h3>Lightness scale</h3>
+        <h3>Tone scale</h3>
 
-        <p>“Out of the box”, color comes with a mid lightness level (that is slightly lighter for dark mode). Pair the color with a lightness level modifier class 100...900. <code>dark:</code> prefix lightess modifiers work for dark mode only</p>
+        <p>“Out of the box”, color comes with a mid tone (that is slightly lighter for dark mode). Pair the color with a tone modifier class 100 → 900. <code>dark:</code> prefix lightess modifiers work for dark mode only. Stylelab tones incorporate lightness and optimizes saturation.</p>
 
-        <p>E.g. <code>t-brand t-700 dark:t-300</code> <span class="t-brand t-500 dark:t-300">— text color based on brand color, but darker for light mode and bighter for dark mode, for legibility.</span></p>
+        <p>E.g. <code>t-brand t-700 dark:t-300</code> <span class="t-brand t-500 dark:t-300">text color based on brand color, but darker for light mode and bighter for dark mode, for legibility.</span></p>
 
-        <p>Lightness levels work for all colors except black and white. Examples:</p>
+        <p>Tone levels work for all colors except black and white. Examples:</p>
 
-        <p><code>bg-surface</code></p>
+        <p><code>.bg-surface</code></p>
 
         <div class="flex flex-grow-auto gap-1">
           <div><code>bg-100</code>
@@ -618,7 +623,7 @@ layout: "_includes/layout-basic.njk"
           </div>
         </div>
 
-        <p><code>bg-ink</code></p>
+        <p><code>.bg-ink</code></p>
 
         <div class="flex flex-grow-auto gap-1">
           <div><code>bg-100</code>
@@ -650,7 +655,7 @@ layout: "_includes/layout-basic.njk"
           </div>
         </div>
 
-        <p><code>bg-success</code></p>
+        <p><code>.bg-success</code></p>
         <div class="flex flex-grow-auto gap-1">
           <div><code>bg-100</code>
             <div class="b-thin r-1 ratio-1x1 bg-success bg-100">&nbsp;</div>
@@ -681,9 +686,9 @@ layout: "_includes/layout-basic.njk"
           </div>
         </div>
 
-        <h3>Dark-mode aware shades</h3>
+        <h3>Dark-mode aware tones</h3>
 
-        <p>These use <code>dark:</code> so they stay readable when the theme flips.</p>
+        <p>E.g. these panels below use <code>.dark:</code> so they stay readable when the theme is flipped.</p>
 
         <div class="my-6 grid gap-4 sm:equal-2-cols md:equal-4-cols">
           <div class="card bg-info bg-300 dark:bg-700">
@@ -723,7 +728,7 @@ layout: "_includes/layout-basic.njk"
 
         <h3>Spacing scale</h3>
 
-        <p>p-1 → p-6 (and matching m-*, gap-*, r-*). Levels 3 &amp; 4 use container-query <code>clamp()</code>. Padding and margin sides are also included, and some extras.</p>
+        <p><code>.p-1</code> → <code>.p-6</code> (and matching <code>.m-*</code>, <code>.gap-*</code>, <code>.r-*</code>). Padding and margin sides are also included, and some extras. Levels 7 &amp; 8 (for y-axis (vertical) marings and paddings only) use container-query <code>clamp()</code>.</p>
 
         <div class="flex gap-2 flex-wrap items-end mb-4">
           <div class="bg-info bg-200 dark:bg-800 p-1">p-1</div>
@@ -744,7 +749,9 @@ layout: "_includes/layout-basic.njk"
           <div class="p-2 bl-heavy b-warning">bl-heavy b-warning</div>
         </div>
 
-        <h3>Rounded corners</h3>
+        <h3>Border radius</h3>
+
+        <p>Rounded corners.</p>
 
         <div class="mb-4 grid gap-2 sm:equal-2-cols md:equal-3-cols">
           <div class="p-2 ratio-16x9 t-black bg-warning bg-300 midfield r-1">rounded</div>
@@ -762,126 +769,6 @@ layout: "_includes/layout-basic.njk"
           <div class="p-3 r-2 bs-2">bs-2</div>
           <div class="p-3 r-2 bs-3">bs-3</div>
         </div>
-      </div>
-    </section>
-
-    <!-- ===================== MOTION ===================== -->
-
-    <section id="motion" class="pb-7">
-      <div class="wrap-xl prose">
-        <h2>Motion</h2>
-
-        <p>Elements animate in as they enter the viewport using scroll-driven CSS animations.</p>
-
-        <h3>Fade and slide</h3>
-
-        <h4>From any side</h4>
-
-        <p>Reveal motions are <strong>to their positions</strong>. So, if you want an element to be revealed <strong>from the left</strong> you need <code>scroll-fade-right</code>, etc.</p>
-
-        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
-          <div class="card scroll-fade-right">
-            <p class="h5">From the left</p>
-            <p class="t-sm"><code>.scroll-fade-right</code></p>
-            <p>Content slides in from the left edge as it enters the viewport.</p>
-          </div>
-          <div class="card scroll-fade-left">
-            <p class="h5">From the right</p>
-            <p class="t-sm"><code>.scroll-fade-left</code></p>
-            <p>Content slides in from the right edge as it enters the viewport.</p>
-          </div>
-          <div class="card scroll-fade-up">
-            <p class="h5">From below</p>
-            <p class="t-sm"><code>.scroll-fade-up</code></p>
-            <p>The classic rise effect — great for almost any block.</p>
-          </div>
-          <div class="card scroll-fade-down">
-            <p class="h5">From above</p>
-            <p class="t-sm"><code>.scroll-fade-down</code></p>
-            <p>Useful for elements that sit near the top of a section.</p>
-          </div>
-        </div>
-
-        <h4>Add a stagger delay</h4>
-
-        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
-          <article class="card reveal stagger-1">
-            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
-            <p class="h5">Card one</p>
-            <p class="t-sm t-muted">Uses <code>.reveal</code></p>
-          </article>
-          <article class="card reveal stagger-2">
-            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--accent), var(--info));"></div>
-            <p class="h5">Card two</p>
-            <p class="t-sm t-muted">Staggered with <code>.stagger-2</code></p>
-          </article>
-          <article class="card reveal stagger-3">
-            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--info), var(--warning));"></div>
-            <p class="h5">Card three</p>
-            <p class="t-sm t-muted">Staggered with <code>.stagger-3</code></p>
-          </article>
-          <article class="card reveal stagger-4">
-            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(135deg, var(--warning), var(--danger));"></div>
-            <p class="h5">Card three</p>
-            <p class="t-sm t-muted">Staggered with <code>.stagger-4</code></p>
-          </article>
-        </div>
-
-        <h3>Zoom, blur, rotate & clip</h3>
-
-        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
-          <div class="card scroll-scale-in">
-            <h3 class="h5">Scale up</h3>
-            <p class="t-sm mb-2"><code>.scroll-scale-in</code></p>
-            <p>Subtle scale from 92% → 100%. Excellent for feature cards and media.</p>
-          </div>
-          <div class="card scroll-blur-in">
-            <h3 class="h5">Blur in</h3>
-            <p class="t-sm mb-2"><code>.scroll-blur-in</code></p>
-            <p>Starts blurred and becomes sharp. Beautiful for large images or quotes.</p>
-          </div>
-          <div class="card scroll-rotate-in">
-            <h3 class="h5">Rotate in</h3>
-            <p class="t-sm mb-2"><code>.scroll-rotate-in</code></p>
-            <p>A gentle rotation + scale. Adds personality without being too flashy.</p>
-          </div>
-          <div class="card scroll-clip-up">
-            <h3 class="h5">Clip up</h3>
-            <p class="t-sm mb-2"><code>.scroll-clip-up</code></p>
-            <p>Reveals with a wipe using <code>clip-path</code>.</p>
-          </div>
-        </div>
-
-        <h3>Fade, zoom and blur</h3>
-
-        <div class="w-lg mx-auto scroll-fade-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(135deg, var(--brand), var(--accent));"><code>scroll-fade</code> <span class="t-white">— unfade in</span></div>
-
-        <div class="w-lg mx-auto scroll-scale-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(135deg, var(--accent), var(--info));"><code>scroll-zoom</code> <span class="t-white">— scale in</span></div>
-
-        <div class="w-lg mx-auto scroll-blur-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(135deg, var(--info), var(--warning));"><code>scroll-blur</code> <span class="t-white">— unblur in</span></div>
-
-        <h3>Parallax</h3>
-
-        <p>Can be used to set up simple scenes.</p>
-
-        <div class="grid gap-3 md:equal-3-cols">
-          <div class="card stack">
-            <p class="h5">No parallax</p>
-            <p>Just normal, no scroll-driven parallax. Use this as a “background” layer.</p>
-          </div>
-          <div class="card stack parallax-slow">
-            <p class="h5">Slow parallax</p>
-            <p class="t-sm"><code>.parallax-slow</code></p>
-            <p>Use this as the “midground” layer.</p>
-          </div>
-          <div class="card stack parallax-fast">
-            <p class="h5">Fast parallax</p>
-            <p class="t-sm"><code>.parallax-fast</code></p>
-            <p>Use this as the “foreground” layer.</p>
-          </div>
-        </div>
-
-
       </div>
     </section>
 
@@ -930,56 +817,130 @@ layout: "_includes/layout-basic.njk"
 
         <h3>Popover, e.g. dropdown menu</h3>
 
-        <p>Powered by the new (2025) native HTML popover API, fully accessible.</p>
+        <p>Powered by the new (baseline-newly-available 2025) native HTML popover API, fully accessible.</p>
 
-        <style>
-          #popover_1 {
-            anchor-name: --popover_1;
-          }
+        <button id="popover_1_trigger" popovertarget="popover_1_dropdown" class="mt-6 mb-4 ui-info">Stylelab dropdown</button>
 
-          #popover_1_menu {
-            position-anchor: --popover_1;
-            top: anchor(--popover_1 bottom);
-            left: anchor(--popover_1 left);
-            min-width: 130px;
-            margin-top: 0;
-          }
-        </style>
-
-        <button id="popover_1" popovertarget="popover_1_menu">Open popover</button>
-
-        <ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover_1">
-          <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 1</a></li>
-          <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 2</a></li>
-          <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 3</a></li>
-        </ul>
+        <div id="popover_1_dropdown" popover class="popover-dropdown r-2 p-4">
+          <ul class="stack list-style-none links-underline-hover-only" role="menu" aria-labelledby="popover_1_trigger">
+            <li><a href="#/" role="menuitem">Link item 1</a></li>
+            <li><a href="#/" role="menuitem">Link item 2 that’s longer</a></li>
+            <li><a href="#/" role="menuitem">Link item 3</a></li>
+          </ul>
+        </div>
 
         <h3>Dialog, e.g. modal</h3>
 
-        <p>Powered by the new (2025) native HTML popover API, fully accessible.</p>
+        <p>Powered by the new (baseline-newly-available 2022) native HTML popover API, fully accessible.</p>
 
-        <button type="button" command="show-modal" commandfor="my-dialog">
-          Open dialog
+        <button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4 ui-info">
+          Native dialog
         </button>
 
-        <dialog id="my-dialog" class="w-sm m-auto bs-3 card prose">
+        <dialog id="my-dialog" class="w-sm m-auto bs-2 card prose">
           <p class="h3">A native dialog</p>
           <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
           <button command="close" commandfor="my-dialog">
             Cancel
           </button>
         </dialog>
+      </div>
+    </section>
 
-        <script>
-          const dialog = document.querySelector('dialog');
+    <!-- ===================== MOTION ===================== -->
 
-          dialog.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-              e.preventDefault();   // try to keep fullscreen in Safari
-              dialog.close();       // still close the dialog
-            }
-          });
-        </script>
+    <section id="motion" class="pb-7">
+      <div class="wrap-xl prose">
+        <h2>Motion</h2>
+
+        <p>Elements animate in as they enter the viewport using scroll-driven CSS animations.</p>
+
+        <h3>Fade and slide</h3>
+
+        <h4>From any side</h4>
+
+        <p>All reveal motions are <strong>to</strong> their positions. So, if you want an element to be revealed from the left, you need <code>scroll-fade-right</code>, etc.</p>
+
+        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
+          <div class="card scroll-fade-right">
+            <p class="h5">From the left</p>
+            <p class="t-sm"><code>.scroll-fade-right</code></p>
+            <p>Content slides in from the left edge as it enters the viewport.</p>
+          </div>
+          <div class="card scroll-fade-left">
+            <p class="h5">From the right</p>
+            <p class="t-sm"><code>.scroll-fade-left</code></p>
+            <p>Content slides in from the right edge as it enters the viewport.</p>
+          </div>
+          <div class="card scroll-fade-up">
+            <p class="h5">From below</p>
+            <p class="t-sm"><code>.scroll-fade-up</code></p>
+            <p>The classic rise effect — great for almost any block.</p>
+          </div>
+          <div class="card scroll-fade-down">
+            <p class="h5">From above</p>
+            <p class="t-sm"><code>.scroll-fade-down</code></p>
+            <p>Useful for elements that sit near the top of a section.</p>
+          </div>
+        </div>
+
+        <h4>Add a stagger delay</h4>
+
+        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
+          <article class="card reveal stagger-1">
+            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
+            <p class="h5">Card one</p>
+            <p class="t-sm t-muted">Uses <code>.reveal</code></p>
+          </article>
+          <article class="card reveal stagger-2">
+            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--accent), var(--info));"></div>
+            <p class="h5">Card two</p>
+            <p class="t-sm t-muted">Staggered with <code>.stagger-2</code></p>
+          </article>
+          <article class="card reveal stagger-3">
+            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--info), var(--warning));"></div>
+            <p class="h5">Card three</p>
+            <p class="t-sm t-muted">Staggered with <code>.stagger-3</code></p>
+          </article>
+          <article class="card reveal stagger-4">
+            <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--warning), var(--danger));"></div>
+            <p class="h5">Card three</p>
+            <p class="t-sm t-muted">Staggered with <code>.stagger-4</code></p>
+          </article>
+        </div>
+
+        <h3>Zoom, blur, rotate & clip</h3>
+
+        <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
+          <div class="card scroll-scale-in">
+            <h3 class="h5">Scale up</h3>
+            <p class="t-sm mb-2"><code>.scroll-scale-in</code></p>
+            <p>Subtle scale from 92% → 100%. Excellent for feature cards and media.</p>
+          </div>
+          <div class="card scroll-blur-in">
+            <h3 class="h5">Blur in</h3>
+            <p class="t-sm mb-2"><code>.scroll-blur-in</code></p>
+            <p>Starts blurred and becomes sharp. Beautiful for large images or quotes.</p>
+          </div>
+          <div class="card scroll-rotate-in">
+            <h3 class="h5">Rotate in</h3>
+            <p class="t-sm mb-2"><code>.scroll-rotate-in</code></p>
+            <p>A gentle rotation + scale. Adds personality without being too flashy.</p>
+          </div>
+          <div class="card scroll-clip-up">
+            <h3 class="h5">Clip up</h3>
+            <p class="t-sm mb-2"><code>.scroll-clip-up</code></p>
+            <p>Reveals with a wipe using <code>clip-path</code>.</p>
+          </div>
+        </div>
+
+        <h3>Fade, zoom and blur</h3>
+
+        <div class="w-lg mx-auto scroll-fade-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(45deg, var(--brand), var(--accent));"><code>scroll-fade</code> <span class="t-white">— unfade in</span></div>
+
+        <div class="w-lg mx-auto scroll-scale-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(45deg, var(--accent), var(--info));"><code>scroll-zoom</code> <span class="t-white">— scale in</span></div>
+
+        <div class="w-lg mx-auto scroll-blur-in ratio-21x9 mb-3 p-1" style="background: linear-gradient(45deg, var(--info), var(--warning));"><code>scroll-blur</code> <span class="t-white">— unblur in</span></div>
 
       </div>
     </section>

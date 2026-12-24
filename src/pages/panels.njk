@@ -1,48 +1,62 @@
 ---
 title: "Panel components"
-description: "A few common decorative and layout patterns."
+description: "A few common decorative and layout patterns such as cards, notices, heros, and media objects."
 layout: "_includes/layout-with-sidebar.njk"
-category: "Components"
-lede: "A few common decorative and layout patterns."
+category: "Layout"
+lede: "A few common decorative and layout patterns such as cards, notices, heros, and media objects."
 ---
 
-<h2>Card</h2>
+<h2>Card and surface</h2>
 
-<p>In web design, a card is a simple decorative container used to display a discrete item.</p>
+<p>In web design, a <em>card</em> is a simple decorative container used to display a discrete item. A <em>surface</em> is essentially the same, but it can be much larger. A surface can even be a “container” for a number of cards, or it can be a hero section, or sidebar, or footer. In Stylelab, <code>.card</code> and <code>.surface</code> share the same styles: a subtle border, rounded corners, some padding, and a raised <code>.surface-raised</code> background color. So in Stylelab, these two components start the same — you modify them globally or locally to suit your needs, using CSS or Stylelab decoration utilities.</p>
 
-<div class="card">This is a card.</div>
+<div class="code-block">
+  <pre><code id="code-card-surface"></code></pre>
+</div>
 
-<p>The Stylelab <code>card</code> adds a subtle border, rounded corners, some padding, and a raised <code>surface-raised</code> background color. Modify it to suit your needs.</p>
+<script>
+  document.getElementById('code-card-surface').textContent = `.surface,
+.card {
+  border: var(--b-thin);
+  border-radius: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface-raised);
+}
+`;
+</script>
 
-<p>Color can simply be added using <a href="{{ baseUrl }}ui-colors/">UI color</a> utilities.</p>
+<div class="my-6 surface r-4 stack">
+  <p>This is a <code>surface</code> with corner radius increased using <code>r-4</code>.</p>
+  <div class="card w-xs">This is an extra-small card.</div>
+</div>
 
 <div class="auto-grid">
-  <div class="card">This is a default card.</div>
-  <div class="card ui-brand">This is card with <code>card ui-brand</code>.</div>
-  <div class="card ui-accent-soft">This is a card with <code>card ui-accent-soft</code>.</div>
+  <div class="card">This is a default <code>card</code></div>
+  <div class="card ui-brand">This is card with <code>card ui-brand</code></div>
+  <div class="card ui-accent-soft">This is a card with <code>card ui-accent-soft</code></div>
 </div>
 
 <h2>Notice</h2>
 
-<p>A <code>notice</code> can be used for callouts, alerts, toasts, notifications, etc.</p>
+<p>A <code>.notice</code> can be used for callouts, alerts, toasts, notifications, etc.</p>
 
-<div class="notice">This is a notice.</div>
+<div class="my-6 notice">This is a notice.</div>
 
-<p><code>notice</code> by itself adds a thick ink border on the left side, smaller rounded corners, some padding, and an inset <code>surface-n1</code> background color.</p>
+<p><code>.notice</code> by itself adds a thick <code>--ink-heading</code> border on the left side, smaller rounded corners, some padding, and an inset <code>--surface-n1</code> background color.</p>
 
-<p>Add one of the <code>ui-{color}-soft</code> classes to change its appearance. See <a href="#user-interface-colors">user interface colors</a> above.</p>
+<p>Add one of the <code>.ui-{color}-soft</code> classes to change its appearance. See <a href="#user-interface-colors">user interface colors</a> above.</p>
 
-<div class="notice ui-info-soft">This is an information notice.</div>
+<div class="mt-6 notice ui-info-soft">This is an information notice.</div>
 <div class="notice ui-success-soft">This is a success notice.</div>
 <div class="notice ui-warning-soft">This is a warning notice.</div>
-<div class="notice ui-danger-soft">This is a danger notice.</div>
+<div class="mb-6 notice ui-danger-soft">This is a danger notice.</div>
 
 <h2>Panel links</h2>
 
-<p>The underline style can’t be inherited in CSS. Therefore, Stylelab has the utility <code>panel-link</code> that “throws” the underline onto its child <code>panel-name</code>. For panel links, use the <code>&lt;a&gt;</code> element as the wrap for the whole panel (surface-raised, or whatever).</p>
+<p>The underline style can’t be inherited in CSS. Therefore, Stylelab has the utility <code>.panel-link</code> that “throws” the underline onto its child <code>.panel-name</code>. For panel links, use the <code>&lt;a&gt;</code> element as the wrap for the whole panel (surface-raised, or whatever).</p>
 </p>
 
-<div class="my-3 auto-grid gap-2" style="--min: 15rem;">
+<div class="my-6 auto-grid gap-2" style="--min: 15rem;">
   <a class="card panel-link" href="#/">
     <h4 class="mb-1 panel-name">Title of this card</h4>
     <p class="t-ink">Some text in this card</p>
@@ -58,7 +72,7 @@ lede: "A few common decorative and layout patterns."
   </a>
 </div>
 
-<p>You can put <code>panel-name</code> on a panel title or on a “read more” pseudo-link (since the whole card is the link).</p>
+<p>You can put <code>.panel-name</code> on a panel title or on a “read more” pseudo-link (since the whole card is the link).</p>
 
 <p>Text color does get inherited; there you will want to color whatever is not the <code>panel-name</code>.</p>
 
@@ -68,22 +82,21 @@ lede: "A few common decorative and layout patterns."
 </div>
 
 <script>
-  document.getElementById('code-panel-link').textContent = `
-  <a class="block b-thin r-2 p-2 panel-link t-underline-hover-only" href="#/">
-    <h4 class="mb-1 t-ink">Title of this card</h4>
-    <p class="mb-1 t-ink">Some text in this card</p>
-    <p class="pt-2 panel-name">Read more...</p>
-  </a>
+  document.getElementById('code-panel-link').textContent = `<a class="block b-thin r-2 p-2 panel-link t-underline-hover-only" href="#/">
+  <h4 class="mb-1 t-ink">Title of this card</h4>
+  <p class="mb-1 t-ink">Some text in this card</p>
+  <p class="pt-2 panel-name">Read more...</p>
+</a>
 `;
 </script>
 
 <h2>Link lists</h2>
 
-<p>Some panels have link-lists. The Stylelab <code>link-list</code> pattern can be used on e.g. unordered lists, and it does all the usual stuff people want in a link-list: it simplifies the list (removes the bulletpoint and padding), sets the link color to ink (not prose hyperlink blue), hides the underline until hover to improve readability in the list, down-sizes the text slightly, so that more of a long list fits in the viewport, and adds whitespace between items so that a finger on a touch screen doesn’t tap the wrong link.</p>
+<p>Some panels have link-lists. The Stylelab <code>.link-list</code> pattern can be used on e.g. unordered lists, and it does all the usual stuff people want in a link-list: it simplifies the list (removes the bulletpoint and padding), sets the link color to ink (not prose hyperlink blue), hides the underline until hover to improve readability in the list, down-sizes the text slightly, so that more of a long list fits in the viewport, and adds whitespace between items so that a finger on a touch screen doesn’t tap the wrong link.</p>
 
-<div class="grid sm:equal-2-cols gap-4">
+<div class="my-6 grid sm:equal-2-cols gap-4">
   <div class="stack gap-4">
-    <p>Without <code>link-list</code>:</p>
+    <p>Without <code>.link-list</code>:</p>
     <ul>
       <li><a href="">Home</a></li>
       <li><a href="">Products</a></li>
@@ -94,7 +107,7 @@ lede: "A few common decorative and layout patterns."
     </ul>
   </div>
   <div class="stack gap-4">
-    <p>With <code>link-list</code>:</p>
+    <p>With <code>.link-list</code>:</p>
     <ul class="link-list">
       <li><a href="">Home</a></li>
       <li><a href="">Products</a></li>
@@ -110,12 +123,16 @@ lede: "A few common decorative and layout patterns."
 
 <p>The <a href="https://www.stubbornella.org/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/">media object</a> is a common pattern for displaying content with a prominent image or media element. They have been around since the early days of web design, and their structure has been rebuilt and improved in various ways. Here’s an implementation using Stylelab’s flexbox utilities.</p>
 
-<p>At minimum, put a <code>flex</code> on the wrap and a <code>grow</code> on the content container.</p>
+<p>At minimum, put a <code>.flex</code> on the wrap and a <code>.grow</code> on the content container.</p>
 
 <div class="w-sm mx-auto my-6">
   <!-- Media object -->
   <div class="flex gap-2">
-    <div><img class="b-thin square-3 r-pill bg-white" src="https://picsum.photos/id/64/200/200" alt="Image"></div>
+    <div>
+      <div class="avatar" style="--avatar-size: var(--square-3);">
+        <img src="https://picsum.photos/id/64/200/200" alt="Image">
+      </div>
+    </div>
     <div class="grow stack">
       <div class="h4">Media object title</div>
       <p>This is some text that goes along with the media object. It could say anything.</p>
@@ -130,8 +147,7 @@ lede: "A few common decorative and layout patterns."
 </div>
 
 <script>
-  document.getElementById('code-media-object').textContent = `
-<!-- Minimum -->
+  document.getElementById('code-media-object').textContent = `<!-- Minimum -->
 
 <div class="flex">
   <img src="" alt="">
@@ -142,7 +158,11 @@ lede: "A few common decorative and layout patterns."
 <!-- Embellished -->
 
 <div class="flex gap-2">
-  <div><img class="b-thin square-3 r-pill bg-white" src="" alt=""></div>
+  <div>
+    <div class="avatar" style="--avatar-size: var(--square-3);">
+      <img src="" alt="">
+    </div>
+  </div>
   <div class="grow">
     <div class="h4">Media object title</div>
     <p>This is some text that goes along with the media object.</p>
@@ -154,19 +174,19 @@ lede: "A few common decorative and layout patterns."
 
 <h2>Hero</h2>
 
-<p>If a hero image’s focal point is <em>not</em> centered, or if the entire image is attractive (like e.g. countryside scenery), then the text and call-to-action can be arranged in the center. The Stylelab grid <code>pile</code> does this automatically.</p>
+<p>If a hero image’s focal point is <em>not</em> centered, or if the entire image is attractive (like e.g. countryside scenery), then the text and call-to-action can be arranged in the center. The Stylelab grid <code>.pile</code> does this automatically.</p>
 
 <p>Example centered hero:</p>
 
-<div class="my-4 ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+<div class="my-6 ratio-16x9 pile">
+  <img class="inset-0 img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
 
-  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+  <div class="absolute z-1 inset-0 bg-filter-1 bg-black"></div>
 
-  <div class="z-1 p-4">
-    <div class="w-sm mx-auto t-white">
+  <div class="z-2 p-4">
+    <div class="wrap-sm t-white">
       <p class="h1 t-semibold">Title of this hero demo</p>
-      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="h5">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
       <p class="my-3 cluster">
         <a href="#/" class="btn ui-brand">Call to action</a>
         <a href="#/" class="btn ui-accent">Secondary action</a>
@@ -175,23 +195,23 @@ lede: "A few common decorative and layout patterns."
   </div>
 </div>
 
+<p class="notice ui-warning-soft"><a href="{{ baseUrl }}overlays/">filter overlays</a> affects stacking order (as does glass blur, because it also requires a filter). Therefore, use <code>.absolute</code> (if necessary) and some <code>.z-*</code> z-index utilities ensure that the filter layer is in front of your image, and the text is in front of the filter. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context">Having an opacity less than 1</a> creates a new stacking context.</p>
+
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
   <pre><code id="code-hero-centered"></code></pre>
 </div>
 
 <script>
-  document.getElementById('code-hero-centered').textContent = `
-<div class="ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="" alt="">
+  document.getElementById('code-hero-centered').textContent = `<div class="ratio-16x9 pile">
+  <img class="inset-0 img-cover" src="" alt="">
 
-  <div class="absolute area-fill bg-filter-1 bg-black"></div>
+  <div class="absolute z-1 inset-0 bg-filter-1 bg-black"></div>
 
-  <div class="z-1 p-4">
-    <div class="w-sm mx-auto t-white">
+  <div class="z-2 p-4">
+    <div class="wrap-sm t-white">
       <p class="h1 t-semibold">Title of this hero demo</p>
-      <p class="t-lg">Some compelling text that makes you really want to do something, 
-        like click one of these links (preferably the first one).</p>
+      <p class="h5">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
       <p class="my-3 cluster">
         <a href="#/" class="btn ui-brand">Call to action</a>
         <a href="#/" class="btn ui-accent">Secondary action</a>
@@ -202,23 +222,23 @@ lede: "A few common decorative and layout patterns."
 `;
 </script>
 
-<p>Its’s better to optimize the image and its lightness in an image editor first, but that's not always possible. Stylelab includes filter, glass, and gradient overlay utilities that can help make text readable. You can also use the flex and/or grid item positioning utilities to move the text to where you want it in the over the hero image — it doesn’t have to be in the center.</p>
+<p>It’s better to optimize the image and its lightness in an image editor first, but that's not always possible. Stylelab includes filter, glass, and gradient <a href="{{ baseUrl }}overlays/">overlay utilities</a> that can help make text readable. You can also use the flex and/or grid item positioning utilities to move the text to where you want it in the over the hero image — it doesn’t have to be in the center.</p>
 
 <p>Don’t forget to test your hero section on different screen sizes to ensure it looks good across all devices.</p>
 
-<div class="my-4 ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+<div class="my-6 ratio-16x9 pile">
+  <img class="inset-0 img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
 
   <div class="overlay-slope"></div>
 
-  <div class="z-1 area-fill p-4 flex flex-column justify-between gap-4">
+  <div class="z-1 h-100% p-4 flex flex-column justify-between gap-4">
     <div class="container">
       <div class="reader t-black">
         <p class="h1 t-semibold">Title of this hero demo</p>
       </div>
     </div>
     <div class="w-sm t-white">
-      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="h5">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
       <p class="mt-2 cluster">
         <a href="#/" class="btn ui-brand">Call to action</a>
         <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
@@ -233,20 +253,19 @@ lede: "A few common decorative and layout patterns."
 </div>
 
 <script>
-  document.getElementById('code-hero-spread').textContent = `
-<div class="my-4 ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="" alt="">
+  document.getElementById('code-hero-spread').textContent = `<div class="my-4 ratio-16x9 pile">
+  <img class="absolute inset-0 img-cover" src="" alt="">
 
   <div class="overlay-slope-strong"></div>
 
-  <div class="z-1 area-fill p-2 flex flex-column flex-space-between gap-4 ">
+  <div class="z-1 h-100% p-2 flex flex-column flex-space-between gap-4 ">
     <div class="container">
       <div class="reader t-black">
         <p class="h1 t-semibold">Title of this hero demo</p>
       </div>
     </div>
     <div class="w-sm t-white">
-      <p class="t-lg">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
+      <p class="h5">Some compelling text that makes you really want to do something, like click one of these links (preferably the first one).</p>
       <p class="mt-2 cluster">
         <a href="#/" class="btn ui-brand">Call to action</a>
         <a href="#/" class="btn b-white t-white bg-transparent">Secondary action</a>
@@ -265,7 +284,7 @@ lede: "A few common decorative and layout patterns."
     <div class="h-100% midfield">
       <div class="w-sm stack gap-2">
         <p class="h1 t-semibold">Two-up title</p>
-        <p class="t-pretty t-lg">Some compelling text, that will make you want to read more.</p>
+        <p class="t-pretty h5">Some compelling text, that will make you want to read more.</p>
         <p><a href="#/">Read more...</a></p>
       </div>
     </div>
@@ -277,14 +296,14 @@ lede: "A few common decorative and layout patterns."
 
 <p>In the above example, the text is before the image in the DOM; therefore the text appears on the left for left-to-right languages, when there is sufficient width for the two-column layout.</p>
 
-<p>When there is a series of split sections, a alternating or zig-zag layout is often preferred, where there is content + image, image + content, and so on. However, you will not want the phones single column layout to be text – image – image – text – text etc. So for the zig-zag, start with the DOM order the way you want it to appear on smaller screens; then use grid column positioning to achieve the desired layout. Here is where the <code>grid-dense</code> helper class comes in handy.</p>
+<p>When there is a series of split sections, a alternating or zig-zag layout is often preferred, where there is content + image, image + content, and so on. However, you will not want the phones single column layout to be text – image – image – text – text etc. So for the zig-zag, start with the DOM order the way you want it to appear on smaller screens; then use grid column positioning to achieve the desired layout. Here is where the <code>.grid-dense</code> helper class comes in handy.</p>
 
-<div class="my-3">
+<div class="my-6">
   <div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
     <div class="col-1 h-100% p-3 midfield">
       <div class="w-sm stack gap-2">
         <p class="h2 t-semibold t-white">Our primary service</p>
-        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p class="h5">Some compelling text, that will make you want to read more.</p>
         <p><a class="t-200" href="#/">Read more...</a></p>
       </div>
     </div>
@@ -296,7 +315,7 @@ lede: "A few common decorative and layout patterns."
     <div class="col-2 h-100% p-3 midfield">
       <div class="w-sm stack gap-2">
         <p class="h2 t-semibold t-white">Our secondary service</p>
-        <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+        <p class="h5">Some compelling text, that will make you want to read more.</p>
         <p><a class="t-200" href="#/">Read more...</a></p>
       </div>
     </div>
@@ -312,13 +331,13 @@ lede: "A few common decorative and layout patterns."
 </div>
 
 <script>
-  document.getElementById('code-two-up').textContent = `
-<!-- Grid columns follow the DOM order -->
+  document.getElementById('code-two-up').textContent = `<!-- Grid columns follow the DOM order -->
+
 <div class="grid grid-dense sm:equal-2-cols t-white bg-brand bg-600">
   <div class="col-1 h-100% p-3 midfield">
     <div class="w-sm stack gap-2">
       <p class="h2 t-semibold">Our primary service</p>
-      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p class="h5">Some compelling text, that will make you want to read more.</p>
       <p><a class="t-200" href="#/">Read more...</a></p>
     </div>
   </div>
@@ -328,11 +347,12 @@ lede: "A few common decorative and layout patterns."
 </div>
 
 <!-- Grid columns swapped -->
+
 <div class="grid grid-dense sm:equal-2-cols t-white bg-accent bg-600">
   <div class="col-2 h-100% p-3 midfield">
     <div class="w-sm stack gap-2">
       <p class="h2 t-semibold">Our secondary service</p>
-      <p class="t-lg">Some compelling text, that will make you want to read more.</p>
+      <p class="h5">Some compelling text, that will make you want to read more.</p>
       <p><a class="t-200" href="#/">Read more...</a></p>
     </div>
   </div>

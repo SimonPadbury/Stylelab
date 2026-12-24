@@ -1,5 +1,3 @@
-<p class="mb-6 t-muted t-sm">v.{{ site.version }} · {{site.cssmin_filesize}} minified</p>
-
 <p class="mb-2 eyebrow t-sm">Start</p>
 
 <ul class="mb-6 link-list">
@@ -22,6 +20,7 @@
   <li><a {% if 'flexbox' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}flexbox/">Flexbox</a></li>
   <li><a {% if 'grid' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}grid/">Grid</a></li>
   <li><a {% if 'positioning' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}positioning/">Positioning</a></li>
+  <li><a {% if 'panels' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}panels/">Panels</a></li>
   <li><a {% if 'invisibility' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}invisibility/">Invisibility</a></li>
 </ul>
 
@@ -29,8 +28,9 @@
 
 <ul class="mb-6 link-list">
   <li><a {% if 'color' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}color/">Color</a></li>
-  <li><a {% if 'box-model' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}box-model/">Spacing, borders, etc.</a></li>
-  <li><a {% if 'images-and-overlays' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}images-and-overlays/">Images and overlays</a></li>
+  <li><a {% if 'box-model' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}box-model/">Spacing and borders</a></li>
+  <li><a {% if 'images-and-media' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}images-and-media">Images and media</a></li>
+  <li><a {% if 'media-and-overlays' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -38,8 +38,7 @@
 <ul class="mb-6 link-list">
   <li><a {% if 'forms' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}forms/">Forms</a></li>
   <li><a {% if 'buttons' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}buttons/">Buttons</a></li>
-  <li><a {% if 'badges-tags-and-labels' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a {% if 'panels' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}panels/">Panels</a></li>
+  <li><a {% if 'badges-tags-and-labels' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}badges-etc/">Badges, etc.</a></li>
   <li><a {% if 'interactive' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}interactive/">Interactive</a></li>
   <li><a {% if 'motion' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}motion/">Motion</a></li>
 </ul>
@@ -48,7 +47,7 @@
 
 <ul class="mb-6 link-list">
   <li><a {% if 'examples' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}examples/">Examples</a></li>
-  {# <li><a {% if 'demo' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}demo/">Demo</a></li> #}
-  <li><a {% if 'playground' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}playground/">Playground</a></li>
   <li><a {% if 'cheatsheet' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}cheatsheet/">Cheatsheet</a></li>
+  <li><a {% if 'playground' in page.url %} aria-current="page" {% endif %} href="{{ baseUrl }}playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>

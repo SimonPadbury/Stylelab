@@ -33,10 +33,10 @@
   /* Spacing */
   --s-1: 0.25rem; /* micro — icon gaps, tiny control spacing */
   --s-2: 0.5rem; /* micro — button inline gaps, compact padding */
-  --s-3: 0.75rem; /* micro — table cells, badges, form controls */
+  --s-3: 0.75rem; /* micro — tags, cards */
   --s-4: 1rem; /* element/component — normal element spacing */
-  --s-5: 1.5rem; /* element/component — card padding, normal grid gaps */
-  --s-6: 2rem; /* element/component — generous gaps, larger grid gaps */
+  --s-5: 1.5rem; /* element/component — normal grid gaps */
+  --s-6: 2rem; /* element/component — generous y-axis spacing, larger grid gaps */
   --s-7: calc(
     3rem + var(--fluid) * 1rem
   ); /* layout — section spacing (y-axis only) 48px → 64px */
@@ -48,13 +48,13 @@
   --s-list: 0.5em;
   --s-list-start: 1.5em;
   --s-pill: 99em;
+  --scroll-offset: 5rem;
 
   /* Borders */
   --b-thin: 1px solid var(--ink-detail);
   --b-thin-soft: 1px solid var(--ink-soft);
   --b-thick: var(--s-1) solid var(--ink-detail);
   --b-heavy: var(--s-2) solid var(--ink-detail);
-  --corner-shape: squircle;
 
   /* Shadows */
   --bs-n1:
@@ -69,6 +69,9 @@
   --bs-3:
     0 24px 56px light-dark(oklch(0 0 0 / 0.12), oklch(0 0 0 / 0.6)),
     inset 0 1px 0 oklch(1 0 0 / 0.15);
+  --bs-button-hover:
+    0 2px 5px light-dark(oklch(0 0 0 / 0.12), oklch(0 0 0 / 0.5)),
+    inset 0 0 99em light-dark(rgba(0 0 0 / 0.08), rgba(255 255 255 / 0.08));
   --bs-inset-hover: inset 0 0 99em
     light-dark(rgba(0 0 0 / 0.08), rgba(255 255 255 / 0.08));
   --hover-state: var(--bs-inset-hover);
@@ -90,14 +93,14 @@
   Bring in your own theme colors
   ==============================
   */
-  --th-surface: #fbfbfb; /* neutral pale gray; try warm #f9fafb, cool #f5f8ff, or pure white #ffffff if required  */
+  --th-surface: #fcfcfc; /* neutral pale gray; try warm #f9fafb, cool #f5f8ff, or pure #fff #ffffff if required  */
   --th-ink: #201a10;
   --th-brand: #32527b;
   --th-accent: #3ab0a2;
   --th-blue: #6080f0;
-  --th-green: #0a9f5c;
+  --th-green: #22bb33;
   --th-amber: #f59e0b;
-  --th-red: #f43f5e;
+  --th-red: #ff6347;
 
   /* 
   Stylelab’s reserved color names
@@ -115,34 +118,42 @@
   --danger: var(--th-red);
 
   --surface: light-dark(
-    var(--th-surface),
+    oklch(from var(--th-surface) var(--t50)),
     oklch(from var(--th-surface) var(--t950))
   );
-  --surface-inset: light-dark(
-    color-mix(in srgb, var(--th-surface), black 2%),
-    black
-  );
-  --surface-raised: light-dark(
-    white,
-    color-mix(in srgb, var(--th-surface), black 86%)
-  );
-
+  --surface-inset: light-dark(oklch(from var(--th-surface) var(--t100)), #000);
+  --surface-raised: light-dark(#fff, oklch(from var(--th-surface) var(--t900)));
   --ink: light-dark(
-    oklch(from var(--th-ink) var(--t700)),
-    oklch(from var(--th-ink) var(--t300))
+    oklch(from var(--th-ink) var(--t650)),
+    oklch(from var(--th-ink) var(--t400))
   );
   --ink-heading: light-dark(
     oklch(from var(--th-ink) var(--t950)),
     oklch(from var(--th-ink) var(--t50))
   );
-  --ink-soft: oklch(from var(--th-ink) var(--t500));
-  --ink-detail: light-dark(
-    oklch(from var(--th-ink) var(--t300)),
-    oklch(from var(--th-ink) var(--t700))
+  --ink-soft: light-dark(
+    oklch(from var(--th-ink) var(--t500)),
+    oklch(from var(--th-ink) var(--t600))
   );
+  --ink-detail: light-dark(
+    oklch(from var(--th-ink) var(--t250)),
+    oklch(from var(--th-ink) var(--t750))
+  );
+
   --muted: var(--ink-soft);
+  --opacity-disabled: 0.55;
+  --link: light-dark(
+    oklch(from var(--th-blue) var(--t550)),
+    oklch(from var(--th-blue) var(--t500))
+  );
+
+  --switch-track-width: 2em;
+  --switch-track-height: 1.2em;
+  --switch-padding: 0.2em;
+  --switch-thumb-size: 0.8em;
 
   /* Tones (combining lightness and saturation) */
+  --t0: 1 0 h;
   --t50: 0.985 calc(c * 0.08) h;
   --t100: 0.97 calc(c * 0.15) h;
   --t150: 0.95 calc(c * 0.22) h;
@@ -162,6 +173,7 @@
   --t850: 0.285 calc(c * 0.43) h;
   --t900: 0.23 calc(c * 0.32) h;
   --t950: 0.175 calc(c * 0.22) h;
+  --t1000: 0 0 h;
 
   /* Overlays */
   --bg-filter-1: 20%;
@@ -187,9 +199,15 @@
   --motion-fast: 160ms;
   --motion-med: 280ms;
   --motion-slow: 520ms;
+
+  --fs-reader: calc(1em + var(--fluid) * 0.25em);
+  --fs-lede: calc(1.125em + var(--fluid) * 0.375em);
+  --fs-display: calc(1.2em + var(--fluid) * 0.4em);
+  --fs-promo: calc(1.2em + var(--fluid) * 0.8em);
 }
 
 /* Font sizes */
+
 * {
   --fs-6: 2.5em; /* 40px */
   --fs-5: 2em; /* 32px */

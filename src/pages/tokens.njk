@@ -11,7 +11,7 @@ lede: "One set of custom properties drives typography, decoration, color, etc. C
 
 <h2>Typography</h2>
 
-<p>Stylelab’s typography begins with the three simplest font stacks. Then a type base size of 100% is set in the <code>body</code>, so that your visitor can adjust it if they need to.</p>
+<p>Stylelab’s typography begins with the three simplest font stacks. Then a type base size of 100% is set in the <code>&lt;body&gt;</code>, so that your visitor can adjust it if they need to.</p>
 
 <p>Heading font-family, font-weight, line-height, and letter-spacing are all controlled by root variables.</p>
 
@@ -72,7 +72,7 @@ lede: "One set of custom properties drives typography, decoration, color, etc. C
   document.getElementById('code-theme-colors').textContent = `:root {
   /* Theme colors */
 
-  --th-surface: #fbfbfb;  /* neutral off-white */
+  --th-surface: #fcfcfc;  /* neutral off-white */
   --th-ink: #201a10;      /* dark cool gray */
   --th-brand: #32527b;    /* example */
   --th-accent: #3ab0a2;   /* example */
@@ -88,7 +88,7 @@ lede: "One set of custom properties drives typography, decoration, color, etc. C
 
 <h2>Spacing</h2>
 
-<p>Stylelab uses container queries for width-responsive layouts, text alignment, decoration, and whitespace. The <code>&lt;body&gt;</code> body tag has <code>container-type: inline-size</code> built-in. You can also set specific container contexts using the <code>container</code> class.
+<p>Stylelab uses container queries for width-responsive layouts, text alignment, decoration, and whitespace. The <code>&lt;body&gt;</code> body tag has <code>container-type: inline-size</code> built-in. You can also set specific container contexts using the <code>.container</code> class.
 <p>
 
 <p>Spacing tokens are used for margins, paddings, gaps in flexbox and grid layouts, and for border radii (rounded corners).</p>

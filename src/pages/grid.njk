@@ -6,11 +6,11 @@ category: "Layouts"
 lede: "An incredible two dimentional <code>grid</code> system with base, <code>sm</code>, <code>md</code>, and <code>lg</code> container width tiers. Plus a few popular components."
 ---
 
-<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS grid</a> is used in Stylelab’s <code>grid</code> system. See <a href="https://css-tricks.com/complete-guide-css-grid-layout/">A Complete CSS Grid Layout Guide (CSS Tricks)</a> to learn grid.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids">CSS grid</a> is used in Stylelab’s <code>.grid</code> system. See <a href="https://css-tricks.com/complete-guide-css-grid-layout/">A Complete CSS Grid Layout Guide (CSS Tricks)</a> to learn grid.</p>
 
-<p>The more versatile and complex <code>grid</code> allows you to control columns (up to 6) and rows (up to 6), positioning, spanning, packing, and container query thresholds.</p>
+<p>The more versatile and complex <code>.grid</code> allows you to control columns (up to 6) and rows (up to 6), positioning, spanning, packing, and container query thresholds.</p>
 
-<p>Stylelab’s <code>grid</code> is highly versatile. Here are some simple examples of what you can do with it:</p>
+<p>Stylelab’s <code>.grid</code> is highly versatile. Here are some simple examples of what you can do with it:</p>
 
 <div class="mt-6 mb-4 bb-thin pb-2 grid sm:equal-3-cols gap-4">
   <div class="h3 t-thin">Layouts</div>
@@ -33,9 +33,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
         </div>
       </div>
       <div class="col-2">
-        <div class="ratio-4x3 relative">
-          <div class="area-fill" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
-        </div>
+        <div class="ratio-4x3" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
       </div>
     </div>
     <div class="grid equal-2-cols grid-dense">
@@ -46,9 +44,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
         </div>
       </div>
       <div class="col-1">
-        <div class="ratio-4x3 relative">
-          <div class="area-fill" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
-        </div>
+        <div class="ratio-4x3" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
       </div>
     </div>
   </div>
@@ -60,42 +56,42 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
     <div class="grid equal-2-cols sm:equal-3-cols gap-4">
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title</p>
           <p>Minima quis numquam veritatis quas consectetur officia culpa accusantium repellendus similique.</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Lorem ipsum</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title</p>
           <p>Lorem ipsum</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Assumenda expedita quos neque saepe tempore?</p>
         </div>
       </div>
       <div>
         <div class="stack">
-          <div class="ratio-16x9" style="background: linear-gradient(135deg, var(--brand), var(--accent));"></div>
+          <div class="ratio-16x9" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
           <p class="t-semibold">Title of this picture or video</p>
           <p>Voluptatibus, vel laboriosam tempora obcaecati numquam fuga excepturi consequuntur.</p>
         </div>
@@ -108,7 +104,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
   <div class="h3 t-thin">Bento grids</div>
   <div class="col-span-2">
     <div class="container">
-      <div class="grid grid-rows-equal equal-4-cols gap-3">
+      <div class="grid equal-rows equal-4-cols gap-3">
         <div class="col-span-2 row-span-2 card">1</div>
         <div class="card">2 Lorem ipsum dolor sit amet</div>
         <div class="card">3</div>
@@ -121,20 +117,20 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <p>Grid wrap options:</p>
 
 <ul>
-  <li><code>grid</code>, <code>{sm|md|lg}:grid</code> — grid context (takes effect above one of the container tiers; below which there is only one column, and no gap).</li>
-  <li><code>equal-{2|3|4|5|6}-cols</code>, <code>{sm, md, lg}:equal-{2|3|4|5|6}-cols</code> — modifier specifying up to 4 equal-width columns (above container tiers).<br><strong>Note:</strong> if you have a number of grid items more than the specified number of columns, the surplus will wrap onto a new row. This enables you to set up simple galleries.</li>
-  <li><code>grid-rows-equal</code> — modifier for auto equalizing the width of columns and height of rows using <code>1fr</code>.</li>
-  <li><code>grid-dense</code> — modifier for dense packing.</li>
-  <li><code>gap-{0|1|2|3|4|5|6}</code> gaps (horizontal and vertical).</li>
+  <li><code>.grid</code>, <code>{.sm|.md|.lg}:grid</code> — grid context (takes effect above one of the container tiers; below which there is only one column, and no gap).</li>
+  <li><code>.equal-{2|3|4|5|6}-cols</code>, <code>{.sm|.md|.lg}:equal-{2|3|4|5|6}-cols</code> — modifier specifying up to 6 equal-width columns (above container tiers).<br><strong>Note:</strong> if you have a number of grid items more than the specified number of columns, the surplus will wrap onto a new row. This enables you to set up simple galleries.</li>
+  <li><code>.equal-rows</code> — modifier for auto equalizing the width of columns and height of rows using <code>1fr</code>.</li>
+  <li><code>.grid-dense</code> — modifier for dense packing.</li>
+  <li><code>.gap-{0|1|2|3|4|5|6}</code> gaps (horizontal and vertical).</li>
 </ul>
 
 <p>Grid item options:</p>
 
 <ul>
-  <li><code>col-{1|2|3|4}</code>, <code>{sm|md|lg}:col-{1|2|3|4}</code> — column positioning.<br><strong>Note:</strong> if you don’t use one of the <code>equal-*</code> classes on the wrap, then using the <code>col-*</code> classes on the grid items will give you auto-width columns.</li>
-  <li><code>col-span-{2|3|4|5|6}</code>, <code>{sm|md|lg}:col-span-{2|3|4|5|6}</code> — column spanning.</li>
-  <li><code>row-{1|2|3|4|5|6}</code>, <code>{sm|md|lg}:row-{1|2|3|4|5|6}</code> — column positioning.</li>
-  <li><code>row-span-{2|3|4|5|6}</code>, <code>{sm|md|lg}:row-span-{2|3|4|5|6}</code> — column spanning.</li>
+  <li><code>.col-{1|2|3|4}</code>, <code>{.sm|.md|.lg}:col-{1|2|3|4}</code> — column positioning.<br><strong>Note:</strong> if you don’t use one of the <code>equal-*</code> classes on the wrap, then using the <code>.col-*</code> classes on the grid items will give you auto-width columns.</li>
+  <li><code>.col-span-{2|3|4|5|6}</code>, <code>{.sm|.md|.lg}:col-span-{2|3|4|5|6}</code> — column spanning.</li>
+  <li><code>.row-{1|2|3|4|5|6}</code>, <code>{.sm|.md|.lg}:row-{1|2|3|4|5|6}</code> — column positioning.</li>
+  <li><code>.row-span-{2|3|4|5|6}</code>, <code>{.sm|.md|.lg}:row-span-{2|3|4|5|6}</code> — column spanning.</li>
 </ul>
 
 <p>For grid item positioning, see <a href="{{ baseUrl}}positioning/#universal-justification-and-alignment">universal justification and alignment</a>.</p>
@@ -172,7 +168,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <h3>Dense grid packing</h3>
 
-<p>When you control the positioning and spanning of grid items, you can sometimes leave leave spaces of unoccupied cells. This is because CSS grid tries to place the next item in the next available cell — it does not automatically back-fill any empty cells that you have left.</p>
+<p>When you control the positioning and spanning of grid items, you can sometimes leave spaces of unoccupied cells. This is because CSS grid tries to place the next item in the next available cell — it does not automatically back-fill any empty cells that you have left.</p>
 
 <div class="my-6 grid gap-2 equal-4-cols">
   <div class="b-thin p-2 bg-surface-raised">Item 1</div>
@@ -182,7 +178,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
   <div class="col-3 b-thin p-2 bg-surface-raised">5</div>
 </div>
 
-<p>With the <code>grid-dense</code> modifier you can back-fill some or all of these unoccupied cells, by CSS grid reordering (rearranging) your grid items to fill in the spaces. Here’s the example above again, but with <code>grid grid-dense</code>:</p>
+<p>With the <code>.grid-dense</code> modifier you can back-fill some or all of these unoccupied cells, by CSS grid reordering (rearranging) your grid items to fill in the spaces. Here’s the example above again, but with <code>grid grid-dense</code>:</p>
 
 <div class="my-6 grid gap-2 equal-4-cols grid-dense">
   <div class="b-thin p-2 bg-surface-raised">Item 1</div>
@@ -211,7 +207,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <h3>Subgrid</h3>
 
-<p>The Stylelab <code>subgrid</code> class can be used on <em>grid items</em> to enable a nested grid to inherit the parent grid’s configurations. <code>subgrid</code> has the following built-in, which makes it very easy to use:</p>
+<p>The Stylelab <code>.subgrid</code> class can be used on <em>grid items</em> to enable a nested grid to inherit the parent grid’s configurations. <code>subgrid</code> has the following built-in, which makes it very easy to use:</p>
 
 <div class="code-block">
   <pre><code id="code-subgrid"></code></pre>
@@ -235,10 +231,10 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
       <div class="b-thin p-2">1</div>
       <div class="b-thin p-2">2</div>
       <div class="b-thin p-2">3</div>
-      <div class="col-span-3 bg-warning bg-200 dark:bg-600">
-        <div class="b-thin b-currentColor p-2">4</div>
-        <div class="b-thin b-currentColor p-2">5</div>
-        <div class="b-thin b-currentColor p-2">6 </div>
+      <div class="col-span-3 bg-info bg-200 dark:bg-800">
+        <div class="b-thin b-ink-soft b-currentColor p-2">4</div>
+        <div class="b-thin b-ink-soft b-currentColor p-2">5</div>
+        <div class="b-thin b-ink-soft b-currentColor p-2">6 </div>
       </div>
     </div>
   </div>
@@ -248,10 +244,10 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
       <div class="b-thin p-2">1</div>
       <div class="b-thin p-2">2</div>
       <div class="b-thin p-2">3</div>
-      <div class="col-span-3 bg-warning bg-200 dark:bg-600 subgrid">
-        <div class="b-thin b-currentColor p-2">4</div>
-        <div class="b-thin b-currentColor p-2">5</div>
-        <div class="b-thin b-currentColor p-2">6 </div>
+      <div class="col-span-3 bg-info bg-200 dark:bg-800 subgrid">
+        <div class="b-thin b-ink-soft b-currentColor p-2">4</div>
+        <div class="b-thin b-ink-soft b-currentColor p-2">5</div>
+        <div class="b-thin b-ink-soft b-currentColor p-2">6 </div>
       </div>
     </div>
   </div>
@@ -277,7 +273,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 `;
 </script>
 
-<p>The <code>grid-template-rows: subgrid</code> rule in <code>subgrid</code> utility emables the rows of nested items to line up, as in the following example. Here, each card has <code>row-span-4</code> and its four cells contain the icon, title, teaser, and “readmore”.</p>
+<p>The <code>grid-template-rows: subgrid</code> rule in <code>.subgrid</code> utility emables the rows of nested items to line up, as in the following example. Here, each card has <code>.row-span-4</code> and its four cells contain the icon, title, teaser, and “readmore”.</p>
 
 <div class="my-6 grid md:equal-3-cols gap-4">
   <div class="subgrid row-span-4 card">
@@ -349,7 +345,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 `;
 </script>
 
-<p>Example of <code>subgrid</code> working on columns. Here the outer <code>grid</code> has 6 columns (for small widths up).</p>
+<p>Example of <code>.subgrid</code> working on columns. Here the outer <code>.grid</code> has 6 columns (for small widths up).</p>
 
 <div class="container">
   <div class="sm:grid equal-6-cols gap-2">
@@ -429,11 +425,11 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <h3>Auto grid</h3>
 
-<p><code>auto-grid</code> uses <code>auto-fit</code>, <code>minmax(min(100%, var(--min, 16rem)), 1fr)</code>, and gap <code>var(--gap, var(--s-4))</code>. cards drop to one column without a breakpoint class.</p>
+<p><code>.auto-grid</code> uses <code>auto-fit</code>, <code>minmax(min(100%, var(--min, 16rem)), 1fr)</code>, and gap <code>var(--gap, var(--s-4))</code>. cards drop to one column without a breakpoint class.</p>
 
 <p>You can override <code>--min</code> directly, and you can use one of the Stylelab gap utilities.The default 16rem for <code>--min</code> gives you 3 columns in a <code>wrap-md</code>.</p>
 
-<p>Use <code>grid-auto</code> if all you need to line up is a set of small cards. Each grid item will occupy one grid cell (no spanning or positioning). Change the <code>--min</code> value will adjust the minimum width of a column, and this will affect the number of columns that fit in a row.</p>
+<p>Use <code>.auto-grid</code> if all you need to line up is a set of small cards. Each grid item will occupy one grid cell (no spanning or positioning). Change the <code>--min</code> value will adjust the minimum width of a column, and this will affect the number of columns that fit in a row.</p>
 
 <div class="demo-stage">
   <div class="auto-grid" style="--min: 11rem">
@@ -462,7 +458,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <h3>Content grid</h3>
 
-<p><code>content-grid</code> is intended for longform prose such as blog losts, news articles, and academic articles. Using a 7 column CSS Grid layout, the default behavior of <code>content-grid</code> will place your content in the middle (column 4), where it will have maximum width <code>--w-content: 66ch</code>.</p>
+<p><code>.content-grid</code> is intended for longform prose such as blog losts, news articles, and academic articles. Using a 7 column CSS Grid layout, the default behavior of <code>.content-grid</code> will place your content in the middle (column 4), where it will have maximum width <code>--w-content: 66ch</code>.</p>
 
 <p><code>content-grid</code> expects your content typographic blocks (headings, paragraphs, lists, tables, etc.), and the panel blocks below, to be its immediate children.</p>
 
@@ -471,13 +467,13 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <div class="my-4 content-grid prose" style="--w-content: 55ch;">
   <p><code>content-grid</code> places its immediate child items in the 4th (middle) column.</p>
   <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni rem animi quaerat accusantium illum architecto, nemo, ex harum voluptatum adipisci eum blanditiis dolorum. Natus debitis quisquam, expedita accusantium quos cumque?</p>
-  <p><code>&lt;div class="pop"&gt;</code> spans columns 3-5:</p>
+  <p><code>.pop</code> spans columns 3-5:</p>
   <div aria-label="Note" class="popout notice ui-info-soft">
     ☆ Information panel
   </div>
-  <p><code>&lt;div class="expand"&gt;</code> spans columns 2-6 and has a max-width <code>var(--w-md)</code> (1024px):</p>
+  <p><code>.expand</code> spans columns 2-6 and has a max-width <code>var(--w-lg)</code> (1024px):</p>
   <div class="expand ratio-16x9 pile relative">
-    <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1016/800/500" alt="">
+    <img class="absolute inset-0 img-cover" src="https://picsum.photos/id/1016/800/500" alt="">
     <div class="z-1 p-4 midfield">
       <div class="w-content p-3 prose bg-black bg-filter-2 bg-400">
         <p class="h3 t-semibold t-white">This example text may or may not distort the 16×9 aspect ratio that has been given to this demo.</p>
@@ -486,16 +482,16 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
     </div>
   </div>
   <p>The text layer above has a transparent black filter background. See <a href="{{ baseUrl}}overlays/#filters">overlays: filters</a>.</p>
-  <p>Here’s a styled <code>&lt;p class="full-bleed"&gt;</code>:</p>
+  <p>Here’s a styled <code>.full-bleed</code>:</p>
   <div class="full-bleed p-4 t-semibold t-white bg-danger">
-    <code>full-bleed</code> — expands to the full width of the avilable space. If there are no sidebars, it will reach the sides of the viewport.
+    <code>.full-bleed</code> — expands to the full width of the avilable space. If there are no sidebars, it will reach the sides of the viewport.
   </div>
   <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni rem animi quaerat accusantium illum architecto, nemo, ex harum voluptatum adipisci eum blanditiis dolorum. Natus debitis quisquam, expedita accusantium quos cumque?</p>
 </div>
 
-<h3>Midfield</h3>
+<h3>Midfield and pile</h3>
 
-<p><code>midfield</code> is a grid with its item content centered and middled using <code>place-center</code>.</p>
+<p><code>.midfield</code> is a grid with its item content centered and middled using <code>place-center</code>.</p>
 
 <div class="w-sm mx-auto b-thin ratio-16x9 midfield bg-surface-inset">Hello</div>
 
@@ -504,7 +500,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
   <pre><code id="code-midfield"></code></pre>
 </div>
 
-<p>Use <code>midfield</code> when you want to horizontally and vertically center content in a container. This is especially useful for hero sections, modals, and other components where you want the text content to be the focal point.</p>
+<p>Use <code>.midfield</code> when you want to horizontally and vertically center content in a container. This is especially useful for hero sections, modals, and other components where you want the text content to be the focal point.</p>
 
 <script>
   document.getElementById('code-midfield').textContent = `
@@ -516,23 +512,23 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <h3>Pile</h3>
 
-<p><code>pile</code> is a grid of one cell, where everything is placed within it; everything is automatically centered and middled; and DOM order is the default stacking order (i.e. piled up; we’re calling it a z-axis <em>pile</em> so as not to confuse with a y-axis <a href="#stack">stack</a>.</p>
+<p>Like <code>.midfield</code>, <code>.pile</code> is also a grid of one cell, where everything is placed within it; everything is automatically centered and middled. The DOM order is the default stacking order, i.e. piled up. (we’re calling this component a z-axis <em>.pile</em> so as not to confuse with a y-axis <a href="#stack">stack</a>).</p>
 
-<div class="my-3 notice ui-info-soft stack">
+<div class="my-6 notice ui-info-soft stack">
   <p class="t-bold">Tips:</p>
   <ol>
     <li><code>pile</code> is designed for creating hero components where you have a background image or pattern, and some text and buttons placed in front.</li>
-    <li>For a full-cover background image, put <code>relative</code> on the <code>pile</code>, and <code>absolute area-fill img-cover</code> on the image itself.</li>
+    <li>For a full-cover background image, put <code>relative</code> on the <code>pile</code>, and <code>inset-0 img-cover</code> on the image itself.</li>
     <li>You may also need an <a href="{{ baseUrl}}overlays/">overlay, filter or glass background layer</a>.</li>
     <li>Where any opacities are involved (e.g. overlay, filter or glass background layer), these affect the normal layering order. So you will need to add one or more <a href="{{ baseUrl }}layout/#block-positioning">block positioning z-index classes</a> to ensure that your text is in front.</li>
   </ol>
 </div>
 
 <div class="my-4 ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
+  <img class="inset-0 img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
+  <div class="w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
-    <p class="t-lg t-white">Some text that tells you all about it.</p>
+    <p class="h5 t-white">Some text that tells you all about it.</p>
   </div>
 </div>
 
@@ -544,23 +540,23 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <script>
   document.getElementById('code-pile').textContent = `
 <div class="ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="" alt="">
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
+  <img class="inset-0 img-cover" src="" alt="">
+  <div class="w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
-    <p class="t-lg t-white">Some text that tells you all about it.</p>
+    <p class="h5 t-white">Some text that tells you all about it.</p>
   </div>
 </div>
 `;
 </script>
 
-<p><em>Stacking order</em> is affected by absolute positioning. E.g. if an overlay is positioned absolutely, it will be layered on top of other elements. To put the content layer in front again, you would need to use a higher z-index value (<code>z-1</code> is sufficient).</p>
+<p>Same again, with a <a href="{{ baseUrl }}overlays/#gradients">vignette gradient overlay</a> in between the image and the text block:</p>
 
 <div class="my-4 ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
+  <img class="inset-0 img-cover" src="https://picsum.photos/id/1018/800/500" alt="">
   <div class="overlay-vignette"></div>
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
+  <div class="w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
-    <p class="t-lg t-white">Some text that tells you all about it.</p>
+    <p class="h5 t-white">Some text that tells you all about it.</p>
   </div>
 </div>
 
@@ -572,11 +568,11 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 <script>
   document.getElementById('code-pile-2').textContent = `
 <div class="ratio-16x9 pile">
-  <img class="absolute area-fill img-cover" src="" alt="">
+  <img class="inset-0 img-cover" src="" alt="">
   <div class="overlay-vignette"></div>
-  <div class="z-1 w-sm p-2 prose bg-black bg-filter-2 bg-300">
+  <div class="w-sm p-2 prose bg-black bg-filter-2 bg-300">
     <p class="h1 t-bold t-white">Title of this pile grid</p>
-    <p class="t-lg t-white">Some text that tells you all about it.</p>
+    <p class="h5 t-white">Some text that tells you all about it.</p>
   </div>
 </div>
 `;
@@ -596,6 +592,10 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
     <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">4</div>
     <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">5</div>
     <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">6</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">7</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">8</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">9</div>
+    <div class="ratio-9x16 b-thin p-cell midfield bg-surface-raised">10</div>
   </div>
 </div>
 
@@ -619,14 +619,14 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <p>Stylelab has no special bento grid classes — you just use <code>grid</code> and then lay it out any way you want.</p>
 
-<h3>Using <code>grid-rows-equal</code></h3>
+<h3>Using <code>equal-rows</code></h3>
 
-<p>The <code>grid-rows-equal</code> modifier class simply has <code>grid-auto-rows: 1fr</code> — this makes all grid rows of equal height. So, row height is determined by the height of content inside whichever grid item has the most vertical content (e.g. tallest paragraph or image). That tallest item may span a single row or multipe rows, and the row height cadence will adjust accordingly.</p>
+<p>The <code>equal-rows</code> modifier class simply has <code>grid-auto-rows: 1fr</code> — this makes all grid rows of equal height. So, row height is determined by the height of content inside whichever grid item has the most vertical content (e.g. tallest paragraph or image). That tallest item may span a single row or multipe rows, and the row height equalization will adjust accordingly.</p>
 
-<p>That is easier to understand with a visualization. So consider the grid below. Grid item 3’s content is setting the height of each grid row.</p>
+<p>That is easier to understand with a visualization. So consider the grid below. Grid item 3’s content is controlling the height of each grid row.</p>
 
 <div class="demo-stage">
-  <div class="grid grid-rows-equal grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
+  <div class="grid equal-rows grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
     <div class="sm:col-span-2 sm:row-span-2 card midfield">
       <div>1 // Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum, dignissimos facilis! Veniam modi asperiores velit quibusdam enim! Itaque illum possimus optio quam quas nesciunt esse eius harum cupiditate placeat, voluptates at enim aperiam beatae alias eos obcaecati eaque? Omnis, dolore nemo! Suscipit nemo voluptas ullam beatae placeat autem earum mollitia.</div>
     </div>
@@ -646,7 +646,7 @@ lede: "An incredible two dimentional <code>grid</code> system with base, <code>s
 
 <script>
   document.getElementById('code-bento-1').textContent = `
-<div class="grid grid-rows-equal grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
+<div class="grid equal-rows grid-dense sm:equal-2-cols md:equal-4-cols gap-2">
   <div class="sm:col-span-2 sm:row-span-2">1</div>
   <div class="sm:col-span-2 sm:row-3 card">2</div>
   <div class="card">3</div>

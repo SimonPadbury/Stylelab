@@ -5,14 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-Images and overlays | Stylelab  </title>
-  <meta name="description" content="Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for the grid system and hiding elements.">
+Badges, Tags, and Labels | Stylelab  </title>
+  <meta name="description" content="Little text indicators for status, priority, or other information.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Images and overlays | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Images and overlays | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Images and overlays | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Images and overlays | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Images and overlays | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Images and overlays | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,14 +328,84 @@ Images and overlays | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
-          <p class="eyebrow">Decoration</p>
+          <p class="eyebrow">Components</p>
           <div class="mb-3 t-serif display">
-            <h1>Images and overlays</h1>
+            <h1>Badges, Tags, and Labels</h1>
           </div>
-          <p class="lede t-muted">Spacing, borders, rounded corners, box-shadows, and image utilities. Override root variables as you like. If you need a one-off class, write CSS — unlayered rules beat anything here.</p>
+          <p class="lede t-muted">Little text indicators for status, priority, or other information.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -341,324 +419,50 @@ Images and overlays | Stylelab  </title>
           <div class="prose pb-7">
             
             
-<h2>Image contain and cover</h2>
+<p>These are all very similar. Add UI colors as you need.</p>
 
-<p><code>img-contain</code> and <code>img-cover</code> are designed for use on an <code>&lt;img src=&quot;&quot;&gt;</code> tag. For both, the image is made to grow or shrink (from the center middle) relative to the dimensions required in the HTML or CSS, until the image is contained within, or covers, the rectangular area.</p>
+<h2>Badges</h2>
 
-<p>In the examples below, the image is twice as tall as it is wide. But they are each set into a square.</p>
+<p>The <code>.badge</code> class tries to be circular (and will be, if there’s only one number, letter or small icon inside): badges have fully rounded corners, equal padding on all four sides, and text transformed to uppercase (though normally they contain a number.</p>
 
-<div class="my-6 grid sm:equal-2-cols gap-4">
-  <div class="ratio-1x1 relative bg-ink bg-500">
-    <img class="area-fill img-contain" src="https://picsum.photos/id/237/200/400" alt="">
-    <div class="absolute top-0 z-1 p-2"><code>img-contain</code></div>
-  </div>
-  <div class="ratio-1x1 relative">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/237/200/400" alt="">
-    <div class="absolute top-0 z-1 p-2"><code>img-cover</code></div>
-  </div>
-</div>
+<p class="mt-6">A badge <span class="badge">1</span></p>
 
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-cover"></code></pre>
-</div>
+<p class="mb-6">a badge using the <code>&lt;sup&gt;</code> tag<sup class="badge">2</sup></p>
 
-<script>
-  document.getElementById('code-cover').textContent = `
-<div class="ratio-1x1 relative">
-  <img class="area-fill img-cover" src="" alt="">
-</div>
-`;
-</script>
+<p>Message alert badges are often “danger red” to make you want to attend to them. Example with <code>badge ui-danger</code>:</p>
 
-<p>Suppose the focal point of your image is not center-middle? Or, what if you’re creating a full background covered hero where you want your title to the left and image focal point to the right? Then for <code>img-cover</code>, there are a set of alternatives: </p>
+<p class="mt-6 b-thin p-3">You have <span class="badge ui-danger">999</span> unread messages.</p>
 
-<div class="w-sm mx-auto grid equal-3-cols gap-4">
-  <div class="p-cell"><code>img-cover-tl</code></div>
-  <div class="p-cell"><code>img-cover-t</code></div>
-  <div class="p-cell"><code>img-cover-tr</code></div>
-  <div class="p-cell"><code>img-cover-ml</code></div>
-  <div class="p-cell"><code>img-cover</code></div>
-  <div class="p-cell"><code>img-cover-mr</code></div>
-  <div class="p-cell"><code>img-cover-bl</code></div>
-  <div class="p-cell"><code>img-cover-bm</code></div>
-  <div class="p-cell"><code>img-cover-br</code></div>
-</div>
+<h2>Labels</h2>
 
-<h2>Overlays</h2>
+<p>The <code>.label</code> class is a simple inline-blocks of text, as though marked with a highlighter. Labels are commonly seen in menus and price lists, to denote what’s new, popular, etc. They don’t necessarily need to use the <code>&lt;label&gt;</code> HTML tag.</p>
 
-<p>Stylelab overlays have numerous uses, such as on fixed or sticky menubars, and hero sections or feature panels on a layer over (i.e. in front of) a background image or pattern. The main purpose is to improve the legibility of text and icons on the panel layer. The vignette oval gradients may be used to add interesting frames to photos.</p>
+<p class="my-6">Labels: <span class="label">Draft</span> <span class="label ui-brand">Company</span> <span class="label ui-info">Client</span> <span class="label ui-success">NEW</span></p>
 
-<p>Any Stylelab background color and lightness (opacity) classes can be combined with the <code>bg-filter</code> or <code>bg-glass-*</code> modifiers to create custom overlay effects. However, the <code>overlay-*</code> gradients supply their own black or white.</p>
+<p><strong>Note:</strong> The <code>&lt;label&gt;</code> element is a different thing. It is used for labeling <a href="/Stylelab/forms/">forms</a> inputs etc. Though of course it can be styled with the label utility class.</p>
 
-<p>The <a href="#filters">filter</a> and <a href="#glass-blurs">glass</a> utility modifiers are intended for use on overlays (e.g. hero panels, sticky menubars) in conjunction with a background color and a lightness <code>bg-100</code> though <code>bg-900</code> (<strong>note:</strong> the lightness level is repurposed as an <em>opacity</em> level).</p>
+<h2>Tags</h2>
 
-<p>The <a href="#overlay-gradients">overlays</a> are are not used in combination with background colors or lightness levels. They have their own set of CSS vaiables.</p>
+<p>The <code>.tag</code> class has a little more padding than labels, fully rounded (pill) corners, and text is constrained to uppercase and has a looser letter-spacing. Tags also have a thin border, that shows if you have a <a href="/Stylelab/color/#soft-ui-color-utilities">soft UI</a> color background. Adding a special character or icon can help too.</p>
 
-<h3>Filters</h3>
+<p class="my-6">Tags: <span class="tag">Tag</span> <span class="tag ui-success-soft"><span>&checkmark;</span> Verified</span> <span class="tag ui-brand"><span>&star;</span> Special feature</span></p>
 
-<p>The <code>bg-filter-{1|2|3}</code> does not itself include a color, and it will have no effect unless you also supply a color. The three levels are in increasing <em>background alpha channel</em> — not block opacity.</p>
-
-<div class="my-6 p-4 prose relative">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
-  <div class="relative z-1">
-    <div class="mb-2 grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">Black filter</label>
-      </div>
-      <div class="p-2 t-white bg-filter-1 bg-black ratio-1x1">bg-filter-1</div>
-      <div class="p-2 t-white bg-filter-2 bg-black ratio-1x1">bg-filter-2</div>
-      <div class="p-2 t-white bg-filter-3 bg-black ratio-1x1">bg-filter-3</div>
-    </div>
-    <div class="mb-2 grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">White filter</label>
-      </div>
-      <div class="p-2 t-white bg-filter-1 bg-white ratio-1x1">bg-filter-1</div>
-      <div class="p-2 t-white bg-filter-2 bg-white ratio-1x1">bg-filter-2</div>
-      <div class="p-2 t-white bg-filter-3 bg-white ratio-1x1">bg-filter-3</div>
-    </div>
-    <div class="grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">bg-filter-1 tints</label>
-      </div>
-      <div class="p-2 t-white bg-filter-1 bg-danger ratio-1x1">danger</div>
-      <div class="p-2 t-white bg-filter-1 bg-warning ratio-1x1">warning</div>
-      <div class="p-2 t-white bg-filter-1 bg-success ratio-1x1">success</div>
-    </div>
-  </div>
-</div>
-
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-filter"></code></pre>
-</div>
-
-<script>
-  document.getElementById('code-cover').textContent = `
-<div class="bg-black bg-filter-1"></div>
-`;
-</script>
-
-<h3>Glass blurs</h3>
-
-<p>The three levels of glass blue <code>bg-glass-{1, 2, 3}</code> do not include a color. But the blur effect is still present, so sometimes the glass blur by itself may be all you need.</p>
-
-<p class="my-5 notice ui-warning-soft">If you add a glass blur to a background color, then you must also add a filter.</p>
-
-<p>Some examples:</p>
-
-<div class="my-6 p-4 prose relative">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
-  <div class="relative z-1">
-    <div class="mb-2 grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">Black filter glass</label>
-      </div>
-      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-1</div>
-      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-2</div>
-      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-black ratio-1x1">bg-black bg-filter-1 bg-glass-3</div>
-    </div>
-    <div class="mb-2 grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">White filter glass</label>
-      </div>
-      <div class="p-2 t-white bg-glass-1 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-1</div>
-      <div class="p-2 t-white bg-glass-2 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-2</div>
-      <div class="p-2 t-white bg-glass-3 bg-filter-1 bg-white ratio-1x1">bg-white bg-filter-1 bg-glass-3</div>
-    </div>
-    <div class="mb-2 grid equal-4-cols gap-2">
-      <div>
-        <label class="inline-block p-cell t-white bg-black">Glass only</label>
-      </div>
-      <div class="p-2 t-white bg-glass-1 ratio-1x1">bg-glass-1</div>
-      <div class="p-2 t-white bg-glass-2 ratio-1x1">bg-glass-2</div>
-      <div class="p-2 t-white bg-glass-3 ratio-1x1">bg-glass-3</div>
-    </div>
-  </div>
-</div>
-
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-glass"></code></pre>
-</div>
-
-<script>
-  document.getElementById('code-glass').textContent = `
-<div class="bg-black bg-filter-1 bg-glass-1"></div>
-`;
-</script>
-
-<h3>Gradients</h3>
-
-<p>Stylelab’s overlay gradients add a black-to-transparent gradient from various directions. These overlays are set up using tokens that you can change, thereby changing the direction, slope, and tint color.</p>
-
-<p>Being overlays, they need to be on their own layer. And, since they involve opacities, they don’t respect the DOM order — so you must control the staking order using <strong>z-index</strong> <a href="/Stylelab/positioning/#block-positioning">block positioning utilities</a>.</p>
-
-<p>Using gradient overlays over a photo:</p>
-
-<div class="my-6 grid sm:equal-2-cols md:equal-3-cols gap-2">
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-    </div>
-    (No overlay)
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-      <div class="z-1 overlay-slope"></div>
-    </div>
-    <code>.overlay-slope</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-      <div class="z-1 overlay-slope-strong"></div>
-    </div>
-    <code>.overlay-slope-strong</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-      <div class="z-1 overlay-clear-middle"></div>
-    </div>
-    <code>.overlay-clear-middle</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-      <div class="z-1 overlay-vignette"></div>
-    </div>
-    <code>.overlay-vignette</code>
-  </div>
-</div>
-
-<p>The purpose of Stylelab’s overlay gradients can be used to create various visual effects on images (and other elements). But they can also be used to improve the readability of text that’s places in front of an image.</p>
-
-<div class="w-md mx-auto">
-  <div class="r-1 ratio-4x3 pile overflow-clip">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
-    <div class="z-1 overlay-slope"></div>
-    <div class="z-2 self-end p-4 t-white w-100%">
-      <p class="h3 t-bold">Title of this piece</p>
-      <p>Use overlay-slope and then position your text on a layer in front of where the overlay is most intense; in this case at the bottom. And set the text color to white.</p>
-    </div>
-  </div>
-</div>
-
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-overlay-1"></code></pre>
-</div>
-
-<script>
-  document.getElementById('code-overlay-1').textContent = `
-<div class="ratio-4x3 pile overflow-clip">
-  <img class="area-fill img-cover" src="" alt="">
-  <div class="z-1 overlay-slope"></div>
-  <div class="z-2 self-end p-4 t-white w-100%">
-    <p class="h4 t-bold">Title of this piece</p>
-    <p>Some kind of description</p>
-  </div>
-</div>
-`;
-</script>
-
-<p>The same overlay gradients over a solid color:</p>
-
-<div class="grid sm:equal-2-cols md:equal-3-cols gap-2">
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
-      &nbsp;
-    </div>
-    (No overlay)
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
-      &nbsp;
-      <div class="z-1 overlay-slope"></div>
-    </div>
-    <code>.overlay-slope</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
-      &nbsp;
-      <div class="z-1 overlay-slope-strong"></div>
-    </div>
-    <code>.overlay-slope-strong</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
-      &nbsp;
-      <div class="z-1 overlay-clear-middle"></div>
-    </div>
-    <code>.overlay-clear-middle</code>
-  </div>
-  <div>
-    <div class="mb-1 r-1 ratio-4x3 relative bg-accent overflow-clip">
-      &nbsp;
-      <div class="z-1 overlay-vignette"></div>
-    </div>
-    <code>.overlay-vignette</code>
-  </div>
-</div>
-
-<p>There are several overlay tokens that you can change the values of. This makes Stylelab’s overlay gradients highly versatile:</p>
-
-<ul>
-  <li><code>--overlay-color</code> — sets the color of the overlay (default: black)</li>
-  <li><code>--overlay-to-direction</code> — sets the direction of the overlay gradient (default: bottom; i.e. from top transparent to bottom black)</li>
-  <li><code>--overlay-end</code> — sets the end position of the overlay gradient (default: 85%; i.e. 85% from the top, meaning the bottom 15% is black)</li>
-  <li><code>--overlay-end-strong</code> — sets the end position of the overlay gradient (default: 45%; i.e. 45% from the top, meaning the bottom 55% is dark)</li>
-  <li><code>--overlay-opacity</code> — sets the opacity of the overlay (default is 30%; higher % means more opaque)</li>
-</ul>
-
-<p>Example: <code>.overlay-slope</code> uses all four tokens to create its effect. The overlay starts at the top as transparent, then gradually becomes the overlay color (black) at 85% of the height, and is black for the last 85% (at the bottom). But then the slope overlay’soverall opacity is 50%, so we’re not talking about solid black but black tint.</p>
-
-<p><code>.overlay-slope-strong</code> is similar but with the black tint having more coverage. <code>.overlay-slope-strong</code> is good for when you have a gallery of featured images (e.g. for news items) that require readable text in front.</p>
-
-<p>The other two overlays, <code>.overlay-clear-middle</code> and <code>.overlay-vignette</code>, only require tokens <code>--overlay-color</code> and <code>--overlay-opacity</code>.</p>
-
-<p>The slope overlay can be paired with some text or other elements on in front of the image, positioned where the overlay color is most intense. This can help improve readability and contrast.</p>
-
-<p>Here’s a snowy mountain scene with an intense white vignette:</p>
-
-<div class="w-md mx-auto">
-  <div class="r-1 ratio-4x3 pile overflow-clip">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/29/800/500" alt="">
-    <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
-  </div>
-</div>
-
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-overlay-2"></code></pre>
-</div>
-
-<script>
-  document.getElementById('code-overlay-2').textContent = `
-<div class="r-1 ratio-4x3 pile overflow-clip">
-  <img class="area-fill img-cover" src="" alt="">
-  <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
-</div>
-`;
-</script>
+<p>Tags are commonly used in blog tag clusters, and in “<a href="/Stylelab/text-components/#eyebrow-and-lede">eyebrows</a>” to denote a category or feature.</p>
           </div>
         </article>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -682,6 +486,7 @@ Images and overlays | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -689,8 +494,9 @@ Images and overlays | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  aria-current="page"  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -698,8 +504,7 @@ Images and overlays | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -708,9 +513,9 @@ Images and overlays | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

@@ -6,13 +6,13 @@ category: "Typography"
 lede: "Basic grid tables, lined tables, and more."
 ---
 
-<p>A table with no additional classes have the basic reset syling. Stylelab table styles are declased on <code>table</code> classes, so that there’s no clash with styles supplied by a CMS, plugin, or datatable kit.</p>
+<p>A table with no additional classes have the basic reset syling. Stylelab table styles are declased on <code>.table</code> classes, so that there’s no clash with styles supplied by a CMS, plugin, or datatable kit.</p>
 
 <h2>Basic table</h2>
 
-<p>Add the <code>table</code> class to style a basic table:</p>
+<p>Add the <code>.table</code> class to style a basic table:</p>
 
-<table class="table my-3">
+<table class="my-6 table">
   <caption>This is a Table Caption</caption>
   <thead>
     <tr>
@@ -37,19 +37,19 @@ lede: "Basic grid tables, lined tables, and more."
 
 <h2>Table variations</h2>
 
-<p>The following alternatives to <code>table</code> have the basic table styles baked in. (So you just need e.g. <code>table-lined</code> not <code>table table-lined</code>.)</p>
+<p>The following alternatives to <code>.table</code> have the basic table styles baked in. (So you just need e.g. <code>.table-lined</code> not <code>table table-lined</code>.)</p>
 
 <ul>
-  <li><code>table-borderless</code> — same padding as <code>table</code>, but no border lines</li>
-  <li><code>table-compact</code> — less padding</li>
-  <li><code>table-lined</code> — table top line and rows bottom lines (no vertical lines)</li>
-  <li><code>table-fixed</code> — columns are equal width</li>
-  <li><code>table-striped</code> — odd rows have a nearly transparent black background in light mode, or nearly transparent white background in dark mode.</li>
+  <li><code>.table-borderless</code> — same padding as <code>table</code>, but no border lines</li>
+  <li><code>.table-compact</code> — less padding</li>
+  <li><code>.table-lined</code> — table top line and rows bottom lines (no vertical lines)</li>
+  <li><code>.table-fixed</code> — columns are equal width</li>
+  <li><code>.table-striped</code> — odd rows have a nearly transparent black background in light mode, or nearly transparent white background in dark mode.</li>
 </ul>
 
-<p><code>table-compact</code></p>
+<p><code>.table-compact</code></p>
 
-<table class="table-compact my-3">
+<table class="my-6 table-compact">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -71,9 +71,9 @@ lede: "Basic grid tables, lined tables, and more."
   </tbody>
 </table>
 
-<p><code>table-lined</code></p>
+<p><code>.table-lined</code></p>
 
-<table class="table-lined my-3">
+<table class="my-6 table-lined">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -95,9 +95,9 @@ lede: "Basic grid tables, lined tables, and more."
   </tbody>
 </table>
 
-<p><code>table-fixed</code></p>
+<p><code>.table-fixed</code></p>
 
-<table class="table-fixed my-3">
+<table class="my-6 table-fixed">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -119,9 +119,9 @@ lede: "Basic grid tables, lined tables, and more."
   </tbody>
 </table>
 
-<p><code>table-striped</code></p>
+<p><code>.table-striped</code></p>
 
-<table class="table-striped my-3">
+<table class="my-6 table-striped">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -143,9 +143,9 @@ lede: "Basic grid tables, lined tables, and more."
   </tbody>
 </table>
 
-<p><code>table-hover-rows</code></p>
+<p><code>.table-hover-rows</code></p>
 
-<table class="table-hover-rows my-3">
+<table class="my-6 table-hover-rows">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -169,7 +169,7 @@ lede: "Basic grid tables, lined tables, and more."
 
 <p>Table varations can be combined, e.g. <code>table-lined table-striped table-hover-rows</code>.</p>
 
-<table class="my-3 table-lined table-striped table-hover-rows">
+<table class="my-6  table-lined table-striped table-hover-rows">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -193,46 +193,60 @@ lede: "Basic grid tables, lined tables, and more."
 
 <h2>Overflowing tables</h2>
 
-<p>When a table is too wide for their container, wrap it <code>&lt;div class="my-3 overflow-x-auto"&gt;</code> to make it scrollable:</p>
+<p>When a table is too wide for their container, wrap it <code>&lt;div class="table-scroll"&gt;</code> to make it scrollable:</p>
 
-<div class="my-3 overflow-x-auto">
+<div class="my-6 table-scroll">
   <table class="table table-grid">
     <thead>
       <tr>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
+        <th>Table header 1</th>
+        <th>Table header 2</th>
+        <th>Table header 3</th>
+        <th>Table header 4</th>
+        <th>Table header 5</th>
+        <th>Table header 6</th>
+        <th>Table header 7</th>
+        <th>Table header 8</th>
+        <th>Table header 9</th>
+        <th>Table header 10</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
+        <td>Table content 1.1</td>
+        <td>Table content 1.2</td>
+        <td>Table content 1.3</td>
+        <td>Table content 1.4</td>
+        <td>Table content 1.5</td>
+        <td>Table content 1.6</td>
+        <td>Table content 1.7</td>
+        <td>Table content 1.8</td>
+        <td>Table content 1.9</td>
+        <td>Table content 1.10</td>
+      </tr>
+      <tr>
+        <td>Table content 2.1</td>
+        <td>Table content 2.2</td>
+        <td>Table content 2.3</td>
+        <td>Table content 2.4</td>
+        <td>Table content 2.5</td>
+        <td>Table content 2.6</td>
+        <td>Table content 2.7</td>
+        <td>Table content 2.8</td>
+        <td>Table content 2.9</td>
+        <td>Table content 2.10</td>
+      </tr>
+      <tr>
+        <td>Table content 3.1</td>
+        <td>Table content 3.2</td>
+        <td>Table content 3.3</td>
+        <td>Table content 3.4</td>
+        <td>Table content 3.5</td>
+        <td>Table content 3.6</td>
+        <td>Table content 3.7</td>
+        <td>Table content 3.8</td>
+        <td>Table content 3.9</td>
+        <td>Table content 3.10</td>
       </tr>
     </tbody>
     <tbody>

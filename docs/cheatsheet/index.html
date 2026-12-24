@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Cheatsheet | Stylelab  </title>
-  <meta name="description" content="A quick reference for the most useful classes and utilities in Stylelab.">
+  <meta name="description" content="A quick reference for the most useful CSS classes in Stylelab.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Cheatsheet | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Cheatsheet | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Cheatsheet | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Cheatsheet | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Cheatsheet | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Cheatsheet | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Cheatsheet | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  aria-current="page"  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Cheatsheet | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Cheatsheet</h1>
           </div>
-          <p class="lede t-muted">A quick reference for the most useful classes and utilities in Stylelab.</p>
+          <p class="lede t-muted">A quick reference for the most useful CSS classes in Stylelab. And some tokens.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -341,88 +419,146 @@ Cheatsheet | Stylelab  </title>
           <div class="prose pb-7">
             
             
+<p class="notice ui-info-soft">The dot (.) prefix indicates a CSS class. You don’t want the dot when you use any of these class names in a <code>class=""</code>.</p>
+
 <h2>Container Queries</h2>
 
 <table class="table table-lined table-fixed">
   <tbody>
     <tr>
-      <td><code>&lt;body&gt;</code>, <code>container</code> class</td>
-      <td>container-type: inline-size</td>
+      <td><code>&lt;body&gt;</code>, <code>.container</code> class</td>
+      <td><code>container-type: inline-size</code></td>
     </tr>
     <tr>
       <td>Container query prefixes</td>
-      <td><code>sm:</code> 448px (28rem) <br> <code>md:</code> 720px (45rem) <br> <code>lg:</code> 1024px (64rem)</td>
+      <td><code>.sm:</code> 448px (28rem)<br>
+        <code>.md:</code> 720px (45rem)<br>
+        <code>.lg:</code> 1024px (64rem)
+      </td>
     </tr>
     <tr>
       <td>Layout classes that can take a container query prefix</td>
-      <td><code>fixed</code>, <code>sticky</code>, <code>flex</code>, <code>grid</code>, <code>hidden</code>, <code>hidden-below</code></td>
+      <td><code>.fixed</code><br>
+        <code>.sticky</code><br>
+        <code>.flex</code><br>
+        <code>.grid</code><br>
+        <code>.hidden</code><br>
+        <code>.hidden-below</code>
+      </td>
     </tr>
   </tbody>
 </table>
 
-<h2>Responsive using <code>clamp()</code></h2>
+<h2>Responsive sizes using CSS clamp</h2>
 
 <table class="table table-lined table-fixed">
   <tr>
-    <td>Typographic scale<br>— used for heading font-size, and some utilities</td>
-    <td>1.2 &rarr; 1.25</td>
-  </tr>
-  <tr>
     <td>Text wraps</td>
-    <td><code>reader</code>, <code>display</code></td>
+    <td><code>.lede</code><br>
+      <code>.reader</code><br>
+      <code>.display</code><br>
+      <code>.promo</code>
+    </td>
   </tr>
   <tr>
-    <td>Spacing <br>— Used in tokens <code>--s-3</code> and <code>--s-4</code></td>
+    <td>Spacing<br>
+      <span class="t-muted t-sm">Used in tokens <code>--s-7</code> and <code>--s-8</code></span>
+    </td>
     <td>padding, margin, gap, and border radius</td>
   </tr>
 </table>
 
 <h2>Typography</h2>
 
-<p>Stylelab classless typography styling already makes content look good.</p>
+<p>Stylelab unclassed typography styling already makes content look good.</p>
 
 <table class="table table-lined table-fixed">
   <tr>
-    <td>Inline text sizing using heading classes <br>— Doesn’t directly affect SEO|but impacts UX</td>
-    <td><code>h1</code>, <code>h2</code>, <code>h3</code>, <code>h4</code>, <code>h5</code>, <code>h6</code></td>
+    <td>Typeface</td>
+    <td><code>t-sans</code> — base<br>
+      <code>t-serif</code><br>
+      <code>t-mono</code>
+    </td>
   </tr>
+  <tr>
+    <td>Heading tags and matching utility classes for sizing</td>
+    <td><code>h1</code>, <code>.h1</code><br>
+      <code>h2</code>, <code>.h2</code><br>
+      <code>h3</code>, <code>.h3</code><br>
+      <code>h4</code>, <code>.h4</code><br>
+      <code>h5</code>, <code>.h5</code><br>
+      <code>h6</code>, <code>.h6</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Typographic scale<br>
+      <span class="t-muted t-sm">Used for heading font-size and some utilities (default pixel sizes in brackets)</span>
+    </td>
+    <td>
+      <code>--fs-6</code> — 2.5em (40px)<br>
+      <code>--fs-5</code> — 2em (32px)<br>
+      <code>--fs-4</code> — 1.75em (28px)<br>
+      <code>--fs-3</code> — 1.5em (24px)<br>
+      <code>--fs-2</code> — 1.3125em (21px)<br>
+      <code>--fs-1</code> — 1.125em (18px)<br>
+      <code>--fs-0</code> — 1rem (16px)<br>
+      <code>--fs-n1</code> — 0.875em (14px)<br>
+      <code>--fs-n2</code> — 0.75em (12px)
+    </td>
+  </tr>
+  <tr>
+    <td>Heading sizes</td>
+    <td>
+      Base h1 → h6: <code>--fs-0</code> → <code>--fs-5</code><br>
+      <code>md</code> &amp; up h1 → h6: <code>--fs-1</code> → <code>--fs-6</code>
+    </td>
+  </tr>
+
   <tr>
     <td>Other inline text sizing</td>
-    <td><code>t-sm</code>, <code>t-lg</code></td>
-  </tr>
-  <tr>
-    <td>Responsive wraps for text sizing</td>
-    <td><code>reader</code>, <code>display</code></td>
-  </tr>
-  <tr>
-    <td>Weight</td>
-    <td><code>t-thin</code>, <code>t-normal</code>, <code>t-semibold</code>, <code>t-bold</code>, <code>t-heavy</code></td>
-  </tr>
-  <tr>
-    <td>Typeface</td>
-    <td><code>t-sans</code>, <code>t-serif</code>, <code>t-mono</code></td>
-  </tr>
-  <tr>
-    <td>Style</td>
-    <td><code>t-italic</code>, <code>t-muted</code>, <code>t-uppercase</code>, <code>eyebrow</code>, <code>lede</code></td>
-  </tr>
-  <tr>
-    <td>Text alignment <br>— With <code>{sm|md|lg}:</code> container query prefix options</td>
-    <td><code>t-left</code>, <code>t-center</code>, <code>t-right</code></td>
-  </tr>
-  <tr>
-    <td>Prose text flow <br>— Adds whitespace between blocks of prose text using the owl selector and top margin (using <code>em</code> so that headings get more space)</td>
-    <td><code>prose</code>
+    <td><code>.t-sm</code> — uses <code>--fs-n1</code><br>
+      <code>.t-xs</code> — uses <code>--fs-n2</code>
     </td>
   </tr>
   <tr>
-    <td>Link decoration <br>— Links are underlined by default</td>
-    <td><code>t-underline-{none|hover-only}</code>, <code>links-underline-{none|hover-only}</code>, <code>panel-link</code>, <code>panel-name</code>
+    <td>Weights</td>
+    <td><code>.t-thin</code><br>
+      <code>.t-normal</code><br>
+      <code>.t-semibold</code><br>
+      <code>.t-bold</code><br>
+      <code>.t-heavy</code>
     </td>
   </tr>
   <tr>
-    <td>Other</td>
-    <td><code>eyebrow</code> <code>lede</code>, <code>pullquote</code>
+    <td>Styles</td>
+    <td><code>.t-italic</code><br>
+      <code>.t-muted</code><br>
+      <code>.t-uppercase</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Text alignment</td>
+    <td><code>.t-left</code><br>
+      <code>.t-center</code><br>
+      <code>.t-right</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Prose text flow <br>
+      <span class="t-muted t-sm">Adds whitespace between blocks of prose text using the owl selector and top margin (using <code>em</code> so that headings get more space)</span>
+    </td>
+    <td><code>.prose</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Link decoration <br>
+      <span class="t-muted t-sm">Links are underlined by default</span>
+    </td>
+    <td><code>.t-underline-none</code><br>
+      <code>.t-underline-hover-only</code><br>
+      <code>.links-underline-none</code><br>
+      <code>.links-underline-hover-only</code><br>
+      <code>.panel-link</code>, <code>.panel-name</code>
     </td>
   </tr>
 </table>
@@ -431,34 +567,61 @@ Cheatsheet | Stylelab  </title>
 
 <table class="table table-lined table-fixed">
   <tr>
-    <td>Utility class prefixes for background|text|and border colors</td>
-    <td><code>bg-</code> | <code>t-</code> | <code>b-</code></td>
+    <td>Utility class prefixes for background, text, and border colors</td>
+    <td><code>.bg-</code><br>
+      <code>.t-</code><br>
+      <code>.b-</code>
+    </td>
   </tr>
   <tr>
-    <td>Semantic name colors</td>
-    <td><code>surface</code>, <code>ink</code>, <code>brand</code>, <code>accent</code>, <code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code></td>
+    <td>Semantic named colors</td>
+    <td><code>--surface</code><br>
+      <code>--ink</code><br>
+      <code>--brand</code><br>
+      <code>--accent</code><br>
+      <code>--info</code><br>
+      <code>--success</code><br>
+      <code>--warning</code><br>
+      <code>--danger</code>
+    </td>
   </tr>
   <tr>
-    <td>Lightness variants (used separately from colors)</td>
+    <td>Inverse<br>
+      <span class="t-muted t-sm">See also <code>.ui-inverse</code> below.
+    </td>
+    <td>E.g. <code>.t-surface</code>, <code>.bg-ink</code></td>
+  </tr>
+  <tr>
+    <td>Tone variants (used separately from colors)<br>
+      <span class="t-muted t-sm">Tone incorporates both lightness and saturation</span>
+    </td>
     <td><code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code><br>
       Usage e.g. <code>bg-brand bg-700</code></td>
   </tr>
   <tr>
     <td>Dark theme prefix (for lightness variants)</td>
-    <td><code>dark:</code><br>
+    <td><code>.dark:</code><br>
       Usage e.g. <code>bg-brand bg-700 dark:bg-300</code></td>
   </tr>
   <tr>
-    <td>surfaces <br>— 3 layers: surface-inset|surface|surface-raised</td>
-    <td><code>bg-surface-inset</code>, <code>bg-surface</code>, <code>bg-surface-raised</code> (not border or text)</td>
+    <td>Surface background colors<br>
+      <span class="t-muted t-sm">3 built-in layers</span>
+    </td>
+    <td><code>--surface-inset</code><br>
+      <code>--surface</code><br>
+      <code>--surface-raised</code>
+    </td>
     </td>
   </tr>
   <tr>
     <td>Other</td>
-    <td><code>{b|bg}-transparent</code> (not text)<br>
-      <code>{b|bg}-currentColor</code> (not text)<br>
-      <code>{b|t|bg}-black</code><br>
-      <code>{b|t|bg}-white</code>
+    <td><code>{.b|.bg}-transparent</code> (not text)<br>
+      <code>{.b|.bg}-currentColor</code> (not text)<br>
+      <code>{.b|.t|.bg}-black</code><br>
+      <code>{.b|.t|.bg}-white</code><br>
+      <code>.b-currentcolor</code>
+      <code>.t-ink-heading</code>, <code>.t-ink-soft</code>, <code>.t-muted</code>,<code>.required</code><br>
+      <code>.b-transparent</code>,<code>.bg-transparent</code>
     </td>
   </tr>
 </table>
@@ -468,64 +631,85 @@ Cheatsheet | Stylelab  </title>
 <table class="table table-lined table-fixed">
   <tr>
     <td>Wrappers</td>
-    <td><code>wrap</code>, <code>wrap-{xs|sm|md|lg|xl}</code></td>
+    <td><code>.wrap</code><br>
+      <code>.wrap-{xs|sm|md|lg|xl}</code>
+    </td>
   </tr>
   <tr>
     <td>Widths</td>
-    <td><code>w-{xs|sm|md|lg|xl}</code><br><code>w-100%</code>, <code>w-100vw</code>, <code>w-max-100vw</code>, <code>w-fit-content</code>, <code>w-auto</code></td>
+    <td><code>.w-{xs|sm|md|lg|xl}</code><br>
+      <code>.w-min-0</code>, <code>.w-100%</code><br>
+      <code>.w-100vw</code>, <code>.w-max-100vw</code><br>
+      <code>.w-fit-content</code>, <code>.w-auto</code><br>
+      <code>.w-content</code> (used only within <code>.content-grid</code>)
+    </td>
   </tr>
   <tr>
     <td>Heights</td>
-    <td><code>h-100%</code>, <code>h-100dvh</code>, <code>h-min-100dvh</code>, <code>h-max-100dvh</code></td>
+    <td><code>.h-min-0</code>, <code>.h-100%</code><br>
+      <code>.h-100dvh</code>, <code>.h-min-100dvh</code>, <code>.h-max-100dvh</code>
+    </td>
   </tr>
   <tr>
-    <td>Width and height both 100%</td>
-    <td>See <code>area-fill</code> below (requires a relative context)</td>
-  </tr>
-  <tr>
-    <td>Squares <br>— For icons and author photos</td>
-    <td><code>square-{1|2|3}</code></td>
+    <td>Squares <br>
+      <span class="t-muted t-sm">For icons and author/avatar photos</span>
+    </td>
+    <td><code>.square-{1|2|3}</code></td>
   </tr>
   <tr>
     <td>Positions</td>
-    <td><code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code><br>
-      <code>top-0</code>, <code>right-0</code>, <code>bottom-0</code>, <code>left-0</code>
+    <td><code>.relative</code>, <code>.absolute</code>, <code>.fixed</code>, <code>.sticky</code><br>
+      <code>.top-0</code>, <code>.right-0</code>, <code>.bottom-0</code>, <code>.left-0</code>
     </td>
   </tr>
   <tr>
-    <td>Area-fill <br>— Uses <code>inset-0; width: 100%; height: 100%</code> and requires a a relative context</td>
-    <td><code>area-fill</code></td>
+    <td>Box insets<br>
+      <span class="t-muted t-sm">Require a relative context</span>
+    </td>
+    <td><code>.inset-0</code>, <code>.inset-inline-0</code>, <code>.inset-block-0</code></td>
   </tr>
   <tr>
-    <td>Z-index <br>—five low, five high</td>
-    <td><code>z-{0|1|2|3|4}</code>, <code>z-{1000|1001|1002|1003|1004}</code></td>
-  </tr>
-  <tr>
-    <td>Flexbox <br>— All with <code>{sm|md|lg}:</code> container query prefix options</td>
-    <td><code>flex</code>, <code>flex-column</code>, <code>flex-wrap</code>, <code>flex-start</code>, <code>flex-center</code>, <code>flex-end</code>, <code>flex-top</code>, <code>flex-middle</code>, <code>flex-bottom</code>, <code>flex-space-between</code>, <code>flex-space-around</code></td>
-  </tr>
-  <tr>
-    <td>Flexbox components</td>
-    <td><code>cluster</code>, <code>stack</code>, <code>midfield</code></td>
-  </tr>
-  <tr>
-    <td>Gaps <br>— Used by both flexbox and grid</td>
-    <td><code>gap-{0|1|2|3|4}</code></td>
-  </tr>
-  <tr>
-    <td>Grid system <br>— For when you want grid cell positioning and spanning control for up to 4 columns and 4 rows (two dimensional grid). With with <code>{sm|md|lg}:</code> container query prefix options.</td>
-    <td><code>grid</code>, <code>grid-bento</code>, <code>grid-dense</code>, <code>grid-auto-rows-equal</code>, <code>equal-{2|3|4}-cols</code><br>
-      <code>col-{1|2|3|4}</code>, <code>col-span-{2|3|4}</code>,
-      <code>row-{1|2|3|4}</code>, <code>row-span-{2|3|4}</code>
+    <td>Z-index<br>
+      <span class="t-muted t-sm">Six low, six high</span>
+    </td>
+    <td><code>.z-{0|1|2|3|4|5}</code><br>
+      <code>.z-{1000|1001|1002|1003|1004|1005}</code>
     </td>
   </tr>
   <tr>
-    <td>Grid components</td>
-    <td><code>auto-grid</code>, <code>content-grid</code>, <code>pile</code>, <code>reel</code></td>
+    <td>Flexbox<br>
+      <span class="t-muted t-sm">All with <code>{.sm|.md|.lg}:</code> container query prefix options</span>
+    </td>
+    <td><code>.flex</code><br>
+      <code>.flex-column</code>, <code>.flex-row</code><br>
+      <code>.flex-wrap</code><br>
+      <code>flex-grow-auto</code>, <code>flex-grow-equal</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Gaps<br>
+      <span class="t-muted t-sm">Used by both flexbox and grid</span>
+    </td>
+    <td><code>.gap-{0|1|2|3|4|5|6}</code></td>
+  </tr>
+  <tr>
+    <td>Grid system<br>
+      <span class="t-muted t-sm">For when you want grid cell positioning and spanning control for up to 6 columns and 6 rows (two dimensional grid). All with <code>{.sm|.md|.lg}:</code> container query prefix options.</span>
+    </td>
+    <td><code>.grid</code>, <code>.subgrid</code>, <code>.grid-dense</code><br>
+      <code>.equal-{1|2|3|4|5|6}-cols</code><br>
+      <code>.equal-rows</code> — for bento grids<br>
+      <code>.col-{1|2|3|4|5|6}</code><br>
+      <code>.col-span-{1|2|3|4|5|6}</code><br>
+      <code>.row-{1|2|3|4|5|6}</code><br>
+      <code>.row-span-{1|2|3|4|5|6}</code>
+    </td>
   </tr>
   <tr>
     <td>Invisibility</td>
-    <td><code>hidden</code>,<code>{sm|md|lg}:hidden</code>, <code>{sm|md|lg}:hidden-below</code></td>
+    <td><code>.hidden</code><br>
+      <code>{.sm|.md|.lg}:hidden</code><br><code>{.sm|.md|.lg}:hidden-below</code>
+    </td>
   </tr>
 </table>
 
@@ -534,66 +718,186 @@ Cheatsheet | Stylelab  </title>
 <table class="table table-lined table-fixed">
   <tr>
     <td>Margin</td>
-    <td><code>m-{0|1|2|3|4}</code>,<br>
-      <code>m{t|r|b|l|x|y}-{0|1|2|3|4|auto}</code>
+    <td><code>.m-{0|1|2|3|4|5|6}</code>,<br>
+      <code>.m{t|r|b|l|x|y}-{0|1|2|3|4|auto}</code>,<br>
+      <code>.m{t|b|y)-{7|8}</code> for sections
     </td>
   </tr>
   <tr>
     <td>Padding</td>
-    <td><code>p-{0|1|2|3|4}</code>,<br>
-      <code>p{t|r|b|l|x|y}-{0|1|2|3|4}</code>,<br>
-      <code>p-cell</code>
+    <td><code>.p-{0|1|2|3|4|5|6}</code>,<br>
+      <code>.p{t|r|b|l|x|y}-{0|1|2|3|4}</code>,<br>
+      <code>.p{t|b|y)-{7|8}</code> for sections<br>
+      <code>.p-cell</code>
     </td>
   </tr>
   <tr>
     <td>Rounded corners (border radius)</td>
-    <td><code>r-{0|1|2|3|4|pill}</code>
+    <td><code>.r-{0|1|2|3|4|5|6|pill}</code>
     </td>
   </tr>
   <tr>
     <td>Gap (flexbox and grid)</td>
-    <td><code>gap-{0|1|2|3|4}</code></code>
+    <td><code>.gap-{0|1|2|3|4|5|6}</code></code>
     </td>
   </tr>
   <tr>
-    <td>Borders <br>— Default color semi-transparent light ink. See also border colors.</td>
-    <td><code>b-{0|thin|thick|heavy}</code>, <br><code>b{t|r|b|l}-{0|thin|thick|heavy}</code></td>
+    <td>Borders<br>
+      <span class="t-muted t-sm">Default color semi-transparent pale ink. See also border colors.</span>
+    </td>
+    <td><code>.b-{0|thin|thick|heavy}</code>, <br><code>.b{t|r|b|l}-{0|thin|thick|heavy}</code></td>
   </tr>
   <tr>
-    <td>Box shadows</td>
-    <td><code>bs-{1|2|3}</code></td>
+    <td>Box shadows<br>
+      <span class="t-muted t-sm">For suggesting layering. <code>n1</code> (negative 1) is an inset box shadow, for creating e.g. wells.</span>
+    </td>
+    <td><code>.bs-{n1|1|2|3}</code><br>
+      <code>.hover:bs-{n1|1|2|3}</code>
+    </td>
   </tr>
   <tr>
     <td>Image handling</td>
-    <td><code>img-contain</code>, <code>img-cover</code>, <code>img-cover-{t|tr|r|br|b|bl|l|tl}</code>
+    <td><code>.img-contain</code><br>
+      <code>.img-cover</code><br>
+      <code>.img-cover-{t|tr|r|br|b|bl|l|tl}</code>
     </td>
   </tr>
   <tr>
-    <td>Filter and glass overlays <br>— Pair with <code>bg-{color}</code> (and <code>bg-{lightness}</code>)</td>
-    <td><code>bg-filter</code>, <code>bg-glass-1</code>, <code>bg-glass-2</code>, <code>bg-glass-3</code> (not border or text)
+    <td>Filter and glass overlays<br>
+      <span class="t-muted t-sm">Pair with <code>.bg-{color}</code> (and <code>.bg-{lightness}</code>). Filter adds an ipacity level and glass adds a blur level (you also need to add a filter level)</span>
+    </td>
+    <td><code>.bg-filter-1</code>, <code>.bg-filter-2</code>, <code>.bg-filter-3</code><br> <code>.bg-glass-1</code>, <code>.bg-glass-2</code>, <code>.bg-glass-3</code>
     </td>
   </tr>
   <tr>
     <td>Gradient overlays</td>
-    <td><code>overlay-slope</code>, <code>overlay-slope-strong</code>, <code>overlay-clear-middle</code>, <code>overlay-vignette</code></td>
+    <td><code>.overlay-slope</code><br>
+      <code>.overlay-slope-strong</code><br>
+      <code>.overlay-clear-middle</code><br>
+      <code>.overlay-vignette</code>
+    </td>
   </tr>
 
+</table>
+
+<h2>Components</h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Text components</td>
+    <td>
+      <code>.eyebrow</code><br>
+      <code>.lede</code><br>
+      <code>.prose</code> flow whitespace<br>
+      <code>.pullquote</code><br>
+      <code>.line-clamp</code><br>
+      <code>.t-columns</code>, <code>.t-columns-line</code><br>
+      <code>.reader</code>, <code>.display</code>, and <code>.promo</code> for responsive big text
+    </td>
+  </tr>
+  <tr>
+    <td>Layout components</td>
+    <td>
+      Flexbox: <code>.cluster</code>, <code>.stack</code>, <code>.switcher</code><br>
+      Grid: <code>.auto-grid</code>, <code>.content-grid</code> <code>.midfield</code>, <code>.pile</code>, <code>.reel</code><br>
+      Panels: <code>.card</code>, <code>.surface</code>, <code>.notice</code>, <code>.link-list</code>, <code>.panel-link</code>, <code>.media</code> <code>.avatar</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Decoration components</td>
+    <td><code>.badge</code><br>
+      <code>.label</code><br>
+      <code>.tag</code>
+    </td>
+  </tr>
+  <tr>
+    <td>User interface colors<br>
+      <span class="t-muted t-sm">For buttons, labels, panels, etc.</span>
+    </td>
+    <td><code>.ui-inverse</code>,<br>
+      <code>.ui-brand</code>, <code>.ui-brand-soft</code><br>
+      <code>.ui-accent</code>, <code>.ui-accent-soft</code><br>
+      <code>.ui-info</code>, <code>.ui-info-soft</code><br>
+      <code>.ui-success</code>, <code>.ui-success-soft</code><br>
+      <code>.ui-warning</code>, <code>.ui-warning-soft</code><br>
+      <code>.ui-danger</code>, <code>.ui-danger-soft</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Buttons<br>
+      <span class="t-muted t-sm">Including link pseudo buttons
+    </td>
+    <td><code>&lt;button&gt;</code>, <code>&lt;input type="button"&gt;</code> etc., <code>.btn</code><br>
+      <code>.btn-sm</code>, <code>.btn-lg</code> — sizes<br>
+      <code>.btn-simple</code> — for e.g. menu bars
+    </td>
+  </tr>
+  <tr>
+    <td>Interactive components<br>
+      <span class="t-muted t-sm">Popover and dialig use native modern HTML APIs — no JavaScript required</span>
+    </td>
+    <td>
+      <code>.switch</code><br>
+      <code>.reel</code> (simple slider)<br>
+      <code>.details</code><br>
+      <code>.popover-dropdown</code><br>
+      <code>.dialog</code>, <code>.dialog-sidebar</code>
+    </td>
+  </tr>
+</table>
+
+<h2>Motion</h2>
+
+<table class="table table-lined table-fixed">
+  <tr>
+    <td>Entrance reveals</td>
+    <td><code>.animate-fade-up</code><br>
+      <code>.animate-clip-up</code><br>
+      <code>.animate-scale-in</code><br>
+      <code>.animate-blur-in</code><br>
+      <code>.delay-{1|2|3|4|5|6}</code>
+    </td>
+  </tr>
+  <tr>
+    <td>Hover effects<br>
+      <span class="t-muted t-sm">Buttons and <code>table-hover-rows</code> have built-in hover state</span>
+    </td>
+    <td><code>.hover-scale</code><br>
+      <code>.hover-scale-lift</code><br>
+      <code>.hover-state</code> (lightens or darkens)
+    </td>
+  </tr>
+  <tr>
+    <td>Scroll-driven reveals</td>
+    <td>
+      <code>.scroll-fade-{up|right|down|left}</code><br>
+      <code>.scroll-fade-in</code><br>
+      <code>.scroll-scale-in</code><br>
+      <code>.scroll-blur-in</code><br>
+      <code>.scroll-</code><br>
+      <code>.scroll-clip-up</code><br>
+      <code>.stagger-{1|2|3|4|5|6}</code><br>
+      <code>.parallax-slow</code><br>
+      <code>.parallax-fast</code>
+      </ul>
+    </td>
+  </tr>
 </table>
           </div>
         </article>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -617,6 +921,7 @@ Cheatsheet | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -624,8 +929,9 @@ Cheatsheet | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -633,8 +939,7 @@ Cheatsheet | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -643,9 +948,9 @@ Cheatsheet | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  aria-current="page"  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

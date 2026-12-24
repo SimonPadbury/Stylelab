@@ -1,9 +1,9 @@
 ---
 title: "Buttons"
-description: ""
+description: "Buttons, link (pseudo) buttons, colors, options, and UI variations."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Components"
-lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
+lede: "Buttons, link (pseudo) buttons, colors, options, and UI variations."
 ---
 
 <h2>Basic buttons</h2>
@@ -16,7 +16,7 @@ lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
   <a class="btn" href="#/">Link</a>
 </form>
 
-<p>The <code>btn</code> class makes a link look the same as a button (with the same focus ring).</p>
+<p>The <code>.btn</code> class makes a link look the same as a button (with the same focus ring).</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -43,14 +43,14 @@ lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
 
 <div class="cluster">
   <button type="button" name="button">Button</button>
-  <button class="px-6" type="button" name="button">With px-6</button>
+  <button class="px-6" type="button" name="button">With .px-6</button>
 </div>
 
-<p>For full-width, add <code>w-100%</code>.</p>
+<p>For full-width, add <code>.w-100%</code>.</p>
 
 <button class="w-100%" type="button" name="button">Full-width button</button>
 
-<p>Since Stylelab buttons already have <code>display: inline-flex</code>, <a href="{{ baseUrl }}layout/#flexbox">flexbox</a> modifiers work in buttons. Buttons come with built-in gap <code>var(--s-1)</code>, but you can override that.</p>
+<p>Since Stylelab buttons already have <code>display: inline-flex</code>, <a href="{{ baseUrl }}layout/#flexbox">flexbox</a> modifiers work in buttons. Buttons come with built-in gap <code>--s-1</code>, but you can override that.</p>
 
 <a class="btn w-100% justify-between gap-1" href="#/">
   Link
@@ -79,14 +79,15 @@ lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
 
 <p>Stylelab buttons can accommodate icons of different sizes, up to 1.5em. If text is 1rem (16px), that means 24px icon height.</p>
 
-<button class="r-pill">Search <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
-    <path d="m21 21-4.34-4.34" />
-    <circle cx="11" cy="11" r="8" />
-  </svg></button>
+<p class="my-6"><button class="r-pill">Search <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon">
+      <path d="m21 21-4.34-4.34" />
+      <circle cx="11" cy="11" r="8" />
+    </svg></button>
+</p>
 
 <p>Buttons come with comfortable padding that’s twice as wide as it is high, using <code>--s-cell</code> (same as for table cells). If you want a <em>square button</em> e.g. for a single claracter or icon, simply add <code>p-0</code>. The equal min-width and height will then make the button a square. Adding <code>r-pill</code> will make a circlar button.</p>
 
-<div class="cluster">
+<div class="my-6 cluster">
   <button class="p-0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round preview-icon">
       <circle cx="12" cy="8" r="5" />
       <path d="M20 21a8 8 0 0 0-16 0" />
@@ -99,27 +100,40 @@ lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
 
 <h2>Buttons and UI colors</h2>
 
-<p><a href="{{ baseUrl }}ui-colors">User interface colors</a> can be added using the <code>ui-*</code> classes.</p>
+<p><a href="{{ baseUrl }}ui-colors">User interface colors</a> can be added using the <code>ui-{color}</code> classes:</p>
 
-<div class="cluster">
-  <button>Default</button>
-  <button class="ui-inverse">Inverse</button>
+<div class="my-6 cluster">
   <button class="ui-brand">Primary</button>
   <button class="ui-accent">Secondary</button>
   <button class="ui-info">Info</button>
   <button class="ui-success">Success</button>
   <button class="ui-warning">Warning</button>
   <button class="ui-danger">Danger</button>
+  <button class="ui-inverse">Inverse</button>
 </div>
+
+
+<p><code>.ui-{color}-soft</code> versions:</p>
+
+<div class="my-6 cluster">
+  <button class="ui-brand-soft">Primary</button>
+  <button class="ui-accent-soft">Secondary</button>
+  <button class="ui-info-soft">Info</button>
+  <button class="ui-success-soft">Success</button>
+  <button class="ui-warning-soft">Warning</button>
+  <button class="ui-danger-soft">Danger</button>
+</div>
+
+<p>(There is no <code>.ui-inverse-soft</code>.)</p>
 
 <h2>Button sizes</h2>
 
 <p>Go small or go big, with text sizing.</p>
 
 <div class="cluster">
-  <button class="btn-sm">With btn-sm</button>
+  <button class="btn-sm">With .btn-sm</button>
   <button>Normal</button>
-  <button class="btn-lg">With btn-lg</button>
+  <button class="btn-lg">With .btn-lg</button>
 </div>
 
 <div class="code-block">
@@ -139,11 +153,11 @@ lede: "Buttons, link (pseudo) buttons, colors, and UI variations."
 
 <h2>Simple buttons</h2>
 
-<p>Add <code>btn-simple</code> to create a simple button. This utility removes the default button border and shadows.</p>
+<p>Add <code>.btn-simple</code> to create a simple button. This utility removes the default button border and shadows.</p>
 
-<p><a href="#/" class="btn btn-simple">Simple button</a></p>
+<p class="mt-6"><a href="#/" class="btn btn-simple">Simple button</a></p>
 
-<p><a href="#/" class="btn btn-simple ui-info">Simple info button</a></p>
+<p class="mb-6"><a href="#/" class="btn btn-simple ui-info">Simple info button</a></p>
 
 <p>Use simple buttons where you want a minimal, unobtrusive appearance, e.g. in a menubar.</p>
 

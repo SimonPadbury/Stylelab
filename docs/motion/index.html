@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Motion | Stylelab  </title>
-  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <meta name="description" content="CSS-only animations (on load, on hover, or scroll-driven) — lightweight and modern — no JavaScript required.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Motion | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Motion | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Motion | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Motion | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Motion | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Motion | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Motion | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  aria-current="page"  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Motion | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Motion</h1>
           </div>
-          <p class="lede t-muted">CSS-only animations, lightweight and modern — no JavaScript required.</p>
+          <p class="lede t-muted">CSS-only animations (on load, on hover, or scroll-driven) — lightweight and modern — no JavaScript required.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -390,21 +468,21 @@ Motion | Stylelab  </title>
   <div class="prose">
     <p>Options:</p>
     <ul>
-      <li><code>animate-fade-up</code> – moves up and fades in</li>
-      <li><code>animate-clip-up</code> — like a curtain reveal</li>
-      <li><code>animate-scale-in</code> — scales in (from smaller)</li>
-      <li><code>animate-blur-in</code> — unblurs in</li>
+      <li><code>.animate-fade-up</code> – moves up and fades in</li>
+      <li><code>.animate-clip-up</code> — like a curtain reveal</li>
+      <li><code>.animate-scale-in</code> — scales in (from smaller)</li>
+      <li><code>.animate-blur-in</code> — unblurs in</li>
     </ul>
   </div>
   <div class="prose">
     <p>Delays for staggering:</p>
     <ul>
-      <li><code>delay-1</code> — 0.3 sec</li>
-      <li><code>delay-2</code> — 0.6 sec</li>
-      <li><code>delay-3</code> — 0.9 sec</li>
-      <li><code>delay-4</code> — 1.2 sec</li>
-      <li><code>delay-5</code> — 1.5 sec</li>
-      <li><code>delay-6</code> — 1.8 sec</li>
+      <li><code>.delay-1</code> — 0.3 sec</li>
+      <li><code>.delay-2</code> — 0.6 sec</li>
+      <li><code>.delay-3</code> — 0.9 sec</li>
+      <li><code>.delay-4</code> — 1.2 sec</li>
+      <li><code>.delay-5</code> — 1.5 sec</li>
+      <li><code>.delay-6</code> — 1.8 sec</li>
     </ul>
   </div>
 </div>
@@ -440,7 +518,7 @@ Motion | Stylelab  </title>
 `;
 </script>
 
-<p>(<code>blur-in</code> is not shown here — it works best on an image.</p>
+<p>(<code>.blur-in</code> is not shown in the demo hero above — it works best on an image.)</p>
 
 <p>Use one entrance animation utility per key HTML element. If you have more than one, add a deries of delays so that the animations are staggered. Don’t overdo it.</p>
 
@@ -532,26 +610,25 @@ Motion | Stylelab  </title>
   <div class="prose">
     <p>Options:</p>
     <ul>
-      <li><code>scroll-fade-up</code> – moves up and fades in<br> (alias simply <code>reveal</code>)</li>
-      <li><code>scroll-fade-left</code> – moves left and fades in</li>
-      <li><code>scroll-fade-down</code> – moves down and fades in</li>
-      <li><code>scroll-fade-right</code> – moves right and fades in</li>
-      <li><code>scroll-fade-in</code> – simply fades in</li>
-      <li><code>scroll-scale-in</code> – zooms in (from smaller)</li>
-      <li><code>scroll-blur-in</code> – unblurs</li>
-      <li><code>scroll-</code> — like a curtain reveal</li>
-      <li><code>scroll-clip-up</code> — like a curtain reveal</li>
+      <li><code>scroll-fade-up</code> – moves up and fades in</li>
+      <li><code>.scroll-fade-left</code> – moves left and fades in</li>
+      <li><code>.scroll-fade-down</code> – moves down and fades in</li>
+      <li><code>.scroll-fade-right</code> – moves right and fades in</li>
+      <li><code>.scroll-fade-in</code> – simply fades in</li>
+      <li><code>.scroll-scale-in</code> – zooms in (from smaller)</li>
+      <li><code>.scroll-blur-in</code> – unblurs</li>
+      <li><code>.scroll-clip-up</code> — like a curtain reveal</li>
     </ul>
   </div>
   <div class="prose">
-    <p>Delays for staggering:</p>
+    <p>Scroll-driven “delays” for staggering:</p>
     <ul>
-      <li><code>stagger-1</code></li>
-      <li><code>stagger-2</code></li>
-      <li><code>stagger-3</code></li>
-      <li><code>stagger-4</code></li>
-      <li><code>stagger-5</code></li>
-      <li><code>stagger-6</code></li>
+      <li><code>.stagger-1</code></li>
+      <li><code>.stagger-2</code></li>
+      <li><code>.stagger-3</code></li>
+      <li><code>.stagger-4</code></li>
+      <li><code>.stagger-5</code></li>
+      <li><code>.stagger-6</code></li>
     </ul>
   </div>
 </div>
@@ -672,16 +749,16 @@ Motion | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -705,6 +782,7 @@ Motion | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -712,8 +790,9 @@ Motion | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -721,8 +800,7 @@ Motion | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  aria-current="page"  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -731,9 +809,9 @@ Motion | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

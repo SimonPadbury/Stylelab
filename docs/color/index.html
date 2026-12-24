@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Color | Stylelab  </title>
-  <meta name="description" content="How to get started with Stylelab">
+  <meta name="description" content="Common user interface colors have semantic names (info, sucess, warning, danger) controlled by oklch and light-dark(). Lightness levels are separate modifier classes. UI shortcuts for buttons etc.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Color | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Color | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Color | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Color | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Color | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Color | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Color | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  aria-current="page"  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Color | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Color</h1>
           </div>
-          <p class="lede t-muted">Common user interface colors have semantic names (info, sucess, warning, danger). Tokens are controlled using <code>light-dark()</code> and <code>oklch()</code>. Lightness levels are separate modifier classes.</p>
+          <p class="lede t-muted">Common user interface colors have semantic names (info, sucess, warning, danger) controlled by <code>oklch()</code> and <code>light-dark()</code>. Lightness levels are separate modifier classes. UI shortcuts for buttons etc.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -396,7 +474,7 @@ html {
   document.getElementById('code-theme-colors').textContent = `:root {
   /* Theme colors */
 
-  --th-surface: #fbfbfb;  /* neutral off-white */
+  --th-surface: #fcfcfc;  /* neutral off-white */
   --th-ink: #201a10;      /* dark cool gray */
   --th-brand: #32527b;    /* example */
   --th-accent: #3ab0a2;   /* example */
@@ -424,7 +502,7 @@ html {
 
 <h2>Surfaces and inks</h2>
 
-<p>Stylelab’s light-mode surface color (in the <code>--surface</code> token) is a neutral off-white, <strong>#fbfbfb</strong>. It’s a design best-practice to start with an off-white surface color that’s easier on the eye (e.g. a warm, cool, or neutral pale gray wash).</p>
+<p>Stylelab’s light-mode surface color (in the <code>--surface</code> token) is a neutral off-white, <strong>#fcfcfc</strong>. It’s a design best-practice to start with an off-white surface color that’s easier on the eye (e.g. a warm, cool, or neutral pale gray wash).</p>
 
 <p>There are 3 <em>surface layer levels</em> in Stylelab. These cover most things most people want. It’s easy to add more if your design needs it: just copy and modify. In Stylelab, surface variants are created using <code>color-mix()</code> and adding in a little black — and by switching to white for <em>raised</em> in light mode, and black for <em>inset</em> in dark mode.</p>
 
@@ -445,7 +523,7 @@ html {
 <p>The idea behind these colors is that <em>inset</em> is slightly darker because further away, and <em>raised</em> is slightly lighter because nearer. This remains true in both light and dark mode.
 </p>
 
-<p>Suppose your design aesthetic (or emplyer, or client) requires that the main surface, the webpage itself, be pure white, #ffffff. Then your raised surface can’t be lighter that white (in light mode). There are several other ways to differentiate layers in front. E.g. add a fineline border using <code>b-thin</code>; add a drop shadow using <code>bs-1</code> (or <code>bs-2</code> for dropdown menu panels); maybe add a subtle color wash to your cards from your brand palette.</p>
+<p>Suppose your design aesthetic (or emplyer, or client) requires that the main surface, the webpage itself, be pure white, #ffffff. Then your raised surface can’t be lighter that white (in light mode). There are several other ways to differentiate layers in front. E.g. add a fineline border using <code>.b-thin</code>; add a drop shadow using <code>.bs-1</code> (or <code>.bs-2</code> for dropdown menu panels); maybe add a subtle color wash to your cards from your brand palette.</p>
 
 <p>There are four ink colors in Stylelab:</p>
 
@@ -465,7 +543,7 @@ html {
   <div class="ratio-4x3 p-2" style="width: 128px; background-color: var(--ink-detail);">ink-detail</div>
 </div>
 
-<p>The midtone ink, <code>--ink-soft</code>, also has alias <code>--muted</code>. This color is also for the <code>t-muted</code> utility class, and for <code>eyebrow</code> and <code>lede</code>, and for disabled states and other subtle UI patterns.</p>
+<p>The midtone ink, <code>--ink-soft</code>, also has alias <code>--muted</code>. This color is also for the <code>.t-muted</code> utility class, and for <code>.eyebrow</code> and <code>.lede</code>, and for disabled states and other subtle UI patterns.</p>
 
 <p class="t-muted">This is an example of muted text.</p>
 
@@ -506,7 +584,7 @@ html {
 }`
 </script>
 
-<p>These <code>--t*</code> tokens are used in the classless styles. All Stylelab’s tokens are available for use in your CSS.</p>
+<p>These <code>--t*</code> tokens are used in the unclassed styles. All Stylelab’s tokens are available for use in your CSS.</p>
 
 <p>Only the “hundreds” (<code>--t100</code> through <code>--t900</code>) are used for lightness <em>utility classes</em> for text, border and background colors. But when writing yor own CSS you have access to the “fifties” too.</p>
 
@@ -537,16 +615,16 @@ html {
 
 <h2>Color utility classes</h2>
 
-<p>Stylelab has utility classes for text, background, and border colors. The classes are named using the color name and the lightness level. For example, <code>t-surface</code> is text color surface, <code>bg-ink</code> is background color ink, and <code>b-brand</code> is border brand color.</p>
+<p>Stylelab has utility classes for text, background, and border colors. The classes are named using the color name and the lightness level. For example, <code>.t-surface</code> is text color surface, <code>.bg-ink</code> is background color ink, and <code>.b-brand</code> is border brand color.</p>
 
 <div class="my-4 flex flex-wrap gap-2">
-  <div><code>t-brand</code><br>
+  <div><code>.t-brand</code><br>
     <div class="mt-1 ratio-4x3 b-thick h5 t-info p-2" style="width: 256px;">Info text</div>
   </div>
-  <div><code>b-brand</code><br>
+  <div><code>.b-brand</code><br>
     <div class="mt-1 ratio-4x3 b-thick h5 b-info p-2" style="width: 256px;">Info border</div>
   </div>
-  <div><code>bg-brand</code><br>
+  <div><code>.bg-brand</code><br>
     <div class="mt-1 ratio-4x3 b-thick h5 t-white bg-info p-2" style="width: 256px;">Info background</div>
   </div>
 </div>
@@ -557,7 +635,7 @@ html {
 
 <div class="mt-6 w-fit-content p-3 b-thin t-white bg-brand">bg-brand</div>
 
-<p><strong>Text color:</strong> <code>t-brand</code> + lightness modifiers:</p>
+<p><strong>Text color:</strong> <code>.t-brand</code> + lightness modifiers:</p>
 
 <div class="flex gap-1 overflow-x-auto">
   <div class="p-2 square-3 b-thick t-brand t-100">t-100</div>
@@ -571,7 +649,7 @@ html {
   <div class="p-2 square-3 b-thick t-brand t-900">t-900</div>
 </div>
 
-<p><strong>Border color:</strong> <code>b-brand</code> + lightness modifiers:</p>
+<p><strong>Border color:</strong> <code>.b-brand</code> + lightness modifiers:</p>
 
 <div class="flex gap-1 overflow-x-auto">
   <div class="p-2 square-3 b-thick b-brand b-100">b-100</div>
@@ -585,7 +663,7 @@ html {
   <div class="p-2 square-3 b-thick b-brand b-900">b-900</div>
 </div>
 
-<p><strong>Background color:</strong> <code>bg-brand</code> + lightness modifiers:</p>
+<p><strong>Background color:</strong> <code>.bg-brand</code> + lightness modifiers:</p>
 
 <div class="flex gap-1 overflow-x-auto">
   <div class="p-2 square-3 t-black bg-brand bg-100">bg-100</div>
@@ -621,7 +699,7 @@ html {
 
 <p>The lightness level modifiers have a full set of dark mode variants, that have the prefix <code>dark:</code>.</p>
 
-<p>Example using <code>bg-info</code>:</p>
+<p>Example using <code>.bg-info</code>:</p>
 
 <pre><code>&lt;div class="bg-info bg-100"&gt;&lt;/div&gt;
 
@@ -675,29 +753,35 @@ html {
   </tbody>
 </table>
 
-<p>Notes:</p>
+<div class="notice ui-info-soft stack">
+  <p>Notes:</p>
 
-<ul>
-  <li>The middle dark mode <code>dark:bg-500</code> is the same lightness level as <code>bg-500</code>.</li>
-  <li>The hue and saturation (both controlled in the <strong>tone</strong>, <code>--t*</code>) don’t change when switching between light and dark mode.</li>
-  <li>Only the lightness utilities (the hundreds) have a <code>dark:</code> prefix option. In Stylelab, you can’t switch a color (hue) when switching between light and dark mode (though you can do that in your own design if you really need to).</li>
-</ul>
+  <ul>
+    <li>The middle dark mode <code>.dark:bg-500</code> has the same tone level as <code>.bg-500</code>.</li>
+    <li>The hue and saturation (both controlled in the <strong>tone</strong>, <code>--t*</code>) don’t change when switching between light and dark mode.</li>
+    <li>Only the lightness utilities (the hundreds) have a <code>.dark:</code> prefix option. In Stylelab, you can’t switch a color (hue) when switching between light and dark mode (though you can do that in your own design if you really need to).</li>
+  </ul>
+</div>
 
 <h2>Hover states</h2>
 
 <p>No color or lightness utilities are provided for hover states. Since these are seldom used, they would add a lot of bloat to Stylelab CSS.</p>
 
-<p>There is no color change for the link hover state. But “clickable” affordance is signified by unmuting the underline.</p>
+<p>For links, “clickable” affordance is signified by slightly darkening the text in light mode (or slightly lightening the text in dark mode), and by unmuting the underline.</p>
 
 <p>Here’s a demo <a href="#/">link to nowhere</a>.</p>
 
-<p>For button (and link pseudo button) hover states two things happen: the background color appears to darken on light mode/lighten on dark mode (this visual effect is accomplished by an inset shadow), The border color also turns black of white.</p>
+<p>For button (and link pseudo button) hover states two things happen: the background color appears to darken on light mode/lighten on dark mode (this visual effect is accomplished by an inset shadow), The border color also turns black or white.</p>
 
-<p>Here’s a demo default <button type="button">button</button> and a demo success <button type="button" class="t-white bg-success">button</button>.</p>
+<p>Here’s a demo default <button type="button">button</button> and a demo success <button type="button" class="ui-success">button</button>.</p>
 
-<div class="hover-state p-2">
-  You can also use the <code>hover-state</code> utility class (or the <code>--hover-state</code> token) to add the same hover state to anything else when you really must. E.g. if you have a drag-and-drop component, or a large data-table where you need to “highlight” a row on hover.
+<p>You can also use the <code>hover-state</code> utility class (or the <code>--hover-state</code> token) to add the same hover state to anything else when you really must. E.g. if you have a drag-and-drop component, or a large data-table where you need to “highlight” a row on hover.
+</p>
+
+<div class="my-6 cluster gap-2">
+  <div class="ratio-4x3 b-thin hover-state p-3 t-balance t-center midfield" style="width: 256px;">Hover over me to see the hover-state</div>
 </div>
+
 
 <h2>Black and white</h2>
 
@@ -708,7 +792,7 @@ html {
   <li><code>{t|b|bg}-white</code> — named color white</li>
 </ul>
 
-<p>Use inks with lightness modifiers for grayscale colors, and the <code>dark:</code> prefix for “reversi” flipping the color if you require it.</p>
+<p>Use inks with lightness modifiers for grayscale colors, and the <code>.dark:</code> prefix for “reversi” flipping the tone if you require it.</p>
 
 
 <h2>UI color shortcuts</h2>
@@ -717,7 +801,7 @@ html {
 
 <h3>Hard UI color utilities</h3>
 
-<p><code>ui-{color}</code> — gives you a UI background color with white text. Commonly used on buttons, badges, labels, but it can be used on any other element.</li>
+<p><code>.ui-{color}</code> — gives you a UI background color with white text. Commonly used on buttons, badges, labels, but it can be used on any other element.</li>
 </p>
 
 <div class="cluster">
@@ -731,7 +815,7 @@ html {
 
 <h3>Soft UI color utilities</h3>
 
-<p><code>ui-{color}-soft</code> — gives you a dark UI border (where a border is set) and a pale UI background color with dark text, or a dark UI background color with light text in dark mode. Commonly used on notices and cards, but it can be used on any other element.</p>
+<p><code>.ui-{color}-soft</code> — gives you a dark UI border (where a border is set) and a pale UI background color with dark text, or a dark UI background color with light text in dark mode. Commonly used on notices and cards, but it can be used on any other element.</p>
 
 <div class="cluster">
   <div class="ui-brand-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-brand-soft</div>
@@ -746,16 +830,16 @@ html {
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -779,6 +863,7 @@ html {
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -786,8 +871,9 @@ html {
 
 <ul class="mb-6 link-list">
   <li><a  aria-current="page"  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -795,8 +881,7 @@ html {
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -805,9 +890,9 @@ html {
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

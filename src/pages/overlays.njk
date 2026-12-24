@@ -1,71 +1,25 @@
 ---
-title: "Images and overlays"
-description: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for the grid system and hiding elements."
+title: "Overlays"
+description: "Overlays for opacity filters, glass blurs, and gradient effects."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Decoration"
-lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Override root variables as you like. If you need a one-off class, write CSS — unlayered rules beat anything here."
+lede: "Overlays for opacity filters, glass blurs, and gradient effects."
 ---
-
-<h2>Image contain and cover</h2>
-
-<p><code>img-contain</code> and <code>img-cover</code> are designed for use on an <code>&lt;img src=&quot;&quot;&gt;</code> tag. For both, the image is made to grow or shrink (from the center middle) relative to the dimensions required in the HTML or CSS, until the image is contained within, or covers, the rectangular area.</p>
-
-<p>In the examples below, the image is twice as tall as it is wide. But they are each set into a square.</p>
-
-<div class="my-6 grid sm:equal-2-cols gap-4">
-  <div class="ratio-1x1 relative bg-ink bg-500">
-    <img class="area-fill img-contain" src="https://picsum.photos/id/237/200/400" alt="">
-    <div class="absolute top-0 z-1 p-2"><code>img-contain</code></div>
-  </div>
-  <div class="ratio-1x1 relative">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/237/200/400" alt="">
-    <div class="absolute top-0 z-1 p-2"><code>img-cover</code></div>
-  </div>
-</div>
-
-<div class="code-block">
-  <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-cover"></code></pre>
-</div>
-
-<script>
-  document.getElementById('code-cover').textContent = `
-<div class="ratio-1x1 relative">
-  <img class="area-fill img-cover" src="" alt="">
-</div>
-`;
-</script>
-
-<p>Suppose the focal point of your image is not center-middle? Or, what if you’re creating a full background covered hero where you want your title to the left and image focal point to the right? Then for <code>img-cover</code>, there are a set of alternatives: </p>
-
-<div class="w-sm mx-auto grid equal-3-cols gap-4">
-  <div class="p-cell"><code>img-cover-tl</code></div>
-  <div class="p-cell"><code>img-cover-t</code></div>
-  <div class="p-cell"><code>img-cover-tr</code></div>
-  <div class="p-cell"><code>img-cover-ml</code></div>
-  <div class="p-cell"><code>img-cover</code></div>
-  <div class="p-cell"><code>img-cover-mr</code></div>
-  <div class="p-cell"><code>img-cover-bl</code></div>
-  <div class="p-cell"><code>img-cover-bm</code></div>
-  <div class="p-cell"><code>img-cover-br</code></div>
-</div>
-
-<h2>Overlays</h2>
 
 <p>Stylelab overlays have numerous uses, such as on fixed or sticky menubars, and hero sections or feature panels on a layer over (i.e. in front of) a background image or pattern. The main purpose is to improve the legibility of text and icons on the panel layer. The vignette oval gradients may be used to add interesting frames to photos.</p>
 
-<p>Any Stylelab background color and lightness (opacity) classes can be combined with the <code>bg-filter</code> or <code>bg-glass-*</code> modifiers to create custom overlay effects. However, the <code>overlay-*</code> gradients supply their own black or white.</p>
+<p>Any Stylelab background color and lightness (opacity) classes can be combined with the <code>.bg-filter-{1|2|3}</code> or <code>bg-glass-{1|2|3}</code> modifiers to create custom overlay effects. However, the <a href="#gradients">overlay gradients</a> supply their own black or white.</p>
 
-<p>The <a href="#filters">filter</a> and <a href="#glass-blurs">glass</a> utility modifiers are intended for use on overlays (e.g. hero panels, sticky menubars) in conjunction with a background color and a lightness <code>bg-100</code> though <code>bg-900</code> (<strong>note:</strong> the lightness level is repurposed as an <em>opacity</em> level).</p>
+<p>The <a href="#filters">filter</a> and <a href="#glass-blurs">glass</a> utility modifiers are intended for use on overlays (e.g. hero panels, sticky menubars) in conjunction with a background color and a tone <code>.bg-{100...900</code> (<strong>note:</strong> the tone level is repurposed as an <em>opacity</em> level).</p>
 
 <p>The <a href="#overlay-gradients">overlays</a> are are not used in combination with background colors or lightness levels. They have their own set of CSS vaiables.</p>
 
 <h3>Filters</h3>
 
-<p>The <code>bg-filter-{1|2|3}</code> does not itself include a color, and it will have no effect unless you also supply a color. The three levels are in increasing <em>background alpha channel</em> — not block opacity.</p>
+<p>The <code>.bg-filter-{1|2|3}</code> does not itself include a color, and it will have no effect unless you also supply a color. The three levels are in increasing <em>background alpha channel</em> — not block opacity.</p>
 
 <div class="my-6 p-4 prose relative">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
+  <img class="absolute inset-0 img-cover" src="https://picsum.photos/id/1050/800/500" alt="">
   <div class="relative z-1">
     <div class="mb-2 grid equal-4-cols gap-2">
       <div>
@@ -100,21 +54,20 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 </div>
 
 <script>
-  document.getElementById('code-cover').textContent = `
-<div class="bg-black bg-filter-1"></div>
+  document.getElementById('code-filter').textContent = `<div class="bg-black bg-filter-1"></div>
 `;
 </script>
 
 <h3>Glass blurs</h3>
 
-<p>The three levels of glass blue <code>bg-glass-{1, 2, 3}</code> do not include a color. But the blur effect is still present, so sometimes the glass blur by itself may be all you need.</p>
+<p>The three levels of glass blue <code>.bg-glass-{1, 2, 3}</code> do not include a color. But the blur effect is still present, so sometimes the glass blur by itself may be all you need.</p>
 
 <p class="my-5 notice ui-warning-soft">If you add a glass blur to a background color, then you must also add a filter.</p>
 
 <p>Some examples:</p>
 
 <div class="my-6 p-4 prose relative">
-  <img class="absolute area-fill img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
+  <img class="absolute inset-0 img-cover" src="https://picsum.photos/id/1043/800/500" alt="">
   <div class="relative z-1">
     <div class="mb-2 grid equal-4-cols gap-2">
       <div>
@@ -149,8 +102,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 </div>
 
 <script>
-  document.getElementById('code-glass').textContent = `
-<div class="bg-black bg-filter-1 bg-glass-1"></div>
+  document.getElementById('code-glass').textContent = `<div class="bg-black bg-filter-1 bg-glass-1"></div>
 `;
 </script>
 
@@ -165,34 +117,34 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 <div class="my-6 grid sm:equal-2-cols md:equal-3-cols gap-2">
   <div>
     <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
     </div>
     (No overlay)
   </div>
   <div>
     <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
       <div class="z-1 overlay-slope"></div>
     </div>
     <code>.overlay-slope</code>
   </div>
   <div>
     <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
       <div class="z-1 overlay-slope-strong"></div>
     </div>
     <code>.overlay-slope-strong</code>
   </div>
   <div>
     <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
       <div class="z-1 overlay-clear-middle"></div>
     </div>
     <code>.overlay-clear-middle</code>
   </div>
   <div>
     <div class="mb-1 r-1 ratio-4x3 relative overflow-clip">
-      <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+      <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
       <div class="z-1 overlay-vignette"></div>
     </div>
     <code>.overlay-vignette</code>
@@ -203,7 +155,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 
 <div class="w-md mx-auto">
   <div class="r-1 ratio-4x3 pile overflow-clip">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
+    <img class="inset-0 img-cover" src="https://picsum.photos/id/1015/800/500" alt="">
     <div class="z-1 overlay-slope"></div>
     <div class="z-2 self-end p-4 t-white w-100%">
       <p class="h3 t-bold">Title of this piece</p>
@@ -218,9 +170,8 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 </div>
 
 <script>
-  document.getElementById('code-overlay-1').textContent = `
-<div class="ratio-4x3 pile overflow-clip">
-  <img class="area-fill img-cover" src="" alt="">
+  document.getElementById('code-overlay-1').textContent = `<div class="ratio-4x3 pile overflow-clip">
+  <img class="inset-0 img-cover" src="" alt="">
   <div class="z-1 overlay-slope"></div>
   <div class="z-2 self-end p-4 t-white w-100%">
     <p class="h4 t-bold">Title of this piece</p>
@@ -291,7 +242,7 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 
 <div class="w-md mx-auto">
   <div class="r-1 ratio-4x3 pile overflow-clip">
-    <img class="area-fill img-cover" src="https://picsum.photos/id/29/800/500" alt="">
+    <img class="inset-0 img-cover" src="https://picsum.photos/id/29/800/500" alt="">
     <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
   </div>
 </div>
@@ -302,9 +253,8 @@ lede: "Spacing, borders, rounded corners, box-shadows, and image utilities. Over
 </div>
 
 <script>
-  document.getElementById('code-overlay-2').textContent = `
-<div class="r-1 ratio-4x3 pile overflow-clip">
-  <img class="area-fill img-cover" src="" alt="">
+  document.getElementById('code-overlay-2').textContent = `<div class="r-1 ratio-4x3 pile overflow-clip">
+  <img class="inset-0 img-cover" src="" alt="">
   <div class="z-1 overlay-vignette" style="--overlay-color: #fff; --overlay-opacity: 100%;"></div>
 </div>
 `;

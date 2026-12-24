@@ -1,11 +1,11 @@
 html {
   -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  text-size-adjust: 100%;
   hanging-punctuation: first last;
   interpolate-size: allow-keywords;
   color-scheme: light dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: var(--scroll-offset);
   scrollbar-gutter: stable;
 }
 
@@ -20,7 +20,6 @@ html {
 *::before,
 *::after {
   box-sizing: border-box;
-  corner-shape: var(--corner-shape);
 }
 
 * {
@@ -45,7 +44,6 @@ canvas {
   display: block;
   max-inline-size: 100%;
   height: auto;
-  block-size: auto;
 }
 
 svg {
@@ -82,7 +80,7 @@ button {
 
 :disabled {
   cursor: not-allowed;
-  opacity: var(--muted);
+  opacity: var(--opacity-disabled);
 }
 
 textarea {
@@ -93,10 +91,6 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
-}
-
-iframe {
-  border: 0;
 }
 
 dialog,

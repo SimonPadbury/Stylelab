@@ -9,7 +9,6 @@
 }
 
 .switch input {
-  /* Visually hidden but still accessible */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -23,36 +22,36 @@
 .switch-track {
   display: inline-flex;
   align-items: center;
-  width: 2.75em;
-  height: 1.5em;
-  padding: 0.15em;
-  background: var(--surface);
-  border: 1px solid var(--ink);
+  width: var(--switch-track-width);
+  height: var(--switch-track-height);
+  padding: var(--switch-padding);
+  background: var(--ink-detail);
   border-radius: var(--s-pill);
-  corner-shape: unset;
   transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
+    background var(--motion-med) ease,
+    border-color var(--motion-med) ease;
 }
 
 .switch-thumb {
   display: block;
-  width: 1.15em;
-  height: 1.15em;
-  background: var(--ink);
+  width: var(--switch-thumb-size);
+  height: var(--switch-thumb-size);
+  background: var(--surface-raised);
   border-radius: 50%;
-  corner-shape: unset;
   box-shadow: var(--bs-1);
-  transition: translate 0.15s var(--ease-out, ease);
+  transition: translate var(--motion-med) var(--ease-out, ease);
 }
 
-/* Checked state */
 .switch:has(input:checked) .switch-track {
-  background: var(--ink-detail);
+  background: var(--ink-soft);
 }
 
 .switch:has(input:checked) .switch-thumb {
-  translate: 1.2em 0;
+  translate: calc(
+      var(--switch-track-width) - var(--switch-thumb-size) - 2 *
+        var(--switch-padding)
+    )
+    0;
 }
 
 .switch:has(input:focus-visible) .switch-track {
@@ -61,7 +60,7 @@
 }
 
 .switch:has(input:disabled) {
-  opacity: var(--muted, 0.5);
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -94,11 +93,17 @@
     top: 50%;
     width: 12px;
     height: 2px;
-    background: currentColor;
+    background-color: currentColor;
     transform: translateY(-50%);
   }
   &::after {
     transform: translateY(-50%) rotate(90deg);
+  }
+  &:hover {
+    background-color: light-dark(
+      oklch(from var(--surface) var(--t150)),
+      oklch(from var(--surface) var(--t100))
+    );
   }
 }
 
@@ -109,49 +114,73 @@
 .details::details-content {
   block-size: 0;
   overflow: hidden;
-  margin-inline: var(--s-2);
+  margin: 0 var(--s-2);
   transition:
-    block-size 0.3s,
-    content-visibility 0.3s;
+    block-size var(--motion-med),
+    margin var(--motion-med),
+    content-visibility var(--motion-med);
   transition-behavior: allow-discrete;
 }
 
 .details[open]::details-content {
   block-size: auto;
+  margin-top: var(--s-2);
+}
+
+/* Popover dropdown */
+
+.popover-dropdown {
+  width: fit-content;
+  max-width: var(--w-max-dropdown, var(--w-sm));
+  box-shadow: var(--bs-2);
+  background-color: var(--surface-raised);
+  opacity: 0;
+  transition-property: display, overlay, opacity;
+  transition-duration: var(--motion-med);
+  transition-behavior: allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @supports (anchor-name: --anchor) {
+    margin-block: var(--my-dropdown, var(--s-1));
+    inset: auto;
+    position-area: bottom span-right;
+    position-try: flip-block;
+  }
 }
 
 /* Dialog */
 
-dialog {
-  opacity: 0;
-  &[open] {
-    opacity: 1;
-  }
-}
-
-/**/
-
 .dialog {
-  transform: translateY(40px) scale(0.75);
+  opacity: 0;
+  transform: translateY(1rem) scale(0.98);
   transition:
     opacity var(--motion-med) ease,
-    transform var(--motion-med) var(--ease-out),
-    display var(--motion-med) allow-discrete;
+    transform var(--motion-slow) var(--ease-out),
+    display var(--motion-slow) allow-discrete,
+    overlay var(--motion-med) allow-discrete;
 }
-
 .dialog[open] {
+  opacity: 1;
   transform: none;
 
   @starting-style {
-    transform: translateY(40px) scale(0.75);
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
   }
 }
 
 .dialog::backdrop {
   background-color: transparent;
   transition:
-    background-color var(--motion-slow) var(--ease-out),
-    display var(--motion-slow) allow-discrete;
+    background-color var(--motion-med) var(--ease-out),
+    display var(--motion-med) allow-discrete;
 }
 
 .dialog[open]::backdrop {
@@ -160,5 +189,53 @@ dialog {
 
   @starting-style {
     background-color: transparent;
+  }
+}
+
+.dialog-sidebar {
+  width: var(--width, var(--w-sm));
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color, var(--surface-raised));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  translate: -100% 0;
+  transition:
+    translate var(--motion-med) ease,
+    display var(--motion-med) allow-discrete,
+    overlay var(--motion-med) allow-discrete;
+
+  &[open] {
+    translate: 0 0;
+  }
+}
+
+@starting-style {
+  .dialog-sidebar[open] {
+    translate: -100% 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .switch-track {
+    border-color: ButtonText;
+  }
+  .switch-thumb {
+    background: ButtonText;
+    box-shadow: none;
+  }
+  .switch:has(input:checked) .switch-track {
+    border-style: double;
+    border-width: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop,
+  .details::details-content,
+  .switch-thumb,
+  .switch-track {
+    transition: none !important;
   }
 }

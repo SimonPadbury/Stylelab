@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
 Interactive components | Stylelab  </title>
-  <meta name="description" content="Modern CSS. Most of what you need. All of it ships.">
+  <meta name="description" content="Interactive components such as popovers and dialogs, all using native modern HTML and CSS.">
   <link rel="stylesheet" href="/Stylelab/css/stylelab.min.css?v=0.0.0">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Interactive components | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Interactive components | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Interactive components | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Interactive components | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Interactive components | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Interactive components | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Interactive components | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  aria-current="page"  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -327,7 +405,7 @@ Interactive components | Stylelab  </title>
           <div class="mb-3 t-serif display">
             <h1>Interactive components</h1>
           </div>
-          <p class="lede t-muted"></p>
+          <p class="lede t-muted">Interactive components such as popovers and dialogs, all using native modern HTML and CSS. There’s a lot you can do these days without requiring JavaScript.</p>
         </header>
 
         <nav class="right-sidebar mb-6">
@@ -343,7 +421,7 @@ Interactive components | Stylelab  </title>
             
 <h2>Switch</h2>
 
-<p>The Stylelab <code>switch</code> is an accessible toggle control, powered by a checkbox. It does nothing by itself; include it in a form or connect it up to whatever script you need.</p>
+<p>The Stylelab <code>.switch</code> is an accessible toggle control, powered by a checkbox. It does nothing by itself; include it in a form or connect it up to whatever script you need.</p>
 
 <label class="switch">
   <input type="checkbox" role="switch">
@@ -383,8 +461,7 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-switch').textContent = `
-<!-- Good thing switch -->
+  document.getElementById('code-switch').textContent = `<!-- Good thing switch -->
 
 <label class="good-thing switch">
   <input type="checkbox" role="switch">
@@ -402,9 +479,9 @@ Interactive components | Stylelab  </title>
 `;
 </script>
 
-<h2>Reel (simple carousel)</h2>
+<h2>Reel (simple slider)</h2>
 
-<p>The CSS grid powered <code>reel</code> provides a multi-column layout with horizontal scrolling (if overflow), and mandatory snapping to the reel item that shows in the center of the wrap.</p>
+<p>The CSS grid powered <code>.reel</code> provides a multi-column layout with horizontal scrolling (if overflow), and mandatory snapping to the reel item that shows in the center of the wrap.</p>
 
 <div class="reel">
   <div class="card ratio-4x3">1</div>
@@ -419,22 +496,21 @@ Interactive components | Stylelab  </title>
   <div class="card ratio-4x3">10</div>
 </div>
 
-<p>Modifiers</p>
+<p>Reel alternatives</p>
 
 <ul>
-  <li><code>reel-snap-start</code>, <code>reel-snap-end</code></li> — snap to start or end of an item (the default is snap to center)
-  <li><code>reel-stop-always</code> — more carousel-like. When a user swipes fast the reel stops at every item, resisting skipping</li>
+  <li><code>.reel-snap-start</code> — snap to start of an item (the default is snap to center)
+  <li><code>.reel-stop-always</code> — more slider-like. When a user swipes fast the reel stops at every item, resisting skipping</li>
 </ul>
 
-<p><code>reel reel-snap-start reel-stop-always</code>:</p>
+<p>Reel classes can be combined. E.g. <code>reel-snap-start reel-stop-always</code>:</p>
 
-<div class="reel reel-snap-start reel-stop-always">
+<div class="reel-snap-start reel-stop-always">
   <div class="card ratio-4x3">1</div>
   <div class="card ratio-4x3">2</div>
   <div class="card ratio-4x3">3</div>
   <div class="card ratio-4x3">4</div>
   <div class="card ratio-4x3">5</div>
-  <div class="card ratio-4x3">6</div>
   <div class="card ratio-4x3">6</div>
   <div class="card ratio-4x3">7</div>
   <div class="card ratio-4x3">8</div>
@@ -448,14 +524,11 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-reel').textContent = `
-<div class="reel reel-snap-start reel-stop-always">
+  document.getElementById('code-reel').textContent = `<div class="reel-snap-start reel-stop-always">
   <div>1</div>
   <div>2</div>
   <div>3</div>
-  <div>4</div>
-  <div>5</div>
-  <div>6</div>
+  ...
 </div>
 `;
 </script>
@@ -488,7 +561,7 @@ Interactive components | Stylelab  </title>
 
 <h3>Stylelab details</h3>
 
-<p>Adding the Stylelab <code>details</code> component class adds some minimal styling:</p>
+<p>Adding the Stylelab <code>.details</code> component class adds some minimal styling:</p>
 
 <details class="details">
   <summary>Details summmary</summary>
@@ -510,9 +583,11 @@ Interactive components | Stylelab  </title>
 
 <p>You can add more styling in your own design.</p>
 
-<h3>Chaining <code>&lt;details&gt;</code> to make an accordion</h3>
+<h3>Making an accordion</h3>
 
-<p>If you have a group of <code>&lt;details&gt;</code> elements that are next to each other in the HTML, Stylelab’s <code>details</code> class has an owl selector that adds a thin top border to all in the group except the first. Now, if you give the series of <code>details</code> the same <code>name="{name}"</code>, these will be interlinked so that only one can be opened at a time. And, you can add the <code>open</code> attribute to one details element so that it is already on page load.</p>
+<p>If you have a group of <code>&lt;details&gt;</code> elements that are next to each other in the HTML, Stylelab’s <code>.details</code> class has an owl selector that adds a thin top border to all in the group except the first. Give your series of <code>.details</code> the same <code>name="{name}"</code>, so that these will be interlinked and only one can be opened at a time.</p>
+
+<p>You can also add the <code>open</code> attribute to one details element so that it is already on page load.</p>
 
 <details class="details" name="faq" open>
   <summary>Question one</summary>
@@ -533,8 +608,7 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-accordion').textContent = `
-<details class="details" name="faq" open>
+  document.getElementById('code-accordion').textContent = `<details class="details" name="faq" open>
   <summary>Question one</summary>
   Answer to question one.
 </details>
@@ -551,54 +625,35 @@ Interactive components | Stylelab  </title>
 
 <h2>Popovers</h2>
 
-<p>Stylelab has no specific styles for the new (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" target="_blank">popover</a> API.</p>
+<p>HTML has a new (baseline-newly-available 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" target="_blank">popover API</a>. You can use popover to make e.g. a dropdown, megamenu, or tooltip.</p>
 
-<p>By default, the popover itself has been hidden (removed from the DOM) until it is opened. It can be dismissed by cricking the trigger button again, or clicking outside the popover, or by the ESC key.</p>
-
-<p>Some <em>user agent stylesheet</em> styles for popovers has been <em>unset</em> in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a popover the way you like, e.g. using Stylelab decoration utility classes.</p>
-
-<h3>Popover dropdown menu</h3>
-
-<style>
-  #popover_1 {
-    anchor-name: --popover_1;
-  }
-
-  #popover_1_menu {
-    position-anchor: --popover_1;
-    top: anchor(--popover_1 bottom);
-    left: anchor(--popover_1 left);
-    min-width: 130px;
-    margin-top: 0;
-  }
-</style>
-
-<button id="popover_1" popovertarget="popover_1_menu" class="mt-6 mb-4">Open dropdown menu</button>
-
-<ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover_1">
-  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 1</a></li>
-  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 2</a></li>
-  <li class="p-cell" role="none"><a href="#/" role="menuitem">Link item 3</a></li>
-</ul>
-
-<p>There’s a few things you need to do in the HTML and CSS to make this work.</p>
+<p>There are a few things you need to do in the HTML to set up a popover (any kind of):</p>
 
 <ol>
-  <li>In the HTML:
-    <ol>
-      <li>Give the trigger button and its corresponding popover an ID</li>
-      <li>The button needs its attribute <code>popovertarget</code> to point to the ID of the popover</li>
-      <li>The popover needs attributes <code>poopover role="{as appropriate}" aria-labelledby="{its button ID}"</code></li>
-    </ol>
-  </li>
-  <li>In the CSS:
-    <ol>
-      <li>The button ID needs an <code>anchor-name</code></li>
-      <li>The popover ID needs <code>position-anchor</code> pointing to its button’s <code>anchor-name</code>, and then positional inline-axis and block-axis <code>anchor()</code> that are lelative to the <code>anchor-name</code></li>
-      <li>Add decorative styling (CSS or Stylelab utilities)</li>
-    </ol>
-  </li>
+  <li>Give the trigger button and its corresponding popover an ID (e.g. <code>something_trigger</code> for the button; <code>something_dropdown</code> for the dropdown)</li>
+  <li>The button needs its attribute <code>popovertarget</code> to point to the ID of the popover</li>
+  <li>The popover needs attributes <code>poopover role="{as appropriate}" aria-labelledby="{its button’s ID}"</code></li>
 </ol>
+
+<p>And in the CSS, you will likely want to use <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning">anchor positioning</a> (new in 2026) to position the dropdown popover where you want it. E.g. so that a <em>dropdown</em> appears below the anchor button.</p>
+
+<h3>Stylelab dropdown</h3>
+
+<p>Stylelab has an optional class <code>.popover-dropdown</code>, that you can put on the dropdown panel itself — not the button. It handles anchor positioning, adds a box shadow, a <code>--surface-raised</code> background color, an overridable max-width (using <code>--w-max-dropdown</code> set to <code>--x-sm</code>), and an overridable tiny y-axis margin (using <code>--my-dropdown</code>).</p>
+
+<p><code>.popover-dropdown</code> tries to appear <em>below</em> the anchor button, flush with the left of the button. But if the button is near the bottom of the viewport, the dropdown will appear <em>above</em> the buttons so that the user can see it. And if the button is to the right edge of the viewport (e.g. as a last button on a menbar), then the dropdown will be shifted to the left so that it doesn't overflow out of sight.</p>
+
+<p>Other than that, some <em>user agent stylesheet</em> styles for popovers has been unset in Stylelab’s CSS reset, so that they don’t get in your way. Now, you get to style a popover the way you like e.g. using Stylelab decoration utility classes.</p>
+
+<button id="popover_1_trigger" popovertarget="popover_1_dropdown" class="mt-6 mb-4 ui-info">Stylelab dropdown</button>
+
+<div id="popover_1_dropdown" popover class="popover-dropdown r-2 p-4">
+  <ul class="stack list-style-none links-underline-hover-only" role="menu" aria-labelledby="popover_1_trigger">
+    <li><a href="#/" role="menuitem">Link item 1</a></li>
+    <li><a href="#/" role="menuitem">Link item 2 that’s longer</a></li>
+    <li><a href="#/" role="menuitem">Link item 3</a></li>
+  </ul>
+</div>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -606,35 +661,23 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-popover').textContent = `
-<style>
-  #popover_1 {
-    anchor-name: --popover_1;
-  }
+  document.getElementById('code-popover').textContent = `<button id="popover_1_trigger" popovertarget="popover_1_dropdown" class="ui-info">Stylelab dropdown</button>
 
-  #popover_1_menu {
-    position-anchor: --popover_1;
-    top: anchor(--popover_1 bottom);
-    left: anchor(--popover_1 left);
-    min-width: 130px;
-    margin-top: 0;
-  }
-</style>
-
-<button id="popover_1" popovertarget="popover_1_menu">Account</button>
-
-<ul id="popover_1_menu" class="b-thin rounded bs-2 p-0 list-style-none links-underline-none bg-surface-raised" popover role="menu" aria-labelledby="popover-btn" class="menu-panel">
-  <li class="p-cell" role="none"><a href="#profile" role="menuitem">Profile</a></li>
-  <li class="p-cell" role="none"><a href="#settings" role="menuitem">Settings</a></li>
-  <li class="p-cell" role="none"><a href="#billing" role="menuitem">Billing</a></li>
-  <li class="bt-thin p-cell" role="none"><a href="#signout" role="menuitem">Sign out</a></li>
-</ul>
+<div id="popover_1_dropdown" popover class="popover-dropdown r-2 p-4">
+  <ul class="stack list-style-none links-underline-hover-only" role="menu" aria-labelledby="popover_1_trigger">
+    <li><a href="" role="menuitem">Link item 1</a></li>
+    <li><a href="" role="menuitem">Link item 2 that’s longer</a></li>
+    <li><a href="" role="menuitem">Link item 3</a></li>
+  </ul>
+</div>
 `;
 </script>
 
+<p>By default, the popover itself has been hidden (removed from the DOM) until it is opened. It can be dismissed by clicking the trigger button again, or clicking outside the popover, or by the ESC key.</p>
+
 <h2>Dialogs</h2>
 
-<p>Using the modern CSS (since 2025) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank">dialog</a> API.</p>
+<p>Using the modern CSS (baseline-newly-available 2022) <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank">dialog</a> API.</p>
 
 <p>The <code>&lt;dialog&gt;</code> is <em>modal</em>, i.e. it prevents interaction with the rest of the page until it is closed or completed. Modal dialogs are commonly used for confirmations, forms, or focused messages.</p>
 
@@ -644,10 +687,8 @@ Interactive components | Stylelab  </title>
 
 <p>For the dialog panel itself, simply use a few utility classes to accomplish what you want.</p>
 
-<p class="notice ui-info-soft">These docs dialog examples also include a small JavaScript that will prevent the opened dialog ESC keypress taking the Mac Safari browser out of full-screen mode (inspect the source code).</p>
-
-<button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4">
-  Open native dialog
+<button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4 ui-info">
+  Native dialog
 </button>
 
 <dialog id="my-dialog" class="w-sm m-auto bs-2 card prose">
@@ -658,9 +699,7 @@ Interactive components | Stylelab  </title>
   </button>
 </dialog>
 
-<p>In this example, <code>w-sm m-auto</code> sets the small width and uses margin auto centering and middling to locate the dialog box. <code>bs-2 card</code> adds a box shadow and a card’s thin border, rounded corners, padding and raised surface background. <code>prose</code> simply adds whitespace between the elements within.</p>
-
-<p>The native <code>&lt;dialog&gt;</code> itself (not Stylelab) supplies its <em>backdrop</em> — that’s the almost-transparent slightly darkened layer that appears in front of the webpage (with the dialog box in front of that).</p>
+<p>In this example, <code>w-sm m-auto</code> sets the small width and uses margin auto centering and middling to locate the dialog box. <code>bs-2 card</code> adds a box shadow and a card’s thin border, rounded corners, padding and raised surface background. <code>prose</code> simply adds whitespace between the elements within. <code>&lt;dialog&gt;</code> supplies its own <em>backdrop</em>.</p>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
@@ -668,9 +707,8 @@ Interactive components | Stylelab  </title>
 </div>
 
 <script>
-  document.getElementById('code-dialog').textContent = `
-<button type="button" command="show-modal" commandfor="my-dialog">
-  Open native dialog
+  document.getElementById('code-dialog').textContent = `<button type="button" command="show-modal" commandfor="my-dialog" class="ui-info">
+  Native dialog
 </button>
 
 <dialog id="my-dialog" class="m-auto bs-3 card prose">
@@ -689,9 +727,9 @@ Interactive components | Stylelab  </title>
 
 <h3>Stylelab dialog</h3>
 
-<p>Here’s a copy of the dialog above, but with Stylelab’s <code>dialog</code> class added</p>
+<p>Here’s a repeat of the dialog above, but with Stylelab’s <code>dialog</code> class added. Now you get subtle animations, and the backdrop is darker and blurred.</p>
 
-<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4 ui-info">
   Stylelab dialog
 </button>
 
@@ -703,25 +741,13 @@ Interactive components | Stylelab  </title>
   </button>
 </dialog>
 
-<script>
-  document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        e.preventDefault(); // try to keep fullscreen in Safari
-        dialog.close(); // still close the dialog
-      }
-    });
-  });
-</script>
-
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
   <pre><code id="code-dialog-2"></code></pre>
 </div>
 
 <script>
-  document.getElementById('code-dialog-2').textContent = `
-<button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4">
+  document.getElementById('code-dialog-2').textContent = `<button type="button" command="show-modal" commandfor="my-dialog-2" class="ui-info">
   Stylelab dialog
 </button>
 
@@ -739,60 +765,67 @@ Interactive components | Stylelab  </title>
 
 <p>Dialogs can also be used for side drawers:</p>
 
-<button type="button" command="show-modal" commandfor="my-drawer">
-  Open side-drawer
+<button type="button" command="show-modal" class="ui-info" commandfor="my-side-drawer">
+  Side-drawer
 </button>
 
-<dialog id="my-drawer" class="w-xs mt-0 p-2 h-100dvh bg-surface overflow-y-auto">
-  <div class="mb-2 flex flex-end">
-    <button command="close" commandfor="my-drawer" class="btn-sm p-0">
+<dialog id="my-side-drawer" class="dialog-sidebar p-4">
+  <div class="mb-4 flex justify-end">
+    <button command="close" commandfor="my-side-drawer" class="btn-sm p-0">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
         <path d="M18 6 6 18" />
         <path d="m6 6 12 12" />
       </svg>
     </button>
   </div>
-  <p class="h3">A native dialog</p>
+  <p class="h3">A dialog side drawer</p>
   <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
 </dialog>
 
 <div class="code-block">
   <button class="btn-copyCode t-black bg-white" onclick="copyCode(this)">Copy</button>
-  <pre><code id="code-dialog-2"></code></pre>
+  <pre><code id="code-dialog-3"></code></pre>
 </div>
 
 <script>
-  document.getElementById('code-dialog-2').textContent = `
-<button type="button" command="show-modal" commandfor="my-drawer">
-  Open side-drawer
+  document.getElementById('code-dialog-3').textContent = `<button type="button" command="show-modal" class="ui-info" commandfor="my-side-drawer">
+  Side-drawer
 </button>
 
-<dialog id="my-drawer" class="w-xs mt-0 p-2 h-100dvh bg-surface overflow-y-auto">
-  <div class="mb-2 flex flex-end">
-    <button command="close" commandfor="my-drawer" class="btn-sm p-0">
-      &times;
+<dialog id="my-side-drawer" class="dialog-sidebar">
+<dialog id="my-side-drawer" class="dialog-sidebar p-4">
+  <div class="mb-4 flex justify-end">
+    <button command="close" commandfor="my-side-drawer" class="btn-sm p-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
     </button>
   </div>
-  <p class="h3">A native dialog</p>
+  <p class="h3">A dialog side drawer</p>
   <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
 </dialog>
 `;
 </script>
+
+<p>Stylelab’s side drawer slides in from the left. It is set to the full height of the viewport, and has a <code>--w-sm</code> width and <code>surface-raised</code> background. These can be overridden by local tokens <code>--width</code> and <code>--bg-color</code>.</p>
+
+<p>If you want the side drawer and its opener button to only be available on in smaller width containers/ smaller devices, add an <a href="/Stylelab/invisibility/">invisibility</a> class.</p>
           </div>
         </article>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -816,6 +849,7 @@ Interactive components | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -823,8 +857,9 @@ Interactive components | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -832,8 +867,7 @@ Interactive components | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  aria-current="page"  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -842,9 +876,9 @@ Interactive components | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

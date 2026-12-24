@@ -1,15 +1,15 @@
 @import "./imports/tokens.css" layer(stylelab.tokens);
 @import "./imports/reset.css" layer(stylelab.reset);
-@import "./imports/accessibility.css" layer(stylelab.accessibility);
 @import "./imports/typography.css" layer(stylelab.typography);
 @import "./imports/forms.css" layer(stylelab.forms);
 @import "./imports/buttons.css" layer(stylelab.buttons);
 @import "./imports/layout.css" layer(stylelab.layout);
-@import "./imports/decoration.css" layer(stylelab.decoration);
 @import "./imports/interactive.css" layer(stylelab.components);
 @import "./imports/components.css" layer(stylelab.components);
 @import "./imports/motion.css" layer(stylelab.motion);
+@import "./imports/decoration.css" layer(stylelab.decoration);
 @import "./imports/colors.css" layer(stylelab.colors);
 @import "./imports/overlays.css" layer(stylelab.overlays);
+@import "./imports/accessibility.css" layer(stylelab.accessibility);
 
-@layer stylelab.tokens, stylelab.reset, stylelab.accessibility, stylelab.typography, stylelab.forms, stylelab.buttons, stylelab.layout, stylelab.decoration, stylelab.interactive, stylelab.components, stylelab.motion, stylelab.colors, stylelab.overlays;
+@layer stylelab.tokens, stylelab.reset, stylelab.typography, stylelab.forms, stylelab.buttons, stylelab.layout, stylelab.interactive, stylelab.components, stylelab.motion, stylelab.decoration, stylelab.colors, stylelab.overlays, stylelab.accessibility;

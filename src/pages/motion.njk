@@ -1,9 +1,9 @@
 ---
 title: "Motion"
-description: ""
+description: "CSS-only animations (on load, on hover, or scroll-driven) — lightweight and modern — no JavaScript required."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Components"
-lede: "CSS-only animations, lightweight and modern — no JavaScript required."
+lede: "CSS-only animations (on load, on hover, or scroll-driven) — lightweight and modern — no JavaScript required."
 ---
 
 <style>
@@ -55,21 +55,21 @@ lede: "CSS-only animations, lightweight and modern — no JavaScript required."
   <div class="prose">
     <p>Options:</p>
     <ul>
-      <li><code>animate-fade-up</code> – moves up and fades in</li>
-      <li><code>animate-clip-up</code> — like a curtain reveal</li>
-      <li><code>animate-scale-in</code> — scales in (from smaller)</li>
-      <li><code>animate-blur-in</code> — unblurs in</li>
+      <li><code>.animate-fade-up</code> – moves up and fades in</li>
+      <li><code>.animate-clip-up</code> — like a curtain reveal</li>
+      <li><code>.animate-scale-in</code> — scales in (from smaller)</li>
+      <li><code>.animate-blur-in</code> — unblurs in</li>
     </ul>
   </div>
   <div class="prose">
     <p>Delays for staggering:</p>
     <ul>
-      <li><code>delay-1</code> — 0.3 sec</li>
-      <li><code>delay-2</code> — 0.6 sec</li>
-      <li><code>delay-3</code> — 0.9 sec</li>
-      <li><code>delay-4</code> — 1.2 sec</li>
-      <li><code>delay-5</code> — 1.5 sec</li>
-      <li><code>delay-6</code> — 1.8 sec</li>
+      <li><code>.delay-1</code> — 0.3 sec</li>
+      <li><code>.delay-2</code> — 0.6 sec</li>
+      <li><code>.delay-3</code> — 0.9 sec</li>
+      <li><code>.delay-4</code> — 1.2 sec</li>
+      <li><code>.delay-5</code> — 1.5 sec</li>
+      <li><code>.delay-6</code> — 1.8 sec</li>
     </ul>
   </div>
 </div>
@@ -105,7 +105,7 @@ lede: "CSS-only animations, lightweight and modern — no JavaScript required."
 `;
 </script>
 
-<p>(<code>blur-in</code> is not shown here — it works best on an image.</p>
+<p>(<code>.blur-in</code> is not shown in the demo hero above — it works best on an image.)</p>
 
 <p>Use one entrance animation utility per key HTML element. If you have more than one, add a deries of delays so that the animations are staggered. Don’t overdo it.</p>
 
@@ -197,26 +197,25 @@ lede: "CSS-only animations, lightweight and modern — no JavaScript required."
   <div class="prose">
     <p>Options:</p>
     <ul>
-      <li><code>scroll-fade-up</code> – moves up and fades in<br> (alias simply <code>reveal</code>)</li>
-      <li><code>scroll-fade-left</code> – moves left and fades in</li>
-      <li><code>scroll-fade-down</code> – moves down and fades in</li>
-      <li><code>scroll-fade-right</code> – moves right and fades in</li>
-      <li><code>scroll-fade-in</code> – simply fades in</li>
-      <li><code>scroll-scale-in</code> – zooms in (from smaller)</li>
-      <li><code>scroll-blur-in</code> – unblurs</li>
-      <li><code>scroll-</code> — like a curtain reveal</li>
-      <li><code>scroll-clip-up</code> — like a curtain reveal</li>
+      <li><code>scroll-fade-up</code> – moves up and fades in</li>
+      <li><code>.scroll-fade-left</code> – moves left and fades in</li>
+      <li><code>.scroll-fade-down</code> – moves down and fades in</li>
+      <li><code>.scroll-fade-right</code> – moves right and fades in</li>
+      <li><code>.scroll-fade-in</code> – simply fades in</li>
+      <li><code>.scroll-scale-in</code> – zooms in (from smaller)</li>
+      <li><code>.scroll-blur-in</code> – unblurs</li>
+      <li><code>.scroll-clip-up</code> — like a curtain reveal</li>
     </ul>
   </div>
   <div class="prose">
-    <p>Delays for staggering:</p>
+    <p>Scroll-driven “delays” for staggering:</p>
     <ul>
-      <li><code>stagger-1</code></li>
-      <li><code>stagger-2</code></li>
-      <li><code>stagger-3</code></li>
-      <li><code>stagger-4</code></li>
-      <li><code>stagger-5</code></li>
-      <li><code>stagger-6</code></li>
+      <li><code>.stagger-1</code></li>
+      <li><code>.stagger-2</code></li>
+      <li><code>.stagger-3</code></li>
+      <li><code>.stagger-4</code></li>
+      <li><code>.stagger-5</code></li>
+      <li><code>.stagger-6</code></li>
     </ul>
   </div>
 </div>

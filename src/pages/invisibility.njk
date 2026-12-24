@@ -1,9 +1,9 @@
 ---
 title: "Invisibility"
-description: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes."
+description: "Show and hide whatever you want at different container query tiers."
 layout: "_includes/layout-with-sidebar.njk"
 category: "Layouts"
-lede: "Stylelab provides a few layout primitives that are intrinsically responsive. Container-query variants exist only for layout classes."
+lede: "Show and hide whatever you want at different container query tiers."
 ---
 
 <p>Stylelab has a full set of <code>hidden</code> and <code>hidden-below</code> classes, that can receive the container query prefixes <code>sm:</code>, <code>md:</code>, or <code>lg:</code>.</p>
@@ -19,54 +19,54 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
     <thead>
       <tr>
         <th>Class</th>
-        <th>Below <code>sm</code><br>&lt;28rem<br>(&lt;448px)</th>
-        <th><code>sm</code> and up<br>≥28rem<br>(≥720px)</th>
-        <th><code>md</code> and up<br>≥64rem<br>(≥1024px)</th>
-        <th><code>lg</code> and up<br>≥90rem<br>(≥1440px)</th>
+        <th>Below <code>sm</code><br>&lt; 28rem<br>(&lt; 448px)</th>
+        <th><code>sm</code> and up<br>≥ 28rem<br>(≥ 720px)</th>
+        <th><code>md</code> and up<br>≥ 64rem<br>(≥ 1024px)</th>
+        <th><code>lg</code> and up<br>≥ 90rem<br>(≥ 1440px)</th>
       </tr>
     </thead>
     <tbody>
       <tr class="bt-thick">
-        <td><code class="t-nowrap">sm:hidden-below</code></td>
-        <td class="bg-surface-inset">hidden</td>
+        <td><code class="t-nowrap">.sm:hidden-below</code></td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
         <td>displayed</td>
         <td>displayed</td>
         <td>displayed</td>
       </tr>
       <tr>
-        <td><code class="t-nowrap">md:hidden-below</code></td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
+        <td><code class="t-nowrap">.md:hidden-below</code></td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
         <td>displayed</td>
         <td>displayed</td>
       </tr>
       <tr>
-        <td><code>lg:hidden-below</code></td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
+        <td><code>.lg:hidden-below</code></td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
         <td>displayed</td>
       </tr>
       <tr class="bt-thick">
-        <td><code>sm:hidden</code></td>
+        <td><code>.sm:hidden</code></td>
         <td>displayed</td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
       </tr>
       <tr>
-        <td><code>md:hidden</code></td>
+        <td><code>.md:hidden</code></td>
         <td>displayed</td>
         <td>displayed</td>
-        <td class="bg-surface-inset">hidden</td>
-        <td class="bg-surface-inset">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
       </tr>
       <tr>
-        <td><code>lg:hidden</code></td>
+        <td><code>.lg:hidden</code></td>
         <td>displayed</td>
         <td>displayed</td>
         <td>displayed</td>
-        <td class="bg-surface-inset">hidden</td>
+        <td class="bg-surface bg-200 dark:bg-800">hidden</td>
       </tr>
     </tbody>
   </table>
@@ -77,13 +77,13 @@ lede: "Stylelab provides a few layout primitives that are intrinsically responsi
 <div class="demo-stage">
   <div class="grid equal-2-cols gap-4">
     <div>
-      <p class="mb-1">This card has <code>md:hidden-below</code></p>
+      <p class="mb-1">This card has <code>.md:hidden-below</code></p>
       <div class="p-1" style="border: 1px dashed color-mix(in oklab, var(--ink) 50%, transparent);">
         <div class="p-2 bg-surface-raised md:hidden-below">If you can see me, the container of this element is at least 448px wide.</div>
       </div>
     </div>
     <div>
-      <p class="mb-1">This card has <code>md:hidden</code></p>
+      <p class="mb-1">This card has <code>.md:hidden</code></p>
       <div class="p-1" style="border: 1px dashed color-mix(in oklab, var(--ink) 50%, transparent);">
         <div class="p-2 bg-surface-raised md:hidden">If you can see me, the container of this element is less than 448px wide.</div>
       </div>

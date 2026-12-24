@@ -18,6 +18,14 @@
   margin-left: auto;
 }
 
+.mxs-auto {
+  margin-inline-start: auto;
+}
+
+.mxe-auto {
+  margin-inline-end: auto;
+}
+
 .mx-auto {
   margin-inline: auto;
 }
@@ -83,7 +91,7 @@
 }
 
 .mt-7 {
-  margin-top: var(--s-8);
+  margin-top: var(--s-7);
 }
 
 .mt-8 {
@@ -295,7 +303,7 @@
 }
 
 .pt-7 {
-  padding-top: var(--s-8);
+  padding-top: var(--s-7);
 }
 
 .pt-8 {
@@ -548,11 +556,20 @@
 
 .r-pill {
   border-radius: var(--s-pill);
-  corner-shape: unset;
 }
 
-[class*="bs"] {
-  transition: box-shadow 0.15s ease-in-out;
+:is(
+  .bs-0,
+  .bs-n1,
+  .bs-1,
+  .bs-2,
+  .bs-3,
+  .hover\:bs-n1,
+  .hover\:bs-1,
+  .hover\:bs-2,
+  .hover\:bs-3
+) {
+  transition: box-shadow 0.2s ease-in-out;
 }
 
 .bs-0 {
@@ -583,7 +600,16 @@
   box-shadow: var(--hover-state);
 }
 
-[class*="img-cover"] {
+:is(
+  .img-cover,
+  .img-cover-top-right,
+  .img-cover-right,
+  .img-cover-bottom-right,
+  .img-cover-bottom,
+  .img-cover-bottom-left,
+  .img-cover-left,
+  .img-cover-top-left
+) {
   height: 100%;
   width: 100%;
   object-fit: cover !important;

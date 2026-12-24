@@ -13,22 +13,27 @@ button {
   padding: var(--s-cell);
   border: var(--b-thin);
   border-radius: var(--s-1);
+  box-shadow: var(--bs-1);
   background-color: var(--surface);
   color: var(--ink);
   line-height: 1;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
   &:hover:not(:disabled, .btn-simple),
   &:focus-visible:not(:disabled, .btn-simple) {
     border: 1px solid var(--ink-soft);
-    box-shadow: var(--bs-inset-hover);
+    box-shadow: var(--bs-button-hover);
   }
   &:active {
     transform: scale(0.99, 0.96);
-    box-shadow: none;
   }
   &:disabled {
-    opacity: 55%;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 }
@@ -55,9 +60,4 @@ button {
   &:hover {
     border-color: transparent;
   }
-}
-
-.btn-outline:not(:hover) {
-  color: var(--ui-color, var(--ink)) !important;
-  background-color: transparent !important;
 }

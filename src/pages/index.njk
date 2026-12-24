@@ -1,6 +1,6 @@
 ---
 title: "Stylelab"
-description: "Stylelab is a single CSS file that does most things most people want: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, and a few components."
+description: "Stylelab is a single CSS file that does most things most people want: reset, typography, flexbox and grid layouts, forms, decoration, and a few components."
 layout: "_includes/layout-basic.njk"
 ---
 
@@ -25,7 +25,7 @@ layout: "_includes/layout-basic.njk"
         <h1 class="mb-4 t-serif animate-fade-up">Most of what you need.<br> All of it ships.</h1>
       </div>
       <p class="w-lg t-pretty lede animate-fade-up delay-1">
-        Stylelab is a single CSS file that does most of what you need: reset, typography, forms, flexbox and grid layouts, color, decoration utilities, scroll-driven animations, and a few components. Modern CSS, small enough to drop in whole — no purge, no preprocessor, no build step.</p>
+        Designed for website content management systems, blogs, and static sites, Stylelab is a single CSS file that does most things most people want: reset, typography, flexbox and grid layouts, forms, decoration, and a few components. Modern HTML and CSS — no JavaScript required. Small enough to drop in whole — no purge, no preprocessor, no build step.</p>
       <p class="my-6 cluster gap-4 animate-fade-up delay-2">
         <a class="btn ui-brand px-6" href="{{ baseUrl }}start/">Get Started <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
             <path d="M5 12h14"></path>
@@ -50,7 +50,7 @@ layout: "_includes/layout-basic.njk"
         <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>
       </svg>
       <h2 class="h4 t-serif">Cascade layers</h2>
-      <p class="t-muted">Reset, tokens, base, layout, utilities, components, colors — in that order. Your own CSS, unlayered, always wins.</p>
+      <p>Reset, tokens, base, layout, utilities, components, colors — in that order. Your own CSS, unlayered, always wins.</p>
     </div>
     <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true">
         <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z">
@@ -59,7 +59,7 @@ layout: "_includes/layout-basic.njk"
         <path d="M12 22V12"></path>
       </svg>
       <h2 class="h4 t-serif">Container queries</h2>
-      <p class="t-muted">Layouts respond to their parent, not the viewport. Resize a card; the grid inside it
+      <p>Layouts respond to their <code>.container</code> parent, not the viewport. Resize a card; the grid inside it
         reflows.</p>
     </div>
     <div class="card stack"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-contrast" aria-hidden="true">
@@ -67,7 +67,7 @@ layout: "_includes/layout-basic.njk"
         <path d="M12 18a6 6 0 0 0 0-12v12z"></path>
       </svg>
       <h2 class="h4 t-serif">light-dark() + OKLCH</h2>
-      <p class="t-muted">One token file, two themes. Semantic color, relative chroma, no dark: explosion.</p>
+      <p>One token file, two themes. Semantic color, separate tone classes, no <code>dark:</code> explosion.</p>
     </div>
   </div>
 </section>
@@ -92,7 +92,7 @@ layout: "_includes/layout-basic.njk"
   </div>
 </section>
 
-<section class="wrap-xl pb-7 stack scroll-clip-up">
+<section class="wrap-xl pb-7 stack">
   <p class="eyebrow">Install</p>
   <div class="display">
     <h2 class="t-serif t-balance">One file. Drop it in.</h2>

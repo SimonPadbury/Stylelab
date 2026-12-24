@@ -12,7 +12,7 @@ Tables | Stylelab  </title>
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
     :root {
-      --h-header: 62px;
+      --h-header: 69px;
       --w-content: var(--w-lg);
       --w-sidebar: var(--w-xs);
       --t-sans: "Inter", ui-sans-serif, sans-serif;
@@ -94,8 +94,8 @@ Tables | Stylelab  </title>
 
         &>* {
           position: sticky;
-          top: 62px;
-          height: calc(100vh - 62px);
+          top: var(--h-header);
+          height: calc(100vh - var(--h-header));
           overflow-y: auto;
         }
       }
@@ -132,8 +132,8 @@ Tables | Stylelab  </title>
         grid-area: right-sidebar;
 
         .sticky {
-          top: 61px;
-          max-height: calc(100dvh - 69px);
+          top: var(--h-header);
+          max-height: calc(100dvh - var(--h-header));
           overflow-y: auto;
           padding-block: var(--s-6);
         }
@@ -221,7 +221,7 @@ Tables | Stylelab  </title>
       container-type: inline-size;
       resize: horizontal;
       overflow: auto;
-      margin-block: var(--s-5);
+      margin-block: var(--s-6);
       min-inline-size: 320px;
       max-inline-size: 100%;
       padding: var(--s-4);
@@ -264,9 +264,9 @@ Tables | Stylelab  </title>
     <a id="nav-skipper" href="#site-main" class="sr-only inline-block p-2" tabindex="1">Skip to main content</a>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
-  <div class="flex flex-column md:flex-row flex-wap items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
-        <svg width="2.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
+  <div class="flex flex-wap items-center gap-4">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+        <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
                           stroke-linejoin: round;
@@ -279,7 +279,7 @@ Tables | Stylelab  </title>
       </a>
     </div>
 
-    <nav class="grow flex gap-6" aria-label="Main">
+    <nav class="grow flex gap-6 md:hidden-below" aria-label="Main">
       <ul class="list-style-none pl-0 flex items-center gap-4 links-underline-hover-only">
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/start/">Docs</a></li>
         <li><a class="t-semibold t-ink t-muted" href="/Stylelab/examples/">Examples</a></li>
@@ -288,12 +288,20 @@ Tables | Stylelab  </title>
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="ml-auto flex items-center gap-2">
       <a class="btn" href="/Stylelab/css/stylelab.min.css" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" x2="12" y1="15" y2="3"></line>
         </svg>CSS</a>
+      <button type="button" command="show-modal" class="p-0 lg:hidden" commandfor="docs-side-drawer" aria-label="Open mobile menu" aria-controls="docs-mobile-menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+
       <div id="theme-switcher" class="bl-thin b-ink b-300 dark:b-700 pl-2 cluster lg:hidden-below" role="group" aria-label="Color theme">
         <button id="lightSwitch" type="button" class="p-0" aria-pressed="false" aria-label="Light" title="Light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -320,6 +328,76 @@ Tables | Stylelab  </title>
     </div>
   </div>
 </header>
+
+<dialog id="docs-side-drawer" class="dialog-sidebar lg:hidden">
+  <div class="sticky top-0 z-1 bb-thin p-cell flex justify-between items-center bg-surface-raised">
+    <h2 class="h5">Menu</h2>
+    <button command="close" commandfor="docs-side-drawer" class="mobile-close btn-simple btn-sm r-pill" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+  </div>
+  <div class="p-4">
+    <h2 class="h4 mb-4">Docs</h2>
+<p class="mb-2 eyebrow t-sm">Start</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/start/">Get started</a></li>
+  <li><a  href="/Stylelab/tokens/">Design tokens</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Typography</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/text-basics/">Text basics</a></li>
+  <li><a  href="/Stylelab/text-components/">Text components</a></li>
+  <li><a  aria-current="page"  href="/Stylelab/tables/">Tables</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Layouts</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/layout-basics/">Layout basics</a></li>
+  <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
+  <li><a  href="/Stylelab/grid/">Grid</a></li>
+  <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Decoration</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/color/">Color</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Components</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/forms/">Forms</a></li>
+  <li><a  href="/Stylelab/buttons/">Buttons</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
+  <li><a  href="/Stylelab/interactive/">Interactive</a></li>
+  <li><a  href="/Stylelab/motion/">Motion</a></li>
+</ul>
+
+<p class="mb-2 eyebrow t-sm">Workshop</p>
+
+<ul class="mb-6 link-list">
+  <li><a  href="/Stylelab/examples/">Examples</a></li>
+  <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
+</ul>  </div>
+</dialog>
     <main id="site-main" class="grow page-container">
       <div class="main-frame">
         <header id="page-header" class="pt-7 pb-6">
@@ -341,13 +419,13 @@ Tables | Stylelab  </title>
           <div class="prose pb-7">
             
             
-<p>A table with no additional classes have the basic reset syling. Stylelab table styles are declased on <code>table</code> classes, so that there’s no clash with styles supplied by a CMS, plugin, or datatable kit.</p>
+<p>A table with no additional classes have the basic reset syling. Stylelab table styles are declased on <code>.table</code> classes, so that there’s no clash with styles supplied by a CMS, plugin, or datatable kit.</p>
 
 <h2>Basic table</h2>
 
-<p>Add the <code>table</code> class to style a basic table:</p>
+<p>Add the <code>.table</code> class to style a basic table:</p>
 
-<table class="table my-3">
+<table class="my-6 table">
   <caption>This is a Table Caption</caption>
   <thead>
     <tr>
@@ -372,19 +450,19 @@ Tables | Stylelab  </title>
 
 <h2>Table variations</h2>
 
-<p>The following alternatives to <code>table</code> have the basic table styles baked in. (So you just need e.g. <code>table-lined</code> not <code>table table-lined</code>.)</p>
+<p>The following alternatives to <code>.table</code> have the basic table styles baked in. (So you just need e.g. <code>.table-lined</code> not <code>table table-lined</code>.)</p>
 
 <ul>
-  <li><code>table-borderless</code> — same padding as <code>table</code>, but no border lines</li>
-  <li><code>table-compact</code> — less padding</li>
-  <li><code>table-lined</code> — table top line and rows bottom lines (no vertical lines)</li>
-  <li><code>table-fixed</code> — columns are equal width</li>
-  <li><code>table-striped</code> — odd rows have a nearly transparent black background in light mode, or nearly transparent white background in dark mode.</li>
+  <li><code>.table-borderless</code> — same padding as <code>table</code>, but no border lines</li>
+  <li><code>.table-compact</code> — less padding</li>
+  <li><code>.table-lined</code> — table top line and rows bottom lines (no vertical lines)</li>
+  <li><code>.table-fixed</code> — columns are equal width</li>
+  <li><code>.table-striped</code> — odd rows have a nearly transparent black background in light mode, or nearly transparent white background in dark mode.</li>
 </ul>
 
-<p><code>table-compact</code></p>
+<p><code>.table-compact</code></p>
 
-<table class="table-compact my-3">
+<table class="my-6 table-compact">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -406,9 +484,9 @@ Tables | Stylelab  </title>
   </tbody>
 </table>
 
-<p><code>table-lined</code></p>
+<p><code>.table-lined</code></p>
 
-<table class="table-lined my-3">
+<table class="my-6 table-lined">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -430,9 +508,9 @@ Tables | Stylelab  </title>
   </tbody>
 </table>
 
-<p><code>table-fixed</code></p>
+<p><code>.table-fixed</code></p>
 
-<table class="table-fixed my-3">
+<table class="my-6 table-fixed">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -454,9 +532,9 @@ Tables | Stylelab  </title>
   </tbody>
 </table>
 
-<p><code>table-striped</code></p>
+<p><code>.table-striped</code></p>
 
-<table class="table-striped my-3">
+<table class="my-6 table-striped">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -478,9 +556,9 @@ Tables | Stylelab  </title>
   </tbody>
 </table>
 
-<p><code>table-hover-rows</code></p>
+<p><code>.table-hover-rows</code></p>
 
-<table class="table-hover-rows my-3">
+<table class="my-6 table-hover-rows">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -504,7 +582,7 @@ Tables | Stylelab  </title>
 
 <p>Table varations can be combined, e.g. <code>table-lined table-striped table-hover-rows</code>.</p>
 
-<table class="my-3 table-lined table-striped table-hover-rows">
+<table class="my-6  table-lined table-striped table-hover-rows">
   <thead>
     <tr>
       <th>Table Header 1</th>
@@ -528,46 +606,60 @@ Tables | Stylelab  </title>
 
 <h2>Overflowing tables</h2>
 
-<p>When a table is too wide for their container, wrap it <code>&lt;div class="my-3 overflow-x-auto"&gt;</code> to make it scrollable:</p>
+<p>When a table is too wide for their container, wrap it <code>&lt;div class="table-scroll"&gt;</code> to make it scrollable:</p>
 
-<div class="my-3 overflow-x-auto">
+<div class="my-6 table-scroll">
   <table class="table table-grid">
     <thead>
       <tr>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
-        <th>Column title</th>
+        <th>Table header 1</th>
+        <th>Table header 2</th>
+        <th>Table header 3</th>
+        <th>Table header 4</th>
+        <th>Table header 5</th>
+        <th>Table header 6</th>
+        <th>Table header 7</th>
+        <th>Table header 8</th>
+        <th>Table header 9</th>
+        <th>Table header 10</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
-        <td>Table cell content</td>
+        <td>Table content 1.1</td>
+        <td>Table content 1.2</td>
+        <td>Table content 1.3</td>
+        <td>Table content 1.4</td>
+        <td>Table content 1.5</td>
+        <td>Table content 1.6</td>
+        <td>Table content 1.7</td>
+        <td>Table content 1.8</td>
+        <td>Table content 1.9</td>
+        <td>Table content 1.10</td>
+      </tr>
+      <tr>
+        <td>Table content 2.1</td>
+        <td>Table content 2.2</td>
+        <td>Table content 2.3</td>
+        <td>Table content 2.4</td>
+        <td>Table content 2.5</td>
+        <td>Table content 2.6</td>
+        <td>Table content 2.7</td>
+        <td>Table content 2.8</td>
+        <td>Table content 2.9</td>
+        <td>Table content 2.10</td>
+      </tr>
+      <tr>
+        <td>Table content 3.1</td>
+        <td>Table content 3.2</td>
+        <td>Table content 3.3</td>
+        <td>Table content 3.4</td>
+        <td>Table content 3.5</td>
+        <td>Table content 3.6</td>
+        <td>Table content 3.7</td>
+        <td>Table content 3.8</td>
+        <td>Table content 3.9</td>
+        <td>Table content 3.10</td>
       </tr>
     </tbody>
     <tbody>
@@ -594,16 +686,16 @@ Tables | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
 
       </div>
 
-      <div class="left-sidebar">
+      <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-<p class="mb-6 t-muted t-sm">v.1-alpha · 43 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 
@@ -627,6 +719,7 @@ Tables | Stylelab  </title>
   <li><a  href="/Stylelab/flexbox/">Flexbox</a></li>
   <li><a  href="/Stylelab/grid/">Grid</a></li>
   <li><a  href="/Stylelab/positioning/">Positioning</a></li>
+  <li><a  href="/Stylelab/panels/">Panels</a></li>
   <li><a  href="/Stylelab/invisibility/">Invisibility</a></li>
 </ul>
 
@@ -634,8 +727,9 @@ Tables | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/color/">Color</a></li>
-  <li><a  href="/Stylelab/box-model/">Spacing, borders, etc.</a></li>
-  <li><a  href="/Stylelab/images-and-overlays/">Images and overlays</a></li>
+  <li><a  href="/Stylelab/box-model/">Spacing and borders</a></li>
+  <li><a  href="/Stylelab/images-and-media">Images and media</a></li>
+  <li><a  href="/Stylelab/overlays/">Overlays</a></li>
 </ul>
 
 <p class="mb-2 eyebrow t-sm">Components</p>
@@ -643,8 +737,7 @@ Tables | Stylelab  </title>
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/forms/">Forms</a></li>
   <li><a  href="/Stylelab/buttons/">Buttons</a></li>
-  <li><a  href="/Stylelab/badges-tags-and-labels/">Badges, tags, and labels</a></li>
-  <li><a  href="/Stylelab/panels/">Panels</a></li>
+  <li><a  href="/Stylelab/badges-etc/">Badges, etc.</a></li>
   <li><a  href="/Stylelab/interactive/">Interactive</a></li>
   <li><a  href="/Stylelab/motion/">Motion</a></li>
 </ul>
@@ -653,9 +746,9 @@ Tables | Stylelab  </title>
 
 <ul class="mb-6 link-list">
   <li><a  href="/Stylelab/examples/">Examples</a></li>
-  
-  <li><a  href="/Stylelab/playground/">Playground</a></li>
   <li><a  href="/Stylelab/cheatsheet/">Cheatsheet</a></li>
+  <li><a  href="/Stylelab/playground/">Playground</a></li>
+  <li><a href="https://github.com/SimonPadbury/stylelab">Github repository</a></li>
 </ul>        </div>
       </div>
     </main>

@@ -34,13 +34,25 @@
   left: 0;
 }
 
+.inset-0 {
+  inset: 0;
+}
+
+.inset-inline-0 {
+  inset-inline: 0;
+}
+
+.inset-block-0 {
+  inset-block: 0;
+}
+
 .place-center {
   inset: 0;
   place-self: center;
 }
 
 .z-0 {
-  z-index: 1;
+  z-index: 0;
 }
 
 .z-1 {
@@ -57,6 +69,10 @@
 
 .z-4 {
   z-index: 4;
+}
+
+.z-5 {
+  z-index: 5;
 }
 
 .z-1000 {
@@ -79,6 +95,10 @@
   z-index: 1004;
 }
 
+.z-1005 {
+  z-index: 1005;
+}
+
 .float-right {
   float: right;
 }
@@ -94,6 +114,7 @@
   clear: both;
 }
 
+.table-scroll,
 .overflow-x-auto {
   overflow-x: auto;
 }
@@ -102,8 +123,16 @@
   overflow-y: auto;
 }
 
+.overflow-auto {
+  overflow: auto;
+}
+
 .overflow-clip {
   overflow: clip;
+}
+
+.overflow-hidden {
+  overflow: hidden;
 }
 
 .block {
@@ -157,24 +186,42 @@
   gap: var(--s-2);
 }
 .field,
-/* .midfield, */
 .stack {
   flex-direction: column;
 }
-/* 
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  & > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--threshold, var(--w-md)) - 100%) * 999);
+  }
+}
 
 /*
 Grid system, 2,3,4,5,6 columns / 2,3,4,5,6 rows
 */
 
-[class*="grid"] {
+.grid,
+.auto-grid,
+.subgrid,
+.sm\:grid,
+.sm\:auto-grid,
+.sm\:subgrid,
+.md\:grid,
+.md\:auto-grid,
+.md\:subgrid,
+.lg\:grid,
+.lg\:auto-grid,
+.lg\:subgrid {
   --cols: 1; /* preventing unexpected inheritance when nesting grids */
 }
 .grid {
   display: grid;
 }
 
-.grid-rows-equal {
+.equal-rows {
   grid-auto-rows: 1fr;
 }
 
@@ -188,34 +235,135 @@ Grid system, 2,3,4,5,6 columns / 2,3,4,5,6 rows
   grid-template-rows: subgrid;
 }
 
-[class*="equal-"] {
+.equal-2-cols,
+.equal-3-cols,
+.equal-4-cols,
+.equal-5-cols,
+.equal-6-cols,
+.sm\:equal-2-cols,
+.sm\:equal-3-cols,
+.sm\:equal-4-cols,
+.sm\:equal-5-cols,
+.sm\:equal-6-cols,
+.md\:equal-2-cols,
+.md\:equal-3-cols,
+.md\:equal-4-cols,
+.md\:equal-5-cols,
+.md\:equal-6-cols,
+.lg\:equal-2-cols,
+.lg\:equal-3-cols,
+.lg\:equal-4-cols,
+.lg\:equal-5-cols,
+.lg\:equal-6-cols {
   grid-template-columns: repeat(var(--cols), minmax(1rem, 1fr));
 }
 
-[class*="col-1"],
-[class*="col-2"],
-[class*="col-3"],
-[class*="col-4"],
-[class*="col-5"],
-[class*="col-6"] {
+.col-1,
+.col-2,
+.col-3,
+.col-4,
+.col-5,
+.col-6,
+.sm\:col-1,
+.sm\:col-2,
+.sm\:col-3,
+.sm\:col-4,
+.sm\:col-5,
+.sm\:col-6,
+.md\:col-1,
+.md\:col-2,
+.md\:col-3,
+.md\:col-4,
+.md\:col-5,
+.md\:col-6,
+.lg\:col-1,
+.lg\:col-2,
+.lg\:col-3,
+.lg\:col-4,
+.lg\:col-5,
+.lg\:col-6 {
   grid-column: var(--col);
 }
 
-[class*="row-1"],
-[class*="row-2"],
-[class*="row-3"],
-[class*="row-4"],
-[class*="row-5"],
-[class*="row-6"] {
+.row-1,
+.row-2,
+.row-3,
+.row-4,
+.row-5,
+.row-6,
+.sm\:row-1,
+.sm\:row-2,
+.sm\:row-3,
+.sm\:row-4,
+.sm\:row-5,
+.sm\:row-6,
+.md\:row-1,
+.md\:row-2,
+.md\:row-3,
+.md\:row-4,
+.md\:row-5,
+.md\:row-6,
+.lg\:row-1,
+.lg\:row-2,
+.lg\:row-3,
+.lg\:row-4,
+.lg\:row-5,
+.lg\:row-6 {
   grid-row: var(--row);
 }
 
-[class*="col-span-"] {
+.col-span-1,
+.col-span-2,
+.col-span-3,
+.col-span-4,
+.col-span-5,
+.col-span-6,
+.sm\:col-span-1,
+.sm\:col-span-2,
+.sm\:col-span-3,
+.sm\:col-span-4,
+.sm\:col-span-5,
+.sm\:col-span-6,
+.md\:col-span-1,
+.md\:col-span-2,
+.md\:col-span-3,
+.md\:col-span-4,
+.md\:col-span-5,
+.md\:col-span-6,
+.lg\:col-span-1,
+.lg\:col-span-2,
+.lg\:col-span-3,
+.lg\:col-span-4,
+.lg\:col-span-5,
+.lg\:col-span-6 {
   --col: auto;
   grid-column: var(--col) / span var(--cspan);
 }
 
-[class*="row-span-"] {
+.row-span-1,
+.row-span-2,
+.row-span-3,
+.row-span-4,
+.row-span-5,
+.row-span-6,
+.sm\:row-span-1,
+.sm\:row-span-2,
+.sm\:row-span-3,
+.sm\:row-span-4,
+.sm\:row-span-5,
+.sm\:row-span-6,
+.md\:row-span-1,
+.md\:row-span-2,
+.md\:row-span-3,
+.md\:row-span-4,
+.md\:row-span-5,
+.md\:row-span-6,
+.lg\:row-span-1,
+.lg\:row-span-2,
+.lg\:row-span-3,
+.lg\:row-span-4,
+.lg\:row-span-5,
+.lg\:row-span-6 {
   --row: auto;
   grid-row: var(--row) / span var(--rspan);
 }
@@ -472,25 +620,25 @@ Invisibility for smaller container widths (“hidden-below”)
 
 @container (width < 28rem) {
   .sm\:hidden-below {
-    display: none !important;
+    display: none;
   }
 }
 
 @container (width < 45rem) {
   .md\:hidden-below {
-    display: none !important;
+    display: none;
   }
 }
 
 @container (width < 64rem) {
   .lg\:hidden-below {
-    display: none !important;
+    display: none;
   }
 }
 
 @container (width >= 28rem) {
   .sm\:hidden {
-    display: none !important;
+    display: none;
   }
 
   .sm\:fixed {
@@ -1017,7 +1165,7 @@ Invisibility for smaller container widths (“hidden-below”)
     align-items: stretch;
   }
 
-  .sm\:items-baseline {
+  .md\:items-baseline {
     align-items: baseline;
   }
 
@@ -1372,7 +1520,7 @@ Grid specials
   }
 }
 
-.reel {
+:is(.reel, .reel-snap-start, .reel-snap-always) {
   display: grid;
   grid-auto-columns: var(--reel-size, var(--w-xs));
   grid-auto-flow: column;
@@ -1393,9 +1541,6 @@ Grid specials
 
 .reel-snap-start {
   --reel-snap: start;
-}
-.reel-snap-end {
-  --reel-snap: end;
 }
 
 /* Force stop on each item (more “carousel-like”) */
@@ -1455,7 +1600,13 @@ Flex and grid gaps
 (Not for use with `content-grid`)
 */
 
-[class*="gap-"] {
+.gap-0,
+.gap-1,
+.gap-2,
+.gap-3,
+.gap-4,
+.gap-5,
+.gap-6 {
   gap: var(--gap, 1rem);
 }
 
@@ -1488,7 +1639,7 @@ Flex and grid gaps
 }
 
 /*
-wraps (f.k.a. containers) and widths
+Wraps (f.k.a. containers) and widths
 */
 
 .w-xs,
@@ -1502,7 +1653,11 @@ wraps (f.k.a. containers) and widths
 }
 
 .wrap,
-[class*="wrap-"] {
+.wrap-xs,
+.wrap-sm,
+.wrap-md,
+.wrap-lg,
+.wrap-xl {
   --w-max: var(--w-xl);
   width: min(100% - var(--s-6), var(--w-max));
   margin-inline: auto;
@@ -1539,7 +1694,11 @@ wraps (f.k.a. containers) and widths
 .w-auto {
   min-width: auto;
   width: auto;
-  max-width: auto;
+  max-width: none;
+}
+
+.w-min-0 {
+  min-width: 0;
 }
 
 .w-100\% {
@@ -1558,10 +1717,8 @@ wraps (f.k.a. containers) and widths
   width: fit-content;
 }
 
-.area-fill {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.h-min-0 {
+  min-height: 0;
 }
 
 .h-100\% {
@@ -1584,23 +1741,18 @@ wraps (f.k.a. containers) and widths
   max-height: 100dvh;
 }
 
-[class*="square"] {
-  position: relative;
+:is(.square-1, .square-2, .square-3) {
   aspect-ratio: 1/1;
-  height: min(var(--square), var(--square));
-  width: min(var(--square), var(--square));
-}
-
-[class*="square"]:has(svg) {
-  display: inline-flex;
-  place-self: center;
-  svg {
-    height: var(--square);
-    width: var(--square);
+  height: var(--square);
+  width: var(--square);
+  &:has(svg) {
+    svg {
+      height: var(--square);
+      width: var(--square);
+    }
   }
 }
 
-.square-icon,
 .square-1 {
   --square: var(--square-1);
 }
