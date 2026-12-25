@@ -124,7 +124,7 @@
   --surface-inset: light-dark(oklch(from var(--th-surface) var(--t100)), #000);
   --surface-raised: light-dark(#fff, oklch(from var(--th-surface) var(--t900)));
   --ink: light-dark(
-    oklch(from var(--th-ink) var(--t650)),
+    oklch(from var(--th-ink) var(--t750)),
     oklch(from var(--th-ink) var(--t400))
   );
   --ink-heading: light-dark(
@@ -143,7 +143,7 @@
   --muted: var(--ink-soft);
   --opacity-disabled: 0.55;
   --link: light-dark(
-    oklch(from var(--th-blue) var(--t550)),
+    oklch(from var(--th-blue) var(--t650)),
     oklch(from var(--th-blue) var(--t500))
   );
 
@@ -216,6 +216,6 @@
   --fs-2: 1.3125em; /* 21px */
   --fs-1: 1.125em; /* 18px */
   --fs-0: 1rem; /* 16px */
-  --fs-n1: 0.875em; /* 14px */
-  --fs-n2: 0.75em; /* 12px */
+  --fs-n1: 0.875rem; /* 14px */
+  --fs-n2: 0.75rem; /* 12px */
 }

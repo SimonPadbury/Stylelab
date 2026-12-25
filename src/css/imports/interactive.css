@@ -1,6 +1,7 @@
 /* Switch */
 
 .switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
@@ -43,7 +44,7 @@
 }
 
 .switch:has(input:checked) .switch-track {
-  background: var(--ink-soft);
+  background: var(--info);
 }
 
 .switch:has(input:checked) .switch-thumb {
@@ -77,6 +78,7 @@
 .details > summary {
   position: relative;
   padding: var(--s-2);
+  padding-inline-end: var(--s-6);
   display: flex;
   justify-content: space-between;
   gap: 1rem;

@@ -1,5 +1,5 @@
 html {
-  -webkit-text-size-adjust: none;
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   hanging-punctuation: first last;
   interpolate-size: allow-keywords;

@@ -404,6 +404,7 @@ i {
 
 blockquote > * + *,
 .prose > *:not(.eyebrow) + *:not(hr) {
+  max-inline-size: var(--measure, var(--w-lg));
   margin-top: var(--s-prose);
 }
 

@@ -16,6 +16,7 @@ button {
   box-shadow: var(--bs-1);
   background-color: var(--surface);
   color: var(--ink);
+  font-weight: var(--t-semibold);
   line-height: 1;
   text-decoration: none;
   transition:

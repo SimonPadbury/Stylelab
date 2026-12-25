@@ -4,7 +4,7 @@
 @import "./imports/forms.css" layer(stylelab.forms);
 @import "./imports/buttons.css" layer(stylelab.buttons);
 @import "./imports/layout.css" layer(stylelab.layout);
-@import "./imports/interactive.css" layer(stylelab.components);
+@import "./imports/interactive.css" layer(stylelab.interactive);
 @import "./imports/components.css" layer(stylelab.components);
 @import "./imports/motion.css" layer(stylelab.motion);
 @import "./imports/decoration.css" layer(stylelab.decoration);

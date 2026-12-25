@@ -114,11 +114,11 @@
 :is(.ui-brand, .ui-accent, .ui-info, .ui-success, .ui-warning, .ui-danger) {
   color: var(--ui-text-color, #fff);
   border-color: light-dark(
-    oklch(from var(--ui-color) var(--t550)),
+    oklch(from var(--ui-color) var(--t650)),
     oklch(from var(--ui-color) var(--t500))
   );
   background-color: light-dark(
-    oklch(from var(--ui-color) var(--t550)),
+    oklch(from var(--ui-color) var(--t650)),
     oklch(from var(--ui-color) var(--t500))
   );
 }

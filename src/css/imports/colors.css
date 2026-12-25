@@ -34,6 +34,10 @@
 .t-ink {
   --tc: var(--ink);
 }
+.t-muted,
+.t-ink-soft {
+  --tc: var(--ink-soft);
+}
 .t-ink-heading {
   --tc: var(--ink-heading);
 }
@@ -60,9 +64,6 @@
 }
 .b-ink {
   --bc: var(--ink);
-}
-.b-ink-soft {
-  --bc: var(--ink-soft);
 }
 .b-surface {
   --bc: var(--surface);
@@ -101,6 +102,8 @@
 .required,
 .t-surface,
 .t-ink,
+.t-muted,
+.t-ink-soft,
 .t-ink-heading {
   color: var(--tc);
 }
@@ -111,9 +114,7 @@
 .b-warning,
 .b-danger,
 .b-surface,
-.b-ink,
-.b-ink-soft,
-.b-ink-heading {
+.b-ink {
   border-color: var(--bc);
 }
 .bg-brand,
@@ -123,8 +124,7 @@
 .bg-warning,
 .bg-danger,
 .bg-surface,
-.bg-ink,
-.bg-ink-heading {
+.bg-ink {
   background-color: var(--bgc);
 }
 
