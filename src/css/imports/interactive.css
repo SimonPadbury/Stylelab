@@ -102,7 +102,7 @@
   &:hover {
     background-color: light-dark(
       oklch(from var(--surface) var(--t150)),
-      oklch(from var(--surface) var(--t100))
+      oklch(from var(--surface) var(--t850))
     );
   }
 }
@@ -159,28 +159,24 @@
 
 .dialog {
   opacity: 0;
-  transform: translateY(1rem) scale(0.98);
   transition:
-    opacity var(--motion-med) ease,
-    transform var(--motion-slow) var(--ease-out),
+    opacity var(--motion-slow) ease,
     display var(--motion-slow) allow-discrete,
-    overlay var(--motion-med) allow-discrete;
+    overlay var(--motion-slow) allow-discrete;
 }
 .dialog[open] {
   opacity: 1;
-  transform: none;
 
   @starting-style {
     opacity: 0;
-    transform: translateY(1rem) scale(0.98);
   }
 }
 
 .dialog::backdrop {
   background-color: transparent;
   transition:
-    background-color var(--motion-med) var(--ease-out),
-    display var(--motion-med) allow-discrete;
+    background-color var(--motion-slow) var(--ease-out),
+    display var(--motion-slow) allow-discrete;
 }
 
 .dialog[open]::backdrop {

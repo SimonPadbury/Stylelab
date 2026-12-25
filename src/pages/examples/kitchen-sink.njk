@@ -57,7 +57,7 @@ layout: "_includes/layout-basic.njk"
 
         <div class="my-6 prose">
           <h3>Paragraphs &amp; flow</h3>
-          <p class="lede">Lead text with <code>.lede</code>. The Stylelab reset removes default margins. Use the <code>.prose</code> utility on a parent to restore readable vertical rhythm between typographic blocks.</p>
+          <p class="lede">Lede text with <code>.lede</code>. The Stylelab reset removes default margins. Use the <code>.prose</code> utility on a parent to restore readable vertical rhythm between typographic blocks.</p>
           <p>Regular paragraph. Base font is system <code>ui-sans-serif</code> (this can also be set with <code>.t-sans</code>). Switch to the serif stack with <code>.t-serif</code>, or the monospaced stack with <code>.t-mono</code>.</p>
           <p class="t-serif">This paragraph uses <code>.t-serif</code> and therefore the serif font stack.</p>
           <p class="t-mono">This paragraph uses <code>.t-mono</code> and therefore the mono font stack.</p>
@@ -286,27 +286,27 @@ layout: "_includes/layout-basic.njk"
             <div class="grid gap-2 sm:equal-2-cols">
               <div>
                 <label for="text1" class="block mb-1 t-sm">Text</label>
-                <input type="text" id="text1" placeholder="Enter text">
+                <input type="text" id="text1">
               </div>
               <div>
                 <label for="email1" class="block mb-1 t-sm">Email</label>
-                <input type="email" id="email1" placeholder="you@example.com">
+                <input type="email" id="email1">
               </div>
               <div>
                 <label for="url1" class="block mb-1 t-sm">URL</label>
-                <input type="url" id="url1" placeholder="https://">
+                <input type="url" id="url1">
               </div>
               <div>
                 <label for="pass1" class="block mb-1 t-sm">Password</label>
-                <input type="password" id="pass1" placeholder="••••••••">
+                <input type="password" id="pass1">
               </div>
               <div>
                 <label for="num1" class="block mb-1 t-sm">Number</label>
-                <input type="number" id="num1" placeholder="42">
+                <input type="number" id="num1">
               </div>
               <div>
                 <label for="search1" class="block mb-1 t-sm">Search</label>
-                <input type="search" id="search1" placeholder="Search…">
+                <input type="search" id="search1">
               </div>
             </div>
           </fieldset>
@@ -753,7 +753,7 @@ layout: "_includes/layout-basic.njk"
 
         <p>Rounded corners.</p>
 
-        <div class="mb-4 grid gap-2 sm:equal-2-cols md:equal-3-cols">
+        <div class="mb-4 grid gap-2 sm:equal-2-cols md:equal-3-cols lg:equal-6-cols">
           <div class="p-2 ratio-16x9 t-black bg-warning bg-300 midfield r-1">rounded</div>
           <div class="p-2 ratio-16x9 t-black bg-warning bg-300 midfield r-2">r-2</div>
           <div class="p-2 ratio-16x9 t-black bg-warning bg-300 midfield r-3">r-3</div>
@@ -833,14 +833,14 @@ layout: "_includes/layout-basic.njk"
 
         <p>Powered by the new (baseline-newly-available 2022) native HTML popover API, fully accessible.</p>
 
-        <button type="button" command="show-modal" commandfor="my-dialog" class="mt-6 mb-4 ui-info">
-          Native dialog
+        <button type="button" command="show-modal" commandfor="my-dialog-2" class="mt-6 mb-4 ui-info">
+          Stylelab dialog
         </button>
 
-        <dialog id="my-dialog" class="w-sm m-auto bs-2 card prose">
+        <dialog id="my-dialog-2" class="dialog w-sm m-auto bs-2 card prose">
           <p class="h3">A native dialog</p>
           <p class="t-muted">Esc closes it. The backdrop is part of the element.</p>
-          <button command="close" commandfor="my-dialog">
+          <button command="close" commandfor="my-dialog-2">
             Cancel
           </button>
         </dialog>
@@ -887,22 +887,22 @@ layout: "_includes/layout-basic.njk"
         <h4>Add a stagger delay</h4>
 
         <div class="my-6 grid gap-3 sm:equal-2-cols md:equal-4-cols">
-          <article class="card reveal stagger-1">
+          <article class="card scroll-fade-up stagger-1">
             <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--brand), var(--accent));"></div>
             <p class="h5">Card one</p>
             <p class="t-sm t-muted">Uses <code>.reveal</code></p>
           </article>
-          <article class="card reveal stagger-2">
+          <article class="card scroll-fade-up stagger-2">
             <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--accent), var(--info));"></div>
             <p class="h5">Card two</p>
             <p class="t-sm t-muted">Staggered with <code>.stagger-2</code></p>
           </article>
-          <article class="card reveal stagger-3">
+          <article class="card scroll-fade-up stagger-3">
             <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--info), var(--warning));"></div>
             <p class="h5">Card three</p>
             <p class="t-sm t-muted">Staggered with <code>.stagger-3</code></p>
           </article>
-          <article class="card reveal stagger-4">
+          <article class="card scroll-fade-up stagger-4">
             <div class="mb-2 ratio-4x3 r-1" style="background: linear-gradient(45deg, var(--warning), var(--danger));"></div>
             <p class="h5">Card three</p>
             <p class="t-sm t-muted">Staggered with <code>.stagger-4</code></p>

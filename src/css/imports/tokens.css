@@ -137,7 +137,7 @@
   );
   --ink-detail: light-dark(
     oklch(from var(--th-ink) var(--t250)),
-    oklch(from var(--th-ink) var(--t750))
+    oklch(from var(--th-ink) var(--t800))
   );
 
   --muted: var(--ink-soft);

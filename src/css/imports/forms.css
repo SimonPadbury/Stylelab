@@ -10,9 +10,11 @@ input:not(
 ),
 select,
 textarea {
-  display: block;
-  inline-size: 100%;
-  min-block-size: 2.75em;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.75em;
   border: var(--b-thin);
   border-radius: var(--s-1);
   padding: var(--s-cell);
@@ -20,14 +22,16 @@ textarea {
   line-height: 1;
   background: var(--surface);
 }
-select:not([multiple]) {
+
+:has(> input) {
+  min-width: 0;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
   -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-position: right var(--s-3) center;
-  background-repeat: no-repeat;
-  background-size: 1.25em auto;
+  justify-items: start;
 }
 
 textarea {
@@ -76,12 +80,6 @@ legend {
   padding-inline: var(--s-2);
   font-size: var(--fs-n1);
   font-weight: var(--t-semibold);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
 }
 
 /* Interaction-aware validation; do not mark untouched required fields as errors. */
