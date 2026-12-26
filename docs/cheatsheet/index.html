@@ -265,7 +265,7 @@ Cheatsheet | Stylelab  </title>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
   <div class="flex flex-column sm:flex-row sm:items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
         <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
@@ -344,7 +344,7 @@ Cheatsheet | Stylelab  </title>
   </div>
 
   <div>
-    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-3 · 50 KB minified</p>
   </div>
 
   <div class="p-4">
@@ -424,7 +424,7 @@ Cheatsheet | Stylelab  </title>
           <div class="prose pb-7">
             
             
-<p class="notice ui-info-soft">The dot (.) prefix indicates a CSS class. You don’t want the dot when you use any of these class names in a <code>class=""</code>.</p>
+<p class="notice ui-info-soft">The dot (.) prefix indicates a CSS class. You don’t want the dot when you use any of these class names in an HTML <code>class=""</code>.</p>
 
 <h2>Container Queries</h2>
 
@@ -591,14 +591,8 @@ Cheatsheet | Stylelab  </title>
     </td>
   </tr>
   <tr>
-    <td>Inverse<br>
-      <span class="t-muted t-sm">See also <code>.ui-inverse</code> below.
-    </td>
-    <td>E.g. <code>.t-surface</code>, <code>.bg-ink</code></td>
-  </tr>
-  <tr>
     <td>Tone variants (used separately from colors)<br>
-      <span class="t-muted t-sm">Tone incorporates both lightness and saturation</span>
+      <span class="t-muted t-sm">Tone incorporates both lightness and chroma.</span>
     </td>
     <td><code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code><br>
       Usage e.g. <code>bg-brand bg-700</code></td>
@@ -609,12 +603,22 @@ Cheatsheet | Stylelab  </title>
       Usage e.g. <code>bg-brand bg-700 dark:bg-300</code></td>
   </tr>
   <tr>
-    <td>Surface background colors<br>
-      <span class="t-muted t-sm">3 built-in layers</span>
+    <td>Surfaces (background)<br>
+      <span class="t-muted t-sm">3 built-in layers, all with built-in light and dark modes.</span>
     </td>
     <td><code>--surface-inset</code><br>
       <code>--surface</code><br>
       <code>--surface-raised</code>
+    </td>
+    </td>
+  </tr>
+  <tr>
+    <td>Inks (foreground)<br>
+      <span class="t-muted t-sm">All with built-in light and dark modes.</span>
+    </td>
+    <td><code>--ink</code> (default text)<br>
+      <code>--ink-soft</code> (form input borders)<br>
+      <code>--ink-fine</code> (table borders, border utility defaults)
     </td>
     </td>
   </tr>
@@ -625,7 +629,7 @@ Cheatsheet | Stylelab  </title>
       <code>{.b|.t|.bg}-black</code><br>
       <code>{.b|.t|.bg}-white</code><br>
       <code>.b-currentcolor</code>
-      <code>.t-ink-heading</code>, <code>.t-ink-soft</code>, <code>.t-muted</code>,<code>.required</code><br>
+      <code>.t-ink</code>, <code>.t-ink-soft</code>, <code>.t-muted</code>, <code>.valid</code>, <code>.invalid</code>, <code>.required</code><br>
       <code>.b-transparent</code>,<code>.bg-transparent</code>
     </td>
   </tr>
@@ -893,7 +897,7 @@ Cheatsheet | Stylelab  </title>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-3 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
@@ -902,7 +906,7 @@ Cheatsheet | Stylelab  </title>
 
       <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-3 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 

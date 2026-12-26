@@ -265,7 +265,7 @@ Color | Stylelab  </title>
 
 <header id="site-header" class="md:sticky top-0 z-1000 bb-thin px-4 py-3 bg-surface bg-filter-3 bg-glass-3">
   <div class="flex flex-column sm:flex-row sm:items-center gap-4">
-    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink-heading t-underline-hover-only" href="/Stylelab/">
+    <div class="pr-4"><a id="site-title" class="flex items-center gap-2 h5 t-bold t-ink t-underline-hover-only" href="/Stylelab/">
         <svg height="1.5rem" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
                           fill-rule: evenodd;
                           clip-rule: evenodd;
@@ -344,7 +344,7 @@ Color | Stylelab  </title>
   </div>
 
   <div>
-    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-2 · 50 KB minified</p>
+    <p class="p-4 t-muted t-sm">Stylelab v.1-alpha-3 · 50 KB minified</p>
   </div>
 
   <div class="p-4">
@@ -497,9 +497,9 @@ html {
 
 <p>Except for the flip from surfaces to dark and inks to light, none of Stylelab’s colors undergo a change. And, except for the example brand color, they have been deliberately set as midtones, so they look good in both light and dark mode.</p>
 
-<p>The <code>--th-</code> prefixed theme colors are not usually referenced directly. Stylelab uses them to generate a simple UI semantic color names used thorughout. The generators for <code>--surface</code> and <code>--ink</code> have built-in light/dark mode adjustments, to flip surfaces to dark and inks to light. While other colors could receive similar treatment (adjusting lightness and/or saturation), Stylelab’s example brand, accent, and UI colors have been deliberately set at mid-range, so that this is not necessary in this case. You so what you need to do.</p>
+<p>The <code>--th-</code> prefixed theme colors are not usually referenced directly. Stylelab uses them to generate a simple UI semantic color names used thorughout. The generators for <code>--surface</code> and <code>--ink</code> have built-in light/dark mode adjustments, to flip surfaces to dark and inks to light. While other colors could receive similar treatment (adjusting lightness and/or chroma), Stylelab’s example brand, accent, and UI colors have been deliberately set at mid-range, so that this is not necessary in this case. You so what you need to do.</p>
 
-<p><strong>All these colors provided are “for demonstration purposes”.</strong> Change the colors as you need to, to suit your brand and design aesthetic. Swap in your own colors, add more, and adjust the lightness/saturation levels for light and dark mode so that you whole design plays well together. Color adjustments are made in Stylelab using <code>oklch(from ...)</code> — this means you can bring in colors in any format.</p>
+<p><strong>All these colors provided are “for demonstration purposes”.</strong> Change the colors as you need to, to suit your brand and design aesthetic. Swap in your own colors, add more, and adjust the lightness/chroma levels for light and dark mode so that you whole design plays well together. Color adjustments are made in Stylelab using <code>oklch(from ...)</code> — this means you can bring in colors in any format.</p>
 
 <p>When you want to use your own color tokens, you can call them via their token function directly, or set them up for light and dark themes through the <code>light-dark()</code> function. For these you can use % lightness values, or you can use the predefined <a href="#lightness-tokens">lightness tokens</a>.</p>
 
@@ -533,28 +533,24 @@ html {
 <p>There are four ink colors in Stylelab:</p>
 
 <ul>
-  <li><code>--ink-heading</code> — text color used for headings</li>
   <li><code>--ink</code> — default text color</li>
-  <li><code>--ink-soft</code> — softer ink, used for button and form borders, and switches (checkbox components)</li>
-  <li><code>--ink-detail</code> — used for fine lines such as horizontal rules, table borders, and form input borders</li>
+  <li><code>--ink-soft</code> — softer ink used for muted text, and button and form borders</li>
+  <li><code>--ink-fine</code> — used for fine lines (a.k.a. hairlines) such as horizontal rules and table borders</li>
 </ul>
 
-<p>In light mode, heading ink is slightly darker than the main text ink. The detail ink is lighter, which makes fine lines seem thinner. And ink-soft is in between. In dark mode, the inks are also shifted and tone-order switched.</p>
-
 <div class="my-6 flex flex-wrap gap-2">
-  <div class="ratio-4x3 t-surface p-2" style="width: 128px; background-color: var(--ink-heading);">ink-heading</div>
   <div class="ratio-4x3 t-surface bg-ink p-2" style="width: 128px;">ink</div>
   <div class="ratio-4x3 t-surface p-2" style="width: 128px; background-color: var(--ink-soft);">ink-soft</div>
-  <div class="ratio-4x3 p-2" style="width: 128px; background-color: var(--ink-detail);">ink-detail</div>
+  <div class="ratio-4x3 p-2" style="width: 128px; background-color: var(--ink-fine);">ink-fine</div>
 </div>
 
-<p>The midtone ink, <code>--ink-soft</code>, also has alias <code>--muted</code>. This color is also for the <code>.t-muted</code> utility class, and for <code>.eyebrow</code> and <code>.lede</code>, and for disabled states and other subtle UI patterns.</p>
+<p>The midtone ink, <code>--ink-soft</code>, also has alias <code>--muted</code>. This color is also used for the <code>.t-muted</code> utility class, <code>.eyebrow</code> and <code>.lede</code>, and disabled states and other subtle UI patterns.</p>
 
 <p class="t-muted">This is an example of muted text.</p>
 
-<h2>Tone tokens combine OKLCH lightness and saturation</h2>
+<h2>Tone tokens combine OKLCH lightness and chroma</h2>
 
-<p>In Stylelab, color tokens are up using <code>oklch(from {chosen color} {tone});</code>, where the tone is a combination of lightness value and saturation, and the hue is derived from the chosen color. Following the lead of other design systems that have lightness levels, Stylelab starts from a light theme; therefore the higher the tone token number, the darker the color.
+<p>In Stylelab, color tokens are up using <code>oklch(from {chosen color} {tone});</code>, where the tone is a combination of lightness value and chroma, and the hue is derived from the chosen color. Following the lead of other design systems that have lightness levels, Stylelab starts from a light theme; therefore the higher the tone token number, the darker the color.
 </p>
 
 <p>Human vision is more sensitive to differences between lighter colors than darker ones. So, the lighter steps are closer together and the darker steps are further apart.</p>
@@ -763,7 +759,7 @@ html {
 
   <ul>
     <li>The middle dark mode <code>.dark:bg-500</code> has the same tone level as <code>.bg-500</code>.</li>
-    <li>The hue and saturation (both controlled in the <strong>tone</strong>, <code>--t*</code>) don’t change when switching between light and dark mode.</li>
+    <li>The hue and chroma (both controlled in the <strong>tone</strong>, <code>--t*</code>) don’t change when switching between light and dark mode.</li>
     <li>Only the lightness utilities (the hundreds) have a <code>.dark:</code> prefix option. In Stylelab, you can’t switch a color (hue) when switching between light and dark mode (though you can do that in your own design if you really need to).</li>
   </ul>
 </div>
@@ -810,13 +806,16 @@ html {
 </p>
 
 <div class="cluster">
-  <div class="ui-brand p-cell ratio-4x3" style="width: 130px">ui-brand</div>
-  <div class="ui-accent p-cell ratio-4x3" style="width: 130px">ui-accent</div>
-  <div class="ui-info p-cell ratio-4x3" style="width: 130px">ui-info</div>
-  <div class="ui-success p-cell ratio-4x3" style="width: 130px">ui-success</div>
-  <div class="ui-warning p-cell ratio-4x3" style="width: 130px">ui-warning</div>
-  <div class="ui-danger p-cell ratio-4x3" style="width: 130px">ui-danger</div>
+  <div class="ui-brand p-cell ratio-4x3" style="width: 130px">.ui-brand</div>
+  <div class="ui-accent p-cell ratio-4x3" style="width: 130px">.ui-accent</div>
+  <div class="ui-info p-cell ratio-4x3" style="width: 130px">.ui-info</div>
+  <div class="ui-success p-cell ratio-4x3" style="width: 130px">.ui-success</div>
+  <div class="ui-warning p-cell ratio-4x3" style="width: 130px">.ui-warning</div>
+  <div class="ui-danger p-cell ratio-4x3" style="width: 130px">.ui-danger</div>
+  <div class="ui-ink p-cell ratio-4x3" style="width: 130px">.ui-ink</div>
 </div>
+
+<p>Use <code>.ui-ink</code> when you want an “inverse” UI component.</p>
 
 <h3>Soft UI color utilities</h3>
 
@@ -830,12 +829,14 @@ html {
   <div class="ui-warning-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-warning-soft</div>
   <div class="ui-danger-soft b-thin p-cell ratio-4x3" style="width: 130px">ui-danger-soft</div>
 </div>
+
+<p><strong>Note:</strong> There is no <code>.ui-ink-soft</code>.</p>
           </div>
         </article>
 
         <footer class="bt-thin pt-4 pb-6">
 <div class="flex flex-wrap justify-between gap-2">
-  <div class="t-muted">Stylelab v.1-alpha-2 · Open Source MIT Licence</div>
+  <div class="t-muted">Stylelab v.1-alpha-3 · Open Source MIT Licence</div>
   <div><a href="/Stylelab/cheatsheet/">Cheatsheet</a> · <a href="https://github.com/SimonPadbury/stylelab">GitHub</a></div>
 </div>
 <p class="mt-2 t-center"><small>Generated using <a href="https://github.com/SimonPadbury/minjucks">Minjucks</a> · Docs icons from <a href="https://lucide.dev">Lucide</a> · Docs demo images from <a href="https://picsum.photos">picsum.photos</a></small></p>        </footer>
@@ -844,7 +845,7 @@ html {
 
       <div class="left-sidebar lg:hidden-below">
         <div class="p-4">
-          <p class="mb-6 t-muted t-sm">v.1-alpha-2 · 50 KB minified</p>
+          <p class="mb-6 t-muted t-sm">v.1-alpha-3 · 50 KB minified</p>
 
 <p class="mb-2 eyebrow t-sm">Start</p>
 

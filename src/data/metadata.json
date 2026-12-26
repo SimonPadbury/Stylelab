@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Stylelab",
-    "version": "1-alpha-2",
+    "version": "1-alpha-3",
     "cssmin_filesize": "50 KB",
     "cssgzip_filesize": "11.7 KB",
     "description": "Modern CSS. Most of what you need. All of it ships.",

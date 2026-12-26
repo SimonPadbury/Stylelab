@@ -73,7 +73,7 @@ async function copyStaticAssets() {
     "js/**/*.{js,mjs}",
     "img/**/*.{png,jpg,jpeg,gif,svg,webp,avif,ico}",
     "fonts/**/*.{woff,woff2,ttf,otf,eot}",
-    "*.{ico,png,xml,txt,json,webmanifest,txt,txt}",
+    "*.{ico,png,xml,json,webmanifest,md,txt}",
   ];
 
   console.log("Copying static assets...");

@@ -48,8 +48,8 @@
 }
 
 .notice {
-  border-left: var(--b-thick);
-  border-left-color: var(--ink);
+  border-inline-start: var(--b-thick);
+  border-inline-start-color: var(--ink);
   padding: var(--s-4);
   background: light-dark(
     oklch(from var(--surface) var(--t150)),
@@ -123,10 +123,10 @@
   );
 }
 
-.ui-inverse {
-  border-color: var(--ink-heading);
+.ui-ink {
+  border-color: var(--ink);
   color: light-dark(#fff, #000);
-  background-color: var(--ink-heading);
+  background-color: var(--ink);
 }
 
 :is(

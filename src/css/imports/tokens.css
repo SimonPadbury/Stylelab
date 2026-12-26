@@ -51,10 +51,10 @@
   --scroll-offset: 5rem;
 
   /* Borders */
-  --b-thin: 1px solid var(--ink-detail);
-  --b-thin-soft: 1px solid var(--ink-soft);
-  --b-thick: var(--s-1) solid var(--ink-detail);
-  --b-heavy: var(--s-2) solid var(--ink-detail);
+  --b-thin: 1px solid var(--ink-fine);
+  --b-form: 1px solid var(--ink-soft);
+  --b-thick: var(--s-1) solid var(--ink-fine);
+  --b-heavy: var(--s-2) solid var(--ink-fine);
 
   /* Shadows */
   --bs-n1:
@@ -100,7 +100,7 @@
   --th-blue: #6080f0;
   --th-green: #22bb33;
   --th-amber: #f59e0b;
-  --th-red: #ff6347;
+  --th-red: #f43f5e;
 
   /* 
   Stylelab’s reserved color names
@@ -124,18 +124,14 @@
   --surface-inset: light-dark(oklch(from var(--th-surface) var(--t100)), #000);
   --surface-raised: light-dark(#fff, oklch(from var(--th-surface) var(--t900)));
   --ink: light-dark(
-    oklch(from var(--th-ink) var(--t750)),
-    oklch(from var(--th-ink) var(--t400))
-  );
-  --ink-heading: light-dark(
-    oklch(from var(--th-ink) var(--t950)),
-    oklch(from var(--th-ink) var(--t50))
+    oklch(from var(--th-ink) var(--t900)),
+    oklch(from var(--th-ink) var(--t100))
   );
   --ink-soft: light-dark(
-    oklch(from var(--th-ink) var(--t500)),
-    oklch(from var(--th-ink) var(--t600))
+    oklch(from var(--th-ink) var(--t600)),
+    oklch(from var(--th-ink) var(--t500))
   );
-  --ink-detail: light-dark(
+  --ink-fine: light-dark(
     oklch(from var(--th-ink) var(--t250)),
     oklch(from var(--th-ink) var(--t800))
   );
@@ -152,7 +148,7 @@
   --switch-padding: 0.2em;
   --switch-thumb-size: 0.8em;
 
-  /* Tones (combining lightness and saturation) */
+  /* Tones (combining lightness and chroma) */
   --t0: 1 0 h;
   --t50: 0.985 calc(c * 0.08) h;
   --t100: 0.97 calc(c * 0.15) h;

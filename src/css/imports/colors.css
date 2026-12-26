@@ -21,13 +21,15 @@
 .t-info {
   --tc: var(--info);
 }
-.t-success {
+.t-success,
+.valid {
   --tc: var(--success);
 }
 .t-warning {
   --tc: var(--warning);
 }
 .t-danger,
+.invalid,
 .required {
   --tc: var(--danger);
 }
@@ -38,8 +40,8 @@
 .t-ink-soft {
   --tc: var(--ink-soft);
 }
-.t-ink-heading {
-  --tc: var(--ink-heading);
+.t-ink {
+  --tc: var(--ink);
 }
 .t-surface {
   --tc: var(--surface);
@@ -97,14 +99,15 @@
 .t-accent,
 .t-info,
 .t-success,
+.valid,
 .t-warning,
 .t-danger,
+.invalid,
 .required,
 .t-surface,
 .t-ink,
-.t-muted,
 .t-ink-soft,
-.t-ink-heading {
+.t-muted {
   color: var(--tc);
 }
 .b-brand,

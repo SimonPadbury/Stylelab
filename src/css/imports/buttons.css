@@ -11,7 +11,7 @@ button {
   min-width: 2.75em;
   min-height: 2.75em;
   padding: var(--s-cell);
-  border: var(--b-thin);
+  border: var(--b-form);
   border-radius: var(--s-1);
   box-shadow: var(--bs-1);
   background-color: var(--surface);
@@ -27,7 +27,7 @@ button {
     transform var(--motion-fast) ease;
   &:hover:not(:disabled, .btn-simple),
   &:focus-visible:not(:disabled, .btn-simple) {
-    border: 1px solid var(--ink-soft);
+    border: 1px solid var(--ink);
     box-shadow: var(--bs-button-hover);
   }
   &:active {

@@ -6,7 +6,7 @@ category: "Workshop"
 lede: "A quick reference for the most useful CSS classes in Stylelab. And some tokens."
 ---
 
-<p class="notice ui-info-soft">The dot (.) prefix indicates a CSS class. You don’t want the dot when you use any of these class names in a <code>class=""</code>.</p>
+<p class="notice ui-info-soft">The dot (.) prefix indicates a CSS class. You don’t want the dot when you use any of these class names in an HTML <code>class=""</code>.</p>
 
 <h2>Container Queries</h2>
 
@@ -173,14 +173,8 @@ lede: "A quick reference for the most useful CSS classes in Stylelab. And some t
     </td>
   </tr>
   <tr>
-    <td>Inverse<br>
-      <span class="t-muted t-sm">See also <code>.ui-inverse</code> below.
-    </td>
-    <td>E.g. <code>.t-surface</code>, <code>.bg-ink</code></td>
-  </tr>
-  <tr>
     <td>Tone variants (used separately from colors)<br>
-      <span class="t-muted t-sm">Tone incorporates both lightness and saturation</span>
+      <span class="t-muted t-sm">Tone incorporates both lightness and chroma.</span>
     </td>
     <td><code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code><br>
       Usage e.g. <code>bg-brand bg-700</code></td>
@@ -191,12 +185,22 @@ lede: "A quick reference for the most useful CSS classes in Stylelab. And some t
       Usage e.g. <code>bg-brand bg-700 dark:bg-300</code></td>
   </tr>
   <tr>
-    <td>Surface background colors<br>
-      <span class="t-muted t-sm">3 built-in layers</span>
+    <td>Surfaces (background)<br>
+      <span class="t-muted t-sm">3 built-in layers, all with built-in light and dark modes.</span>
     </td>
     <td><code>--surface-inset</code><br>
       <code>--surface</code><br>
       <code>--surface-raised</code>
+    </td>
+    </td>
+  </tr>
+  <tr>
+    <td>Inks (foreground)<br>
+      <span class="t-muted t-sm">All with built-in light and dark modes.</span>
+    </td>
+    <td><code>--ink</code> (default text)<br>
+      <code>--ink-soft</code> (form input borders)<br>
+      <code>--ink-fine</code> (table borders, border utility defaults)
     </td>
     </td>
   </tr>
@@ -207,7 +211,7 @@ lede: "A quick reference for the most useful CSS classes in Stylelab. And some t
       <code>{.b|.t|.bg}-black</code><br>
       <code>{.b|.t|.bg}-white</code><br>
       <code>.b-currentcolor</code>
-      <code>.t-ink-heading</code>, <code>.t-ink-soft</code>, <code>.t-muted</code>,<code>.required</code><br>
+      <code>.t-ink</code>, <code>.t-ink-soft</code>, <code>.t-muted</code>, <code>.valid</code>, <code>.invalid</code>, <code>.required</code><br>
       <code>.b-transparent</code>,<code>.bg-transparent</code>
     </td>
   </tr>
