@@ -1,6 +1,10 @@
 # CHANGELOG
 
-## 247 Dec 2026 -- v.1-alpha-2
+## 26 Dec 2026 -- v.1-alpha-3
+
+* Alpha corrections and improvements.
+
+## 24 Dec 2026 -- v.1-alpha-2
 
 * Alpha corrections and improvements.
 
